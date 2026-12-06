@@ -1,0 +1,19 @@
+{
+  "arm": "memory_on",
+  "base_candidate": "candidate_duck_memory",
+  "base_public_score": 30.23,
+  "claim_boundary": "Local attribution arm only. No remote score or causal gain is implied.",
+  "created_at": "2026-10-25T10:42:41.788413+00:00",
+  "files": {
+    "base_metadata_sha256": "d7b1d92dec14599861e4561e6b359934aff12203761e8d1fe0d6bf0ce69cadae",
+    "base_notebook_sha256": "7aec70b7e32ba81d1cd69c85f3facad8ab158676b79fe1e034f487aa4b7f0faf",
+    "memory_module_sha256": "836d93c5f14fdfbbf24590068a0c4e1c40ae83e3f9b00d7869d64d006ccf9ba7",
+    "metadata_sha256": "294780aa30b920185f8a39f9e0277d14bffa33f3693c5f5afbf9354820571ee4",
+    "notebook_sha256": "7e0e3a556261fceec040ea9796f3738cec60946e2d172d128e1331c955ea3e20"
+  },
+  "role": "scored memory-v3 treatment",
+  "schema_version": 1,
+  "switches": {
+    "ARC3_SOLVED_LEVEL_MEMORY": "1"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T08:20:20Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_TRANSFORMED_SUPPORT_PANEL",
+  "status": "running_local",
+  "hypothesis": "The directional cross-seed support mechanism remains net positive on newly generated candidate pools for deterministic color-plus-D4 transformations of evaluation tasks.",
+  "mechanism": "Run two independent NVARC TTT seed configurations serially. Use run X KGMon top-2 as the incumbent and replace attempt 2 only when a run-Y top-1 candidate is absent from both incumbent attempts and appears at least once in run X's complete candidate pool. Evaluate the reverse direction as a replication.",
+  "panel": {
+    "selection": "three evaluation tasks chosen by SHA-256 stratification before model execution",
+    "source_tasks": [
+      "800d221b",
+      "28a6681f",
+      "dd6b8c4b"
+    ],
+    "outputs": 4,
+    "transforms": "one task-wide D4 transform plus one task-wide color permutation",
+    "truth_usage": "transformed solutions are used only after candidate generation and selection"
+  },
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "training": "same per-task LoRA TTT procedure as the public pretrained checkpoint",
+    "network": false,
+    "budget_minutes_per_seed": 90
+  },
+  "secondary_mechanism": {
+    "name": "top2_pixel_consensus",
+    "registered_at": "2026-10-31T08:28:00Z",
+    "rule": "For each output, take up to two unique KGMon candidates from each independent seed whose shape equals the incumbent attempt 2. Form an unweighted pixelwise majority, resolving ties in favor of the incumbent attempt 2. Replace attempt 2 only when the resulting grid differs from the incumbent.",
+    "why": "Public cross-pool candidates often contain correct answers only a few pixels away from the incumbent attempt 2; a consensus repair may aggregate complementary errors without choosing one low-ranked grid directly.",
+    "advance": "The consensus arm preserves both seed controls and gains at least one output on the transformed panel.",
+    "kill": "Reject if the consensus arm loses an output against either seed control or gains nothing on the transformed panel."
+  },
+  "deployable_overlay": {
+    "name": "ab_control_plus_cross_seed_pixel_consensus",
+    "registered_at": "2026-10-31T08:43:00Z",
+    "control": "Run X's own adaptive Pass A + conditional Pass B rank-fusion submission.",
+    "treatment": "Take KGMon top two from each available pass of both seed runs (X-A, X-B, Y-A, Y-B), form unweighted pixel consensus, and replace the control attempt 2 only when a recoverable oracle exists and the consensus differs.",
+    "why": "This matches the candidate structure that can actually run remotely: two serial adaptive A+B generations inside the 12-hour four-GPU budget, rather than two isolated single-pass archives.",
+    "advance": "The overlay loses no control output and gains at least one output on the transformed panel.",
+    "inconclusive": "No cross-seed oracle lies outside the X A+B control.",
+    "kill": "A recoverable cross-seed oracle exists but the frozen overlay loses or gains nothing."
+  },
+  "decision": {
+    "advance": "both directions retain or add correct outputs, neither direction loses a correct control output, and at least one direction gains one output",
+    "inconclusive": "No output has an oracle candidate outside both seed controls; report zero recoverable opportunity and do not kill the selector from this panel",
+    "kill": "reject the transformed support mechanism if either direction loses an output without an equal or larger gain, or if neither direction gains",
+    "claim_boundary": "Small transformed mechanism panel, not a hidden-score estimate. No kernel push or competition submission follows from this result."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

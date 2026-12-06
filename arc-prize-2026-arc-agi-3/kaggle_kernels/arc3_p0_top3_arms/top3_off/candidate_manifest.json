@@ -1,0 +1,42 @@
+{
+  "arm": "top3_off",
+  "base_candidate": "arc3_minimal_fork_retry_arms/retry_only",
+  "base_public_score": 30.23,
+  "claim_boundary": "Local matched arm only. No complete-game result or score gain is implied.",
+  "created_at": "2026-10-25T10:32:01.813636+00:00",
+  "files": {
+    "base_metadata_sha256": "a95e85df7fb12de60cc03309e4968e8c084b1304ee9a76949710e4a4e060c42f",
+    "base_notebook_sha256": "24128223f08161ac73ca18324e3b4b847abed59c2239e644990158f926bd7f31",
+    "metadata_sha256": "f20e346d9fff6a83130255e88d8f7320cbccbcd0f70e416bf8ff0878ea72d41c",
+    "notebook_sha256": "13a05e762591a69bdc1896a2f5883df30a01ba93e8a25e60516a8fc7022fd548",
+    "patched_memory_sha256": "d22df3adc9630706fae7e34d99a433134af8e042d537fa7cf13c2920102b329c"
+  },
+  "role": "exact top3-off solved-memory control",
+  "schema_version": 1,
+  "switches": {
+    "ARC3_HP_ACTION_EFFECTS": "0",
+    "ARC3_HP_CARRY_CHECKPOINT": "1",
+    "ARC3_HP_CONTEXT_DRAIN": "0",
+    "ARC3_HP_CYCLE_TRIGGER": "0",
+    "ARC3_HP_EARLY_FORK": "0",
+    "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+    "ARC3_HP_EARLY_FORK_RETRY": "1",
+    "ARC3_HP_EVIDENCE": "0",
+    "ARC3_HP_LEVEL1_RETRY": "1",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+    "ARC3_HP_MAX_CARRY_CHARS": "250",
+    "ARC3_HP_MAX_PER_LEVEL": "2",
+    "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+    "ARC3_HP_NEW_LEVEL": "0",
+    "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+    "ARC3_HP_PROBE_FEEDBACK": "1",
+    "ARC3_HP_REPEAT_ACTIONS": "0",
+    "ARC3_HP_REPEAT_GUARD": "0",
+    "ARC3_HYPOTHESIS_PROBE": "1",
+    "ARC3_SLM_ACTION_PRIOR": "0",
+    "ARC3_SLM_ACTION_PRIOR_LIMIT": "3",
+    "ARC3_SLM_ACTION_PRIOR_MIN_ACTIONS": "30",
+    "ARC3_SOLVED_LEVEL_MEMORY": "1",
+    "EXPOSE_RESET": "1"
+  }
+}

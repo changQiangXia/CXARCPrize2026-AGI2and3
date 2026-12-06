@@ -1,0 +1,91 @@
+{
+  "adaptive_context": {
+    "cache_hit_healthy": 0.7,
+    "cache_hit_low": 0.5,
+    "drain_tokens": {
+      "max": 58368,
+      "min": 24576,
+      "ratio": 0.49
+    },
+    "hard_action_stop": false,
+    "hard_token_stop": false,
+    "image_downgrades_per_level": 2,
+    "image_high_share_turns": 2,
+    "image_restore_cooldown_turns": 4,
+    "image_scale_bounds": [
+      4,
+      10
+    ],
+    "image_share_high": 0.17,
+    "initial_budget_tokens": 106496,
+    "max_budget_changes_per_level": 8,
+    "max_budget_source": "LOCAL_ANALYZER_CONTEXT_WINDOW - LOCAL_ANALYZER_MAX_OUTPUT - 512",
+    "min_budget_tokens": 65536,
+    "module": "src/arc3_adaptive_context_budget.py",
+    "module_sha256": "9f1650d3be90d6cab4feead078e2480267a89a139ee99ab73b757aa8b043bb23",
+    "per_agent_telemetry": true,
+    "step_tokens": 8192
+  },
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "candidate_duck_memory",
+  "base_scored_reference": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_adaptive_v3_control",
+  "claim_boundary": "Local candidate only. No remote run or score exists for the adaptive profile; building does not authorize push or scoring.",
+  "created_at": "2026-10-28T16:50:54.724591+00:00",
+  "default_profile": "v3",
+  "degradation_insurance": {
+    "context_control": "bounded, hysteretic, exception-safe",
+    "image_scale": "per-agent context variable, no global mutation",
+    "optional_installation": "fail-open",
+    "profiles": "v3 control available from identical notebook",
+    "runtime_breaker": "restore captured memory-v3 methods"
+  },
+  "experiment_plan": "research/experiments/plans/arc3_adaptive_public_portfolio_20261029.json",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_adaptive_v3_control/kernel-metadata.json",
+      "sha256": "c50e0a04afd103a088d042e25e92ba5617e6e572c37e190e9dd28a8c42fa702a"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_adaptive_v3_control/arc3_memory_adaptive_v3_control.ipynb",
+      "sha256": "c6984381214cc8dd5a52c97215c840a19ac9a43ea32c425a0eaca7ecae910d36"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_adaptive_v3_control/README.md",
+      "sha256": "e202f4959666cbc0aa0c135d121fc30d5709c14d01f1a6d48fbb36b11777607e"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-adaptive-v3-control",
+  "kernel_title": "ARC3 Memory Adaptive V3 Control",
+  "profiles": {
+    "adaptive": "adaptive_floor plus evidence-gated public mechanisms; high-risk mechanisms remain shadow/off",
+    "adaptive_floor": "v3 plus adaptive token/history/image budgets",
+    "full": "existing aggressive public composite",
+    "merged": "existing opt-in deterministic merge",
+    "safe": "existing risk-reduced public composite",
+    "v3": "exact score-30.23 memory method set"
+  },
+  "public_tricks": {
+    "disabled_high_risk_examples": [
+      "prediction gate",
+      "episodic evidence delta",
+      "goal predicate verifier",
+      "death repeat guard",
+      "winner-path replay",
+      "multi-pass ensemble"
+    ],
+    "module": "src/arc3_public_trick_portfolio.py",
+    "module_sha256": "33d0fb934c08917e27b73610015168e9782015c3f238cdcffac04616bb511b3e",
+    "registry_size": 39
+  },
+  "schema_version": 1,
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 672459
+  }
+}

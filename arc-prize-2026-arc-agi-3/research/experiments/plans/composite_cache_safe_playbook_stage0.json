@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-agi-boys-cache-safe-vs-public-control-stage0",
+  "created_at_utc": "2026-10-26T04:29:24Z",
+  "updated_at_utc": "2026-10-26T09:12:00Z",
+  "status": "frozen_waiting_user_dev_approval",
+  "public_reference": {
+    "kernel": "romantamrazov/the-agi-boys-i-am-better",
+    "version": 83,
+    "public_lb": 35.35,
+    "source_notebook": "research/external_notebooks/the_agi_boys/v083__scriptVersionId-359573474/source.ipynb",
+    "source_sha256": "8221f1e64ad7d4c8b3ecbbcbd83f68c9469707246484b0bbcaa5254da809905e",
+    "source_cells_sha256": "fd2aacbce9d12da74fc884fbf52f49a1b982aa22980226222b46fa2af3b9ef49",
+    "patch_sha256": "07fd859e7ce7ad8ac8a2f8f726d862660c1be1abc97560a63b5985703ddf7f4f",
+    "migration_audit": "research/ARC3_AGI_BOYS_NOTEBOOK_AUDIT.json"
+  },
+  "panel": "dev_default_10",
+  "panel_games": [
+    "lp85",
+    "sb26",
+    "tr87",
+    "ft09",
+    "tu93",
+    "re86",
+    "ar25",
+    "r11l",
+    "sc25",
+    "vc33"
+  ],
+  "passes_per_arm": 1,
+  "single_mechanism": [
+    "retain the safe-v3 action policy",
+    "keep the system-prompt playbook block stable between context trims",
+    "force one playbook prompt commit at each context trim",
+    "demote prior-level facts to assumed facts at level and RESET boundaries",
+    "emit one user-prompt transition notice after demotion",
+    "support evidence-backed reinforcement, retraction, and bounded plans",
+    "record cache-safe lifecycle and adoption telemetry"
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-agi-boys-public-control",
+      "profile": "agi_control",
+      "pushed_version": null,
+      "observed_status": "NOT_PUSHED_AFTER_FREEZE",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-agi-boys-cache-safe-playbook",
+      "profile": "agi_cache",
+      "pushed_version": null,
+      "observed_status": "NOT_PUSHED_AFTER_FREEZE",
+      "run_dir": null
+    }
+  },
+  "explicitly_disabled": [
+    "generic no-progress thresholds",
+    "fixed token or action hard cutoffs",
+    "context-drain forced-action checkpoints",
+    "prediction grammar",
+    "early fork",
+    "epistemic controller",
+    "goal-predicate verifier",
+    "winner-path replay in this arm",
+    "scheduler changes beyond the fixed ten-stream boundary",
+    "model training or fine-tuning"
+  ],
+  "gate": "src/arc3_nonregressive_stage0_gate.py",
+  "required_checks": [
+    "all ten dev_default_10 games are present",
+    "no crashed/error/failed/exception game state",
+    "no level-1 coverage regression",
+    "no game loses two levels",
+    "control profile is agi_control",
+    "treatment profile is agi_cache",
+    "both arms report startup_preflight.json with the requested RTX and complete target/draft shard graphs",
+    "control and treatment report identical target/draft asset fingerprints",
+    "both arms report server_health.json ready with positive elapsed time",
+    "combined generated tokens are positive and model actions exceed the warmup count",
+    "per-game request logs parse and contain no known_noop event while the guard is disabled",
+    "both profiles retain the exact public v83 runtime environment",
+    "all project-specific optional layers other than cache-safe evidence are disabled",
+    "both circuit breakers are installed and untriggered",
+    "one episodic telemetry file per game",
+    "one cache-safe evidence telemetry file per game",
+    "every evidence telemetry file contains fact-ranking counters and reports durable/rescue selections or inertness",
+    "every evidence telemetry file contains effect-digest schema and reports digest renders, events, and character footprint",
+    "every evidence telemetry file contains prompt-budget schema and reports rendered/dropped fact lines and omitted evidence refs",
+    "every evidence telemetry file contains plan-demotion schema and reports level/RESET plan clears",
+    "every evidence telemetry file contains playbook load-recovery schema and reports dropped or downgraded facts",
+    "playbook load-recovery schema reports blocked repairs and suppressed saves without pre-repair backup",
+    "playbook persistence-error telemetry is present and nonfatal",
+    "every evidence telemetry file contains event-log recovery schema and reports recovered/discarded line counts",
+    "event-log recovery schema reports append blocking when repair backup is unavailable",
+    "every evidence telemetry file contains per-fact usage schema and observed-effect counters",
+    "every evidence telemetry file contains unknown-fact and utility-shadow schema with behavior_change_applied=false",
+    "every evidence telemetry file contains current-state effect-hint schema and action-class counts",
+    "ordinary playbook updates do not increase system-prompt refreshes",
+    "context trims and transitions are reflected in lifecycle counters",
+    "retrieval adoption is non-inert on the treatment arm"
+  ],
+  "promotion_requirements": [
+    "four matched passes for screening",
+    "eight matched passes for promotion",
+    "completed-level wins greater than losses",
+    "RHAE wins greater than losses",
+    "net completed levels greater than zero",
+    "paired mean RHAE does not decrease",
+    "no stable always-solved control game loses a level",
+    "no gain concentrated in one game or one pass"
+  ],
+  "authorization": {
+    "approved_at_utc": "2026-10-26T05:06:30Z",
+    "approval_text": "批准 ARC3 AGI Boys cache-safe Stage-0 dev，两个 kernel 各 1 pass，不提交 scoring",
+    "approval_scope": "Historical approval for superseded clean-identity retries; it does not authorize the current frozen pair.",
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "remote_status": {
+    "current_frozen_pair_pushes": 0,
+    "current_frozen_pair_dev_runs": 0,
+    "competition_submissions": 0
+  },
+  "non_claims": [
+    "The candidate is not remotely validated.",
+    "Prompt-cache discipline does not prove a score gain.",
+    "No hidden-score evidence exists.",
+    "The approval covers kernel push and dev execution only.",
+    "No online scoring attempt is authorized by this plan."
+  ],
+  "stage0_diagnosis": {
+    "invalid_arm": "treatment_version_3",
+    "control_executed": false,
+    "server_ready": false,
+    "server_health_last_phase": "loading",
+    "server_health_elapsed_seconds": 1170.15,
+    "target_weight_load_seconds": 1104.91,
+    "model_precache_seconds": 1095.99,
+    "action_total": 1,
+    "tokens_total": 0,
+    "failure": "all games exhausted analyzer retries before SGLang became ready",
+    "cache_fault": false,
+    "source_identity_matches_local": true,
+    "corrective_changes": [
+      "raise first-request analyzer grace from 900 to 2400 seconds",
+      "start model precache immediately with 12 threads",
+      "remove duplicate precache start from the server launcher",
+      "allow 45 minutes per game in non-scoring dev"
+    ],
+    "clean_identity_requeue": {
+      "treatment_status": "KernelWorkerStatus.CANCEL_ACKNOWLEDGED",
+      "control_status": "KernelWorkerStatus.CANCEL_ACKNOWLEDGED",
+      "gpu_quota_remaining_hours": 20.75,
+      "cache_fault": false,
+      "interpretation": "Both fresh kernel identities failed to leave the Kaggle accelerator queue before cancellation."
+    }
+  },
+  "operating_consensus": "research/ARC3_NEXT_CANDIDATE_CONSENSUS_20261026.md",
+  "sprint_plan": "research/ARC3_EIGHT_DAY_SPRINT_20261026.md"
+}

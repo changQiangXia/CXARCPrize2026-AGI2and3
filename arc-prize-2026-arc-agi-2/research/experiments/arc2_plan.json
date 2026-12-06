@@ -1,0 +1,1302 @@
+{
+  "policy": {
+    "status": "active",
+    "training_from_scratch": false,
+    "pretrained_checkpoint_required": true,
+    "fine_tuning_allowed": true,
+    "max_parallel_training_jobs": 1,
+    "kaggle_online_role": "dev_validation_only",
+    "competition_submission": "requires_explicit_user_approval",
+    "applies_to": [
+      "arc-prize-2026-arc-agi-2",
+      "arc-prize-2026-arc-agi-3"
+    ],
+    "ledger_status": "completed_ttt_evidence"
+  },
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-2",
+    "metric": "pass_at_2_task_accuracy",
+    "baseline_cv": 28.47,
+    "created_at": "2026-10-21 23:27:17"
+  },
+  "hypotheses": [
+    {
+      "id": "H_GATED_POOL_A6F",
+      "claim": "Use a second independent TTT seed only for low-confidence outputs; median kgmon gate should recover a6f40cea_0 without losing baseline candidates.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-21 23:27:17",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": null,
+          "fold_deltas": [
+            -0.5
+          ],
+          "cost_hours": 0.22,
+          "notes": "Local A-only 4.5 task units; naive A+B pooled kgmon 4.0; pooled variant loses an A-correct candidate. Reject and iterate.",
+          "recorded_at": "2026-10-21 23:37:04"
+        }
+      ]
+    },
+    {
+      "id": "H_GATED_UNION",
+      "claim": "On low-confidence outputs, preserve primary top-2 evidence and include only each pass top-2 before reranking; this should avoid pooled-support amplification while recovering independent-pass coverage.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-21 23:37:04",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": null,
+          "fold_deltas": [
+            0.4167,
+            0.0
+          ],
+          "cost_hours": 0.22,
+          "notes": "Public seed panel +1.67; local a6f gain +0.5 task units; b5ca truth was generated but remained outside top2. Superseded by whole-pass comparison.",
+          "recorded_at": "2026-10-22 00:14:02"
+        }
+      ]
+    },
+    {
+      "id": "H_SEED_C_B5CA",
+      "claim": "For b5ca7ac4, a third independent TTT seed with new train/LoRA/eval seeds will move the generated correct grid into top 2, showing low-confidence tail reruns have measurable value.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-21 23:55:57",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": null,
+          "fold_deltas": [
+            1.0
+          ],
+          "cost_hours": 0.27,
+          "notes": "C pass generated correct grid at rank 2; best-pass selection recovered b5ca7ac4_0.",
+          "recorded_at": "2026-10-22 00:14:02"
+        }
+      ]
+    },
+    {
+      "id": "H_RANK_FUSION_Q04",
+      "claim": "On the least-confident 40% of outputs, fuse only within-pass candidate ranks and top-1 votes across independent TTT passes. This should recover cross-pass coverage without comparing incomparable raw kgmon scales or displacing a confident primary top-2.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-10-22 03:59:28",
+      "frozen": true,
+      "status": "keep",
+      "experiments": [
+        {
+          "cv": 30.555555555555554,
+          "fold_deltas": [
+            0.8333333333333339,
+            0.0,
+            0.0,
+            1.25,
+            0.0
+          ],
+          "cost_hours": 0.15,
+          "notes": "Public two-seed audit: +2.08 paired points, bootstrap 95% CI [0, 5], 3 outputs gained and 0 lost. Matched ten-output local replay remains 5.0 task units. Quantile sensitivity is a no-loss plateau at q=0.40-0.70, but task-disjoint nested threshold selection scores 28.89%, so the headline gain is not a fully unbiased estimate. The full serial local run completed all 120 A tasks and all 100 selected B-tail tasks with zero timeouts. At fixed q=0.4, A+B scored 26.944% versus 26.111% for A only, with two outputs gained and none lost. The post-hoc q=0.55-1.0 diagnostic reached 27.361%, but the fixed q=0.4 gate remains the candidate default. Eight outputs still require deterministic fallback and all local fallback outputs were wrong.",
+          "recorded_at": "2026-10-22 03:59:28",
+          "full_local_result": {
+            "completed_at_utc": "2026-10-22T18:17:33Z",
+            "a_tasks": 120,
+            "b_tail_tasks": 100,
+            "timeouts": 0,
+            "primary_percentage": 26.111111111111107,
+            "selected_percentage_q04": 26.944444444444443,
+            "diagnostic_best_percentage_q055_plus": 27.361111111111107,
+            "selected_outputs": 164,
+            "total_outputs": 172,
+            "fallback_outputs": 8,
+            "fallback_correct": 0,
+            "report": "research/FULL_EVAL_FINAL.json",
+            "submission_manifest": "kaggle_kernels/candidate_nvarc_adaptive/local_work/submission_full_eval_passA.json.manifest.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_GRID_FEATURE_RERANKER",
+      "claim": "Answer-free shape, palette, symmetry, and diversity features can rerank candidates that rank outside top-2 and improve task-disjoint out-of-fold pass@2.",
+      "mde": 1.0,
+      "min_fold_wins": 2,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-22 04:02:35",
+      "frozen": true,
+      "status": "pending_transformed_replication",
+      "experiments": [
+        {
+          "cv": 29.72222222222222,
+          "fold_deltas": [],
+          "cost_hours": 0.2,
+          "notes": "Task-disjoint five-fold logistic reranker across C in [0.01, 0.03, 0.1, 0.3, 1.0]. Best OOF 29.72 vs current rank-fusion 30.56; unconditional and low-confidence-only variants both regressed. Shape/palette hard constraints were neutral on low-confidence outputs and harmful globally. Not imported into the candidate.",
+          "recorded_at": "2026-10-22 04:02:35"
+        }
+      ]
+    },
+    {
+      "id": "H_SYMBOLIC_FALLBACK",
+      "claim": "A deterministic symbolic candidate generator can add useful candidate diversity or recover easy outputs when the NVARC model pool misses them.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.25,
+      "registered_at": "2026-10-22T07:10:00Z",
+      "frozen": true,
+      "status": "reject",
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [],
+          "cost_hours": 0.001,
+          "notes": "Ran the existing deterministic geometry/crop/recolor/tile baseline over all 120 evaluation tasks and all 172 outputs: 0/172 exact matches. It cannot add candidate diversity to the current ARC-AGI-2 pool and is not imported.",
+          "recorded_at": "2026-10-22T07:10:00Z",
+          "artifact": "research/symbolic_baseline_eval.json"
+        }
+      ]
+    },
+    {
+      "id": "H_THIRD_PASS_C_TAIL",
+      "claim": "On answer-free low-confidence outputs left unstable after passes A and B, one independent pass C can promote an already-generated or newly generated correct grid into the selected top two.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 8.0,
+      "registered_at": "2026-10-22T07:12:00Z",
+      "frozen": true,
+      "status": "planned",
+      "decision_rule": "Keep only if the three-pass selector has zero losses versus A+B on the full 120-task evaluation and gains at least one task-weighted output; otherwise revert.",
+      "selection_without_labels": "Choose C tasks only by low primary confidence, top-1 disagreement, candidate instability, or absence of candidates. Labels are used only for the final offline comparison.",
+      "kill": "Stop after at most 8 wall-clock GPU-hours or 12 targeted tasks if no new correct output appears; reject any selector that loses an A+B-correct output.",
+      "experiments": []
+    },
+    {
+      "id": "H_CONDITIONAL_C_FULLPOOL",
+      "claim": "At an equal 32-task tail budget, the conditional whole-pass selector has a solved-output advantage over fixed-q0.4 rank fusion on the complete 120-task A+B replay, rather than merely matching its aggregate score.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.25,
+      "registered_at": "2026-10-30T15:38:38Z",
+      "frozen": true,
+      "status": "kill",
+      "exposure": "An exploratory replay exposed equal 26.9444% aggregate scores before this confirmatory audit was registered; the audit therefore tests output-set uniqueness and cap/quantile robustness, not a blind first look.",
+      "decision_rule": "Keep the conditional whole-pass selector only if it has at least one solved output absent from fixed-q0.4 on the identical selected-task tail budget, has zero solved-output losses, and the support-cap/quantile Pareto reveals no less-noisy alternative with an equal or better output set.",
+      "kill": "Reject or keep shadow-only if the solved-output sets are identical, if any A+B-correct output is lost, or if any apparent unique gain appears only after post-hoc threshold/support-cap selection.",
+      "selection_without_labels": "Task routing uses only primary KGMon confidence, primary top-1 support, candidate coverage, and the fixed 32-task cap. Ground-truth labels are used only for offline scoring and diagnostics.",
+      "experiments": [
+        {
+          "cv": 26.944444444444443,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.15,
+          "notes": "Full 120-task A+B replay with an equal 32-task tail budget. Primary 26.1111% / 42 solved outputs; fixed-q0.4 and conditional-C both 26.9444% / 44 outputs with identical solved-output sets. Both recover 36a08778_1 and 8e5c0c38_1 and lose nothing. The 72-cell cap/quantile grid never beats 26.9444%; caps 2-3, 4, 8, and unbounded all match fixed-q0.4, while cap 1 loses 8e5c0c38_1. The intended b5ca7ac4 target is not selected by the default route: its primary KGMon is 0.0165 above the q=0.4 threshold, and it remains outside the 32-task cap throughout the pre-registered grid. Six uncovered tasks consume six of the 32 tail slots. Decision: shadow-only, no promotion.",
+          "recorded_at": "2026-10-30T15:42:36Z",
+          "artifact": "research/ARC2_CONDITIONAL_C_FULL_POOL_AUDIT_20261030.json",
+          "script": "src/audit_arc2_conditional_c_full_pool.py",
+          "full_pool_result": {
+            "task_count": 120,
+            "candidate_outputs": 164,
+            "primary_percentage": 26.111111111111107,
+            "fixed_q0.4_equal_budget_percentage": 26.944444444444443,
+            "conditional_c_percentage": 26.944444444444443,
+            "shared_gains": [
+              "36a08778_1",
+              "8e5c0c38_1"
+            ],
+            "conditional_unique_gains": [],
+            "conditional_unique_losses": [],
+            "pareto_cell_count": 72,
+            "pareto_best_percentage": 26.944444444444443,
+            "supported_caps_with_no_unique_gain": [
+              2,
+              3,
+              4,
+              8,
+              null
+            ],
+            "b5ca7ac4_selected_by_any_preregistered_route": false,
+            "default_selected_tasks": 32,
+            "default_ranked_eligible_tasks": 51,
+            "default_uncovered_tasks_selected": 6,
+            "decision": "shadow_only_no_unique_gain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_FALLBACK_GREEDY_ZEROSHOT",
+      "claim": "Deterministic greedy decoding from ARCAug D4/color views of the eight zero-candidate public outputs produces at least one exact grid, which can be placed only into vacant attempt slots without risking an existing KGMon answer.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-10-30T15:46:28Z",
+      "frozen": true,
+      "decision_rule": "Keep as an unused-slot filler only if at least one of the eight zero-candidate outputs is solved and every pre-existing attempt remains byte-exact.",
+      "kill": "Kill if no zero-candidate output is solved, if generated grids are invalid, or if integration would alter any occupied attempt.",
+      "selection_without_labels": "Tasks are fixed by the earlier full-pool coverage audit. Candidate ordering uses view vote count and augmented NLL only; exact-match labels are used after generation for evaluation.",
+      "status": "kill",
+      "experiments": [
+        {
+          "cv": 26.111111111111107,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.3124,
+          "notes": "Ran the exact local Qwen3-4B checkpoint without TTT over all six tasks and eight zero-candidate outputs. All generated grids were valid, but no truth grid appeared anywhere among 2-8 unique candidates per output; top-two exact matches remained 0/8. Total elapsed 1,124.6s. The result kills zero-shot greedy as a scoring improvement, although vacant-slot filling remains mathematically nonregressive.",
+          "recorded_at": "2026-10-30T16:12:02Z",
+          "artifact": "research/ARC2_FALLBACK_GREEDY_ZEROSHOT_AUDIT_20261030.json",
+          "script": "src/audit_arc2_greedy_fallback.py",
+          "result": {
+            "tasks": 6,
+            "zero_candidate_outputs": 8,
+            "exact_matches": [],
+            "truth_present_among_all_generated_candidates": false,
+            "all_grids_valid": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_FALLBACK_GREEDY_TTT",
+      "claim": "Applying the same deterministic greedy fallback only after per-task TTT will recover at least one exact zero-candidate output that zero-shot decoding misses.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-10-30T15:46:28Z",
+      "frozen": true,
+      "decision_rule": "Run only after the zero-shot arm is recorded. Keep only if TTT greedy adds at least one exact zero-candidate output, generated grids are valid, and a pre-existing occupied attempt is never changed.",
+      "kill": "Kill if no zero-candidate output is solved or if the measured TTT wall-clock cannot be bounded inside the existing per-task runtime.",
+      "selection_without_labels": "The same eight fixed zero-candidate outputs are used. Candidate ranking remains label-free; labels grade only the resulting top two.",
+      "status": "kill",
+      "experiments": [
+        {
+          "cv": 26.111111111111107,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.4067,
+          "notes": "Exact local Qwen3-4B TTT plus deterministic greedy fallback over all six tasks and eight zero-candidate outputs. All generated grids were valid, but no truth grid appeared anywhere among 3-8 unique candidates per output; top-two exact matches remained 0/8. Total elapsed 1,464.2s. TTT therefore does not rescue this targeted unused-slot filler. Vacant-slot filling remains safe but has no measured gain.",
+          "recorded_at": "2026-10-30T16:40:46Z",
+          "artifact": "research/ARC2_FALLBACK_GREEDY_TTT_AUDIT_20261031.json",
+          "script": "src/audit_arc2_greedy_fallback.py",
+          "result": {
+            "tasks": 6,
+            "zero_candidate_outputs": 8,
+            "exact_matches": [],
+            "truth_present_among_all_generated_candidates": false,
+            "all_grids_valid": true,
+            "mean_task_seconds": 243.5833
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_UNCOVERED_TAIL",
+      "claim": "One independent full TTT+DFS tail pass, triggered only by outputs with zero primary candidates, generates at least one exact grid in the top two of the six affected public tasks while leaving every existing attempt unchanged.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-10-30T16:58:28Z",
+      "frozen": true,
+      "status": "kill",
+      "decision_rule": "Keep only if at least one previously uncovered output becomes exact in the tail top two, all generated grids are valid, and integration changes no occupied attempt.",
+      "kill": "Kill if no uncovered output is solved, if any generated grid is invalid, or if the tail pass cannot preserve the existing submission fail-open.",
+      "selection_without_labels": "The trigger uses only absence of primary decoded candidates. Different TTT seeds are fixed before the local run; labels are used only for evaluation.",
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.5472,
+          "notes": "Full serial TTT+DFS tail run over all six previously uncovered public tasks completed. Only 446ef5d2_1 and 5dbc8537_0 generated any decoded candidates; the other six outputs remained uncovered. Neither generated output contained the truth at any rank, so top-two exact matches were 0/8 and task-unit delta was 0. The GPU work completed normally; the first post-run audit invocation hit a local runner helper bug after all candidate files were written, then the fixed audit was rerun from those files without repeating inference.",
+          "recorded_at": "2026-10-31T01:29:00+08:00",
+          "artifact": "research/ARC2_UNCOVERED_TAIL_LOCAL_RUN_20261031.json",
+          "script": "src/reproduce_arc2_uncovered_tail_local.py",
+          "result": {
+            "tasks": 6,
+            "outputs": 8,
+            "candidate_outputs": 2,
+            "uncovered_outputs_remaining": 6,
+            "truth_present_among_all_generated_candidates": false,
+            "top_two_exact_outputs": 0,
+            "task_unit_delta": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_TRM_PUBLIC_CHECKPOINT",
+      "claim": "The public TRM checkpoint adds at least one exact answer outside the Qwen pool on a fixed missed-output panel.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-10-31T23:16:38Z",
+      "frozen": true,
+      "status": "kill",
+      "decision_rule": "Promote only for a net-new exact truth outside the complete Qwen pool, zero incumbent loss and unchanged attempt 1.",
+      "kill": "Kill if TRM exact outputs are zero or all exact grids already exist in the Qwen candidate pool.",
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.25,
+          "recorded_at": "2026-10-31T23:16:38Z",
+          "notes": "Eight tasks and fourteen outputs; epoch-2000 and epoch-4000 each produced zero exact outputs. All four merge policies were neutral, and no TRM exact truth was outside the 493-candidate Qwen panel pool.",
+          "artifact": "research/ARC2_TRM_SCREEN_AUDIT_20261101.json",
+          "result": {
+            "tasks": 8,
+            "outputs": 14,
+            "trm_exact_outputs": 0,
+            "new_truth_outside_qwen_pool": 0,
+            "safe_gain": 0.0,
+            "safe_loss": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_K2_STATIC_LEARNER",
+      "claim": "The public K2 static learner contributes exact answers or useful independent candidate ranking.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.25,
+      "registered_at": "2026-10-31T23:31:00Z",
+      "frozen": true,
+      "status": "kill",
+      "decision_rule": "Promote only for net-new exact output or truth top-one ranking above half of the fixed selection-miss panel.",
+      "kill": "Kill if exact score is zero and truth has no top-one ranking signal.",
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.1,
+          "recorded_at": "2026-10-31T23:31:00Z",
+          "notes": "K2 produced zero exact outputs over all 172 public evaluation outputs. On 16 Qwen selection misses, K2 pixel distance ranked truth first 0/16 and in the top three only 3/16.",
+          "artifact": "research/ARC2_FROZEN_RANKER_AUDIT_20261101.json",
+          "script": "src/audit_arc2_frozen_learner.py",
+          "result": {
+            "outputs": 172,
+            "exact_outputs": 0,
+            "selection_misses": 16,
+            "truth_top1": 0,
+            "truth_top3": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_TASK_COLOR_CANONICAL_VIEW",
+      "claim": "A task-wide frequency-ranked colour permutation adds exact candidate coverage on duplicate wrong attempts.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-31T23:38:00Z",
+      "frozen": true,
+      "status": "kill",
+      "decision_rule": "Promote only for at least one net-new exact candidate and no exact loss under safe duplicate filling.",
+      "kill": "Kill if the complete canonical candidate pool has no exact truth.",
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.4,
+          "recorded_at": "2026-10-31T23:38:00Z",
+          "notes": "Four tasks and seven duplicate wrong outputs produced 39 candidate files but zero exact candidates. Two outputs had covered slots; safe merge gained zero and lost zero.",
+          "artifact": "research/ARC2_COLOR_CANONICAL_SCREEN_20261101.json",
+          "script": "src/run_arc2_color_canonical_panel.py",
+          "result": {
+            "tasks": 4,
+            "outputs": 7,
+            "candidate_files": 39,
+            "exact_candidates": 0,
+            "safe_gain": 0.0,
+            "safe_loss": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_EXACT_RULE_SAFE_OVERLAY",
+      "claim": "High-precision demonstration-exact rules add exact answers outside the matched Qwen attempts.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-10-31T23:42:00Z",
+      "frozen": true,
+      "status": "kill",
+      "decision_rule": "Promote only when the safe overlay gains at least one exact output with zero loss.",
+      "kill": "Kill if every rule prediction on a preregistered matched panel is already present among Qwen's attempts.",
+      "experiments": [
+        {
+          "cv": 100.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.18,
+          "recorded_at": "2026-11-01T00:00:52Z",
+          "notes": "The preregistered eight-task matched Qwen/Astra panel solved 8/8 without any overlay. All eight exact-rule predictions were already present in Qwen's attempts; safe and aggressive overlays both activated zero and changed zero outputs.",
+          "artifact": "research/ARC2_EXACT_RULE_QWEN_PANEL_AUDIT_20261101.json",
+          "script": "src/audit_arc2_exact_rule_qwen_panel.py",
+          "result": {
+            "tasks": 8,
+            "outputs": 8,
+            "control_exact": 8,
+            "safe_exact": 8,
+            "safe_gain": 0,
+            "safe_loss": 0,
+            "aggressive_gain": 0,
+            "aggressive_loss": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_PUBLIC_MODEL_REFRESH_20261101",
+      "claim": "An independently sourced public ARC model or symbolic branch adds exact candidate coverage over Qwen/Astra.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-11-01T00:05:26Z",
+      "frozen": true,
+      "status": "kill",
+      "decision_rule": "Promote only for a net-new exact grid outside the complete Qwen pool with zero loss.",
+      "kill": "Kill when all sources are redundant, zero-exact, or fail to transfer to public evaluation.",
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.1,
+          "recorded_at": "2026-11-01T00:05:26Z",
+          "notes": "Nabidnur symmetry/hole/path primitives produced four exact public-evaluation grids, all already present in Qwen. Trelis 200k TRM was flat at 10% on its ten-task panel. Verantyx pure DSL attempted 19 tasks and solved zero.",
+          "artifact": "research/ARC2_PUBLIC_MODEL_REFRESH_20261101.md",
+          "script": "src/audit_arc2_nabidnur_primitives.py",
+          "result": {
+            "nabidnur_unique_predictions": 4,
+            "nabidnur_exact_outside_qwen": 0,
+            "trelis_trm_best_task_score": 10.0,
+            "verantyx_eval_exact_tasks": 0,
+            "safe_gain": 0.0,
+            "safe_loss": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H_NABIDNUR_HOLDOUT_SFT",
+      "claim": "A D4-complete completion-only LoRA trained without the 240 scored-test-shaped public tasks adds at least one exact output on a fixed 24-task task-disjoint confirmation panel after freezing control attempt 1, with zero incumbent losses and no budget timeouts.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 5.0,
+      "registered_at": "2026-11-01 09:07:43",
+      "frozen": true,
+      "experiments": [],
+      "amended_at": "2026-11-01 09:11:54"
+    },
+    {
+      "id": "H_RANK_INTERLEAVE_POSTHOC",
+      "claim": "A full-probmul or probability/vote interleaved attempt-2 overlay recovers at least two public missed outputs with zero losses and enough replacement precision to justify independent confirmation.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-11-01 09:11:45",
+      "frozen": true,
+      "status": "kill",
+      "decision_rule": "The score gain is not enough when replacement precision is below 0.5 or the output churn is broad.",
+      "kill": "Kill as a finalist if two public gains require changing 37 outputs with 5.4% replacement precision, even when no public loss is observed.",
+      "experiments": [
+        {
+          "cv": 29.02777777777778,
+          "fold_deltas": [
+            1.613,
+            0.0,
+            3.571,
+            0.0,
+            0.0
+          ],
+          "cost_hours": 0.1,
+          "notes": "Post-hoc cached-pool audit; full-probmul attempt-2 overlay gains 7ed72f31_0 and c7f57c3e_0 with no public loss, but changes 37 outputs and replacement precision is only 5.4%. Test-matched delta is +1.096 with the same low precision. The public Junaid interleaving adds no unique output beyond full-probmul. Reject/shadow-only under the predeclared selectivity gate.",
+          "recorded_at": "2026-11-01 09:11:45"
+        }
+      ]
+    },
+    {
+      "id": "H_KGMON_SHAPE_PRIOR",
+      "claim": "A demonstration-derived output-shape bonus of 0.5 on KGMon recovers at least one public-evaluation missed output with zero exact losses under both uniform and test-matched task weights.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-11-01 09:14:10",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 28.194444444444443,
+          "fold_deltas": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cost_hours": 0.1,
+          "notes": "Exact and broad demonstration-shape priors at lambda=0.5 both gain one public output in full two-attempt ranking but change about 74 outputs and alter 47 attempt_1 slots. The attempt-2-only overlay gains one but loses one under both uniform and test-matched weights, with score delta 0.0 uniform and -0.206 matched. Reject; the public 120 rescues/0 harms claim does not reproduce on this candidate pool.",
+          "recorded_at": "2026-11-01 09:14:35"
+        }
+      ]
+    },
+    {
+      "id": "H_LEGAL_GRID_DFS",
+      "claim": "Per-branch legal-grid grammar pruning increases exact candidate coverage on the fixed eight-task panel at the same DFS wall-clock budget with zero best-beam regressions.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-11-01 09:15:56",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": null,
+          "fold_deltas": [],
+          "cost_hours": 0.04,
+          "notes": "Actual-model one-task smoke (28a6681f) completed successfully with valid rectangular output and no control loss, but neither arm solved the task. Grammar produced 10 candidate groups / 22 samples versus control 13 / 36, with no exact coverage change. This is schema/runtime evidence only; fixed eight-task panel still required, so the hypothesis remains pending.",
+          "recorded_at": "2026-11-01 09:33:37"
+        }
+      ]
+    },
+    {
+      "id": "H_ADAPTER_CONFIDENT_NOVELTY_EVAL16",
+      "claim": "On 16 task-disjoint public-evaluation tasks, the confident-slot adapter novelty rule gains at least one exact output while losing none of the control solved outputs, with control attempt 1 frozen and no timeouts.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 3.0,
+      "registered_at": "2026-11-01 09:18:14",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 37.5,
+          "fold_deltas": [
+            6.25
+          ],
+          "cost_hours": 1.42,
+          "notes": "Independent 16-task test-matched panel completed. Control 31.25% / 5 solved; full adapter treatment 31.25% with gains 800d221b_0 and 8f3a5a89_0 but losses 6e453dd6_0 and eee78d87_0; confident-slot diversity composite 37.50% / 6 solved, gain only 8f3a5a89_0, zero loss, one changed output, attempt1 unchanged, no timeout, schema valid. Report research/ARC2_ADAPTER_CONFIDENT_NOVELTY_EVAL16_20261101.json.",
+          "recorded_at": "2026-11-01 11:01:03"
+        }
+      ]
+    },
+    {
+      "id": "H_NABIDNUR_SFT_ROTATIONS_PILOT",
+      "claim": "A completion-only global LoRA trained on four fixed augmented views per public training task improves exact pass@2 on a fixed eight-task task-disjoint evaluation panel with attempt 1 frozen.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-11-01 09:30:10",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 35.41666666666667,
+          "fold_deltas": [
+            12.5
+          ],
+          "cost_hours": 1.0,
+          "notes": "Completed A pass on 8 tasks plus 6 uncertain-task B tails with no timeout. Control 22.9167% / 3 solved outputs; adapter 35.4167% / 4 solved. Gain 31f7f899_0, zero selected losses, zero oracle losses. Adapter newly covers 31f7f899_0 and 1ae2feb7_1 in the raw pool. Adapter SHA e975ff4847fba125b210546ea9090d4466fabab22828dc108eb37b49ac3b8546. Eight-task evidence only; independent 16-task confirmation registered before that run.",
+          "recorded_at": "2026-11-01 09:30:10"
+        }
+      ]
+    },
+    {
+      "id": "H_ADAPTER_DIVERSITY_COMPOSITE",
+      "claim": "A base A+B plus adapter-C composite preserves base attempt 1, gains at least one exact output on a task-disjoint confirmation panel, and loses no base solved output.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 3.0,
+      "registered_at": "2026-11-01 09:54:54",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 37.5,
+          "fold_deltas": [
+            6.25
+          ],
+          "cost_hours": 1.42,
+          "notes": "Candidate architecture built and statically validated (28 checks, 142 tests). Base A+B plus adapter-C composite confirms on 16 tasks: 31.25% -> 37.50%, one gain (8f3a5a89_0), zero loss. The separate eight-task pilot contributes 31f7f899_0. Private compressed adapter dataset created and processed as raw 1,057,197,744-byte safetensors. Dev remains unauthorized.",
+          "recorded_at": "2026-11-01 11:01:03"
+        }
+      ]
+    },
+    {
+      "id": "H_NABIDNUR_HOLDOUT_SFT",
+      "claim": "A completion-only global LoRA trained on all eight D4 geometry families while excluding the 240 test-shaped public tasks improves safe or confident-novelty pass@2 on a fixed task-disjoint 24-task panel with attempt 1 frozen.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 4.0,
+      "registered_at": "2026-11-01 09:06:47",
+      "frozen": true,
+      "experiments": [],
+      "plan": "research/experiments/plans/arc2_nabidnur_holdout_sft.json"
+    },
+    {
+      "id": "H_D4_LOO_HOLDOUT_SFT",
+      "claim": "A D4-augmented leave-one-demonstration-out LoRA adds at least one net-new exact output on the fixed 24-task task-disjoint panel without losing an incumbent solve, and is not dominated by the plain D4-corpus adapter.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 4.0,
+      "registered_at": "2026-11-01 11:12:00",
+      "frozen": true,
+      "experiments": [],
+      "plan": "research/experiments/plans/arc2_d4_loo_holdout_sft.json"
+    },
+    {
+      "id": "H_DEMO_SWAP_ATTEMPT2_172",
+      "claim": "Freezing the S0 attempt 1 and using TTT or base demo-swap likelihood only as the attempt-2 challenger adds exact public-evaluation coverage without losses.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-11-01 12:54:00",
+      "frozen": true,
+      "status": "kill",
+      "experiments": [
+        {
+          "cv": 34.333333333333336,
+          "fold_deltas": [
+            -3.3333333333333286
+          ],
+          "cost_hours": 0.1,
+          "notes": "Full 120-task / 172-output public replay: control 37.6667, fixed attempt1 plus DC-TTT challenger 34.3333, delta -3.3333, 2 wins / 7 losses, precision 2.35%. DC-base -3.3333, TTT/base fusion -3.0, fixed Borda-TTT exactly 0 with 2 wins / 2 losses. Reference-centered candidate-dump ranking is identical to absolute DC ordering on all 139 scored outputs. The 20-task candidate-dump +1 signal did not replicate. Report research/ARC2_DEMO_SWAP_ATTEMPT2_172_20261101.md.",
+          "recorded_at": "2026-11-01 12:58:00"
+        }
+      ],
+      "plan": "research/experiments/plans/arc2_demo_swap_attempt2_172.json"
+    },
+    {
+      "id": "H_STARVED_DEEP_FILL",
+      "claim": "A low-probability independent deep decode can fill the duplicated second slot of starved public-evaluation outputs with at least one exact grid, while leaving attempt 1 and every existing exact output unchanged.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-01 12:58:00",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.332,
+          "notes": "Three fixed public-eval tasks / four target outputs: all terminal, no timeout, attempt-1 unchanged, no loss, but no net-new exact output. f560132c_0 attempt2 changed to a non-truth deep candidate with no score effect. Decision kill_starved_deep. Artifact research/ARC2_STARVED_DEEP_FILL_20261101.json.",
+          "recorded_at": "2026-11-02 01:51:32"
+        }
+      ],
+      "plan": "research/arc2_starved_deep_fill/panel_manifest.json"
+    },
+    {
+      "id": "H_D4_PERM1_HOLDOUT_SFT",
+      "claim": "Changing the colour-permutation slot for each of eight D4 views produces an adapter with complementary exact coverage relative to the perm0 holdout D4 adapter on the alternate public-evaluation panel.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-11-01 13:10:00",
+      "frozen": true,
+      "experiments": [],
+      "plan": "research/experiments/plans/arc2_d4_perm1_holdout_sft.json"
+    },
+    {
+      "id": "H_ANCHORED_ADAPTER_NOVELTY",
+      "claim": "Requiring the adapter top-1 to equal the primary A top-1 before trusting a lower-ranked novel adapter grid retains both observed adapter gains while improving nonregression safety.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-01 13:11:00",
+      "frozen": true,
+      "experiments": [],
+      "plan": "research/experiments/plans/arc2_anchored_adapter_novelty.json"
+    },
+    {
+      "id": "H_LINE_STRUCTURE_SELECTOR",
+      "claim": "A candidate with at least twice the complete-line structural score of attempt 1 can fill attempt 2 without changing known exact outputs.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.2,
+      "registered_at": "2026-11-01 13:15:00",
+      "frozen": true,
+      "status": "reject",
+      "experiments": [
+        {
+          "cv": null,
+          "fold_deltas": [],
+          "cost_hours": 0.2,
+          "notes": "Public and independent seed-0 source selected d59b0160_0 exact with no losses. Five existing independent targeted/stress panels had zero losses but also zero triggers and zero gains, so they are inconclusive. Two new transformed d59 panels with fresh salts were registered and prepared before their GPU runs.",
+          "recorded_at": "2026-11-01 13:18:00"
+        }
+      ],
+      "plan": "research/experiments/plans/arc2_line_structure_selector.json"
+    },
+    {
+      "id": "H_TOP3_ATTEMPT2",
+      "claim": "Using the third KGMon candidate as attempt 2 can recover low-rank exact candidates without loss.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-11-01 13:58:00",
+      "frozen": true,
+      "status": "reject",
+      "experiments": [
+        {
+          "cv": null,
+          "fold_deltas": [],
+          "cost_hours": 0.1,
+          "notes": "D4 24-task panel gained 3e980e27_0 with zero loss and 9 changes. Broad public replay changed 122 outputs, gained 3 and lost 8, delta -2.5 task units. Kill.",
+          "recorded_at": "2026-11-01 13:58:00"
+        }
+      ],
+      "plan": "research/experiments/plans/arc2_top3_attempt2.json"
+    },
+    {
+      "id": "ARC2_D4_MIX8_HOLDOUT_SFT",
+      "claim": "Mixed color-permutation D4 LoRA adds at least one exact pass-at-2 output beyond fixed perm0 on a task-disjoint panel, with zero known output losses.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-01 14:12:47",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "ARC2_ADAPTER_RANK2_CAP",
+      "claim": "Capping anchored adapter novelty at rank 2 preserves observed gains while reducing risky attempt-2 replacements.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-11-01 14:16:39",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "ARC2_D4_FULL_SHADOW_SFT",
+      "claim": "After task-disjoint confirmation, a full 1000-task D4 LoRA adds an exact public-evaluation output beyond the 760-task adapter with zero known losses.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-01 14:22:55",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "ARC2_LEGC_4B_SMOKE",
+      "claim": "The verified-DSL induction pre-pass can produce at least one exact output on the fixed confirmation panel with the available 4B model and attempt-2-only fail-open merge.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.25,
+      "registered_at": "2026-11-01 14:24:37",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "ARC2_HALFCOST_TRIPLE_PASS",
+      "claim": "Half-cost NVARC passes with independent seeds add an exact panel output while preserving attempt 1 and all known solved outputs.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-11-01 14:40:58",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H_STDLIB_OBJECT_REMAP_BANK",
+      "claim": "A programme-signature-gated object move/recolour bank inferred from demonstrations adds an exact output across the full training audit with zero wrong signatures.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.2,
+      "registered_at": "2026-11-02 01:26:42",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 31.666666666666664,
+          "fold_deltas": [
+            0.416666666666664
+          ],
+          "cost_hours": 0.2,
+          "notes": "Public test-shaped floor 31.25 -> 31.6667, 81 -> 82 exact outputs, 75 -> 76 tasks. Full training 346/346 unique predictions exact, wrong 0. Added 342dd610_0. Artifact research/ARC2_EXTENDED_RULES_AUDIT_20261102.json and candidate_arc2_rule_skip_object_remap_union.",
+          "recorded_at": "2026-11-02 01:26:45"
+        }
+      ]
+    },
+    {
+      "id": "H_SYMBOLIC_V2_44",
+      "claim": "The public 44-primitive symbolic synthesizer adds a unique exact output beyond the verified-search union on the test-shaped and full-training audits.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-11-02 01:26:49",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 31.25,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.1,
+          "notes": "240 test-shaped tasks: exact attempt in 24 outputs, only 8 exact-program descriptions, but 0 unique combined exact outputs after union; low-precision transduction fallback produced 18 wrong unique rows. Reject. Artifact research/ARC2_SYMBOLIC_V2_TEST_20261102.json.",
+          "recorded_at": "2026-11-02 01:26:51"
+        }
+      ]
+    },
+    {
+      "id": "H_DC_DEMOSWAP_PUBLIC",
+      "claim": "Demonstration-consistency or demo-swap likelihood re-ranking improves pass-at-2 selection over the baseline KGMon selector on the 172 public-evaluation outputs.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.0,
+      "registered_at": "2026-11-02 01:26:56",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 28.06,
+          "fold_deltas": [
+            -2.5
+          ],
+          "cost_hours": 0.0,
+          "notes": "Public Candice audit: S1_base 3 wins/12 losses, S1_ttt 2 wins/5 losses, independent checker OL 1 win/5 losses; paired demonstrations misunderstood. Reject as selector, retain only as possible diverse signal if independently verified.",
+          "recorded_at": "2026-11-02 01:27:00"
+        }
+      ]
+    },
+    {
+      "id": "H_P4_CROSS_FAMILY_REAL",
+      "claim": "A structurally distinct cross-family second candidate adds real-ARC coverage over marginal top-two selection while preserving all incumbent solves.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.0,
+      "registered_at": "2026-11-02 01:27:05",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 29.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.0,
+          "notes": "Public decision-relevant solver v6s A/B: structurally distinct second candidate never existed in real top-8 pools; v3 and P4 submissions byte-identical. Reject on real ARC, retain synthetic law only.",
+          "recorded_at": "2026-11-02 01:27:06"
+        }
+      ]
+    },
+    {
+      "id": "H_STDLIB_DEPTH3",
+      "claim": "Depth-3 stdlib DSL search adds a unique exact test-shaped output beyond the depth-2 programme portfolio without any wrong unique prediction.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-11-02 01:28:57",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 31.666666666666664,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.1,
+          "notes": "240 tasks, depth 3, 2s, 8 workers: same 10 unique exact outputs as depth 2; union still 82 outputs/76 tasks, wrong 0. No incremental coverage. Artifact research/ARC2_STDLIB_DSL_DEPTH3_TEST_20261102.json.",
+          "recorded_at": "2026-11-02 01:28:59"
+        }
+      ]
+    },
+    {
+      "id": "H_OBJECT_D4",
+      "claim": "Object-level D4 rotation/flip plus translation/recolour adds a unique exact test-shaped output beyond the existing exact-rule and verified-search union without losses or wrong predictions.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.05,
+      "registered_at": "2026-11-02 02:16:08",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 31.666666666666664,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.05,
+          "notes": "Parallel 240-task test-shaped audit with component cap 7: only 1 unique object-D4 hit, overlapping existing 25ff71a9 rules; after combining the prior object-remap bank there are 0 new exact outputs. Test without prior bank gives 81/75 and no wrong; zero gain. Artifact research/ARC2_OBJECT_D4_TEST_20261102.json. Kill.",
+          "recorded_at": "2026-11-02 02:16:13"
+        },
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.02,
+          "notes": "Public-evaluation targeted audit: 120 tasks, 8 workers, component cap 7; object-D4 cache produced 0 unique outputs, 0 exact, 0 wrong. Artifact research/ARC2_OBJECT_D4_EVAL_20261102.json.",
+          "recorded_at": "2026-11-02 02:17:27"
+        },
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.02,
+          "notes": "Public-evaluation targeted audit with parallel cache and component cap 7: 120 tasks produced 0 unique object-D4 hits, 0 exact, 0 wrong. Artifact research/ARC2_OBJECT_D4_EVAL_20261102.json.",
+          "recorded_at": "2026-11-02 02:17:43"
+        }
+      ]
+    },
+    {
+      "id": "H_DC_FREE_OPTION",
+      "claim": "A duplicate-only demo-swap second-slot fill can gain exact outputs without ever risking a unique incumbent attempt, because duplicate slots carry no extra information.",
+      "mde": 0.833,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.02,
+      "registered_at": "2026-11-02 02:32:57",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 37.666666666666664,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.02,
+          "notes": "Full 172-output public instrumentation: S0 top two are already distinct on every output, so duplicate-only DC_ttt, DC_base and agreed-challenger policies change 0 slots and gain 0. Artifact research/ARC2_DEMO_SWAP_FREE_OPTION_20261102.json.",
+          "recorded_at": "2026-11-02 02:33:00"
+        }
+      ]
+    },
+    {
+      "id": "H_FULL_D4_ADAPTER_4TASK",
+      "claim": "Full 1000-task D4 adapter finds an exact output outside the frozen base pool on the fixed four-task screen with zero known losses.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.4,
+      "registered_at": "2026-11-02 03:13:05",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 25.0,
+          "fold_deltas": [
+            25.0
+          ],
+          "cost_hours": 0.32,
+          "notes": "Four-task matched screen: control 0.0, full adapter A/B 25.0; gain 8f3a5a89_0, zero losses, attempt1 unchanged, no timeout. The gain repeats the earlier 760-task adapter gain; 800d221b truth moved to adapter rank3 but was not selected. Screen passes but independent confirmation remains pending.",
+          "recorded_at": "2026-11-02 03:52:11"
+        }
+      ]
+    },
+    {
+      "id": "H_TASK_LOO_TTT_4TASK",
+      "claim": "Per-task leave-one-demonstration-out TTT finds an exact output outside the frozen base pool on the fixed four-task screen with zero known losses.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-02 03:13:05",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 75.0,
+          "fold_deltas": [
+            75.0
+          ],
+          "cost_hours": 0.52,
+          "notes": "A-only one-pass screen: control 0.0; LOO TTT selected 3/4 exact outputs (31f7f899_0, 800d221b_0, 8f3a5a89_0); 332f06d7 remained unsolved; all four A tasks terminal, no timeout. This matches the deployment one-pass architecture and produced more exact coverage than the base pool. Preservation check on dev control 6e453dd6 pending.",
+          "recorded_at": "2026-11-02 04:18:14"
+        }
+      ]
+    },
+    {
+      "id": "H_VERIFIED_CODE_AGENT_4TASK",
+      "claim": "Four sampled Python transform programs, gated by exact demonstration reproduction and two-program agreement, find an exact output outside the frozen base pool on the fixed four-task screen.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-02 03:13:05",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.05,
+          "notes": "Kill local Qwen2.5-Coder-7B program agent. Four tasks x four samples extracted 16/16 programs but 0 reproduced all demonstrations; JSON-format 8f3a5a89 with 16 samples had 0 programs matching even one demonstration. No verified candidates, zero exact outputs.",
+          "recorded_at": "2026-11-02 04:28:53"
+        },
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.05,
+          "notes": "Targeted retry on the two actual-A/B semantic misses. Six programs per task were extracted for 3dc255db and 4c7dc4dd (12/12), but 0 reproduced all demonstrations. No candidate entered the safe finalist. Artifact research/ARC2_CODE_AGENT_KEY2_20261102.json.",
+          "recorded_at": "2026-11-02T14:05:00Z"
+        }
+      ]
+    },
+    {
+      "id": "H_STAGED_LOO_GAIN_PRESERVE4",
+      "claim": "Train the ordinary task TTT first, then continue on leave-one-demonstration-out rows at a lower learning rate; this preserves the known eee78d87 solution while retaining exact gains on 31f7f899, 8f3a5a89 and 800d221b.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-02 04:37:59",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 75.0,
+          "fold_deltas": [
+            50.0
+          ],
+          "cost_hours": 0.45,
+          "notes": "Staged LOO lr=1e-5 preserved eee78d87_0 and added 31f7f899_0 plus 800d221b_0. Control 25.0 -> treatment 75.0, delta +50.0, zero selected losses, all four A tasks terminal, no timeout. It did not recover 8f3a5a89_0. Staged kernel candidate built and validated; dev pending.",
+          "recorded_at": "2026-11-02 04:59:48"
+        },
+        {
+          "cv": 62.5,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.7,
+          "notes": "Eight-task / fourteen-output A-only confirmation: control 62.5 and staged 62.5; all eight previously solved outputs preserved; zero losses and no timeouts. Treatment produced one new oracle candidate (d35bdbdc_1) that remained outside top two, so this is preservation evidence rather than a new selected gain. Artifact research/ARC2_STAGED_LOO_CONFIRM8_A_ONLY_20261102.json.",
+          "recorded_at": "2026-11-02 06:06:06"
+        },
+        {
+          "cv": 66.6666667,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.35,
+          "notes": "Remote dev v2 reached COMPLETE. Of the three expected outputs, 800d221b_0 and eee78d87_0 were exact but 31f7f899_0 did not replicate; Reload score 5.0. Rule and expert overlays did not alter these outputs. This is a dev-completeness pass but not a promotion pass; scoring is forbidden because the daily quota is already consumed and the local gain is not robust. Receipt research/ARC2_STAGED_LOO_DEV_V2_RECEIPT_20261102.json.",
+          "recorded_at": "2026-11-02 06:28:16"
+        }
+      ]
+    },
+    {
+      "id": "H_STAGED_LOO_AUG2_4TASK",
+      "claim": "Two D4/colour LOO augmentations per held-out demonstration at staged learning rate 1e-5 recover 8f3a5a89 while preserving eee78d87 and retaining gains on 31f7f899 and 800d221b.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.6,
+      "registered_at": "2026-11-02 05:26:05",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.12,
+          "notes": "Kill after first task: staged LOO with two D4/colour augmentations per held-out demonstration (48 LOO steps) and lr=1e-5 produced 7 unique candidates for 8f3a5a89 but no truth. Further tasks were stopped to avoid overfitting an unpromising augmentation-budget axis.",
+          "recorded_at": "2026-11-02 05:30:56"
+        }
+      ]
+    },
+    {
+      "id": "H_STAGED_LOO_SCOPE_GUARD",
+      "claim": "Freezing embed_tokens/lm_head during staged leave-one-demonstration-out TTT will preserve the staged gains on 31f7f899 and 800d221b while reducing selected-output churn on previously correct controls; the attention-only arm tests whether q/k/v/o updates alone are sufficient.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-11-02 05:58:36",
+      "frozen": true,
+      "status": "mixed_complementary_no_single_pass_winner",
+      "experiments": [
+        {
+          "cv": null,
+          "fold_deltas": [],
+          "cost_hours": 0.7,
+          "notes": "Prerequisite confirmation: eight balanced public-evaluation tasks / fourteen outputs. A-pass control and staged both scored 62.5, preserving all eight control outputs with zero selected losses and no timeouts. Treatment generated a new oracle candidate for d35bdbdc_1 but kept it outside top two, so this run is preservation evidence only and the scope arms still need to retain the separate 31f7f899/800d221b gains. Artifact research/ARC2_STAGED_LOO_CONFIRM8_A_ONLY_20261102.json.",
+          "recorded_at": "2026-11-02 06:05:33"
+        },
+        {
+          "cv": 75.0,
+          "fold_deltas": [
+            50.0
+          ],
+          "cost_hours": 0.3,
+          "notes": "no_embed_head scope on the fixed four-task gain/preserve panel: control 25, treatment 75, zero selected losses. It retained 31f7f899, recovered 8f3a5a89, but lost the all-scope 800d221b gain. The arm is complementary rather than nonregressive relative to the existing all-scope staged finalist; attention-only scope is running next. Artifact research/ARC2_STAGED_LOO_SCOPE_NOHEAD4_A_ONLY_20261102.json.",
+          "recorded_at": "2026-11-02 06:24:30"
+        },
+        {
+          "cv": 50.0,
+          "fold_deltas": [
+            25.0
+          ],
+          "cost_hours": 0.3,
+          "notes": "attention-only scope produced 50/100 raw: it gained 8f3a5a89_0 and 800d221b_0 but lost control eee78d87_0. Diversity merge stayed at 50 and cannot count as a deployable candidate. Kill attention-only as a single-pass replacement. Artifact research/ARC2_STAGED_LOO_SCOPE_ATTENTION4_A_ONLY_20261102.json.",
+          "recorded_at": "2026-11-02 06:42:19"
+        },
+        {
+          "cv": 25.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.25,
+          "notes": "Single-pass head-delta interpolation at scale 0.5 produced control score 25 with no gains and zero losses. It did not retain either the all-scope 800d221b gain or the no_embed_head 8f3a5a89 gain. Kill this interpolation point; endpoint scopes remain complementary but no deployable single-pass winner yet. Artifact research/ARC2_STAGED_LOO_SCOPE_HEAD505_A_ONLY_20261102.json.",
+          "recorded_at": "2026-11-02 06:57:19"
+        }
+      ]
+    },
+    {
+      "id": "H_NVARC_STAGED_LOO_SOURCE_BINDING",
+      "claim": "Binding staged LOO to the exact NVARC adaptive source used by local controls, with a stable scoring seed and unconditional staged activation, will produce at least one net-new exact output on the fixed gain/preserve panel with zero selected losses.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-11-02 08:34:41",
+      "frozen": true,
+      "status": "staged_rejected_confirm8_regression",
+      "experiments": [
+        {
+          "cv": 75.0,
+          "fold_deltas": [
+            50.0
+          ],
+          "cost_hours": 0.7,
+          "notes": "Source-bound candidate matched the local NVARC control source. A-only run: 25 -> 75, solved 31f7f899/8f3a5a89/eee78d87, zero selected losses. Tail-enabled run: 25 -> 75, solved 8f3a5a89/800d221b/eee78d87, zero selected losses; 31f7f899 was not tail-scheduled in that run. The two exact sets are complementary. Candidate is local finalist only; no remote push/dev/scoring is authorized. Artifacts research/ARC2_NVARC_SOURCE_BINDING_20261102.md and research/ARC2_NVARC_STAGED_LOO_LOCAL_PANEL_20261102.md.",
+          "recorded_at": "2026-11-02 08:34:45"
+        }
+      ]
+    },
+    {
+      "id": "H_NVARC_TAIL_REOPEN",
+      "claim": "Reopening Pacer tails when high top-1 support is accompanied by more than three unique candidates will schedule the 31f-style blind spot and recover net-new exact outputs without selected losses.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-11-02 09:15:32",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 50.0,
+          "fold_deltas": [
+            -25.0
+          ],
+          "cost_hours": 0.62,
+          "notes": "Tail-reopen scheduled B passes for all four panel tasks, but rank-fusion score fell from 75 to 50. 31f7f899 truth was absent even after B; 800d221b truth existed in the B-inclusive raw pool at rank 3 but was not selected. 8f and eee were preserved. Kill this scheduler variant. Artifact research/ARC2_NVARC_TAIL_REOPEN_20261102.md.",
+          "recorded_at": "2026-11-02 09:15:36"
+        }
+      ]
+    },
+    {
+      "id": "H_NVARC_STAGED_LOO_ASTRA_RULE",
+      "claim": "Compressing the audited Astra/V23 and exact-rule overlays into the source-bound NVARC staged candidate will retain the staged 75/100 gain panel and add public-evaluation exact outputs with zero attempt-1 changes and no overlay losses.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-02 09:21:37",
+      "frozen": true,
+      "status": "rejected_confirm8_regression",
+      "experiments": [
+        {
+          "cv": 29.4444444,
+          "fold_deltas": [
+            2.5
+          ],
+          "cost_hours": 0.15,
+          "notes": "Compact source-bound staged candidate with compressed Astra/D4, structural V23 and exact-rule overlays built and statically validated at 257355 bytes. Frozen NVARC-A full 120-task CPU replay: 26.9444 -> 29.4444 with 3 Astra/structural attempt-2 promotions, 0 rule activations, 0 attempt-1 changes, and no overlay losses. Source-bound staged four-task panel remains 25 -> 75. No remote action; explicit approval required. Artifact research/ARC2_NVARC_STAGED_LOO_ASTRA_RULE_20261102.md.",
+          "recorded_at": "2026-11-02 09:21:40"
+        }
+      ]
+    },
+    {
+      "id": "H_CONSERVATIVE_PIXEL_GUARD",
+      "claim": "Restricting synthetic pixel repair to a ten-vote A/B quorum and otherwise using only generated pass-A runner-ups will retain the public and transformed exact gains while cutting more than half of the original 47-output churn.",
+      "mde": 0.8333,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.25,
+      "registered_at": "2026-11-02T13:32:35Z",
+      "frozen": true,
+      "status": "reject_no_actual_evgen_transfer",
+      "experiments": [
+        {
+          "cv": 36.333333333333336,
+          "fold_deltas": [
+            1.5
+          ],
+          "cost_hours": 0.1,
+          "notes": "Across the same eight panels, synthetic repair now requires 10/12 strong-candidate votes. Generated pass-A fallback is retained only when the diagnostic three-vote repair is not distinct and pass top-1 agrees. Public changes fall from 47 to 22 while preserving 3dc255db_0 and the stress-seed-1 transfer gain, with zero known panel losses.",
+          "recorded_at": "2026-11-02T13:32:35Z",
+          "artifact": "research/ARC2_CONSERVATIVE_PIXEL_GUARD_20261102.md"
+        },
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.4,
+          "notes": "Actual three-task Evgen A/B transfer run: 3dc255db truth was absent from both passes; high-quorum synthesis was not exact; no overlay loss occurred but no gain transferred. Demote from the safe primary candidate. Artifact research/ARC2_EVGEN_CROSS_EXPERTS_KEY3_REPLAY_20261102.json.",
+          "recorded_at": "2026-11-02T14:01:27Z"
+        }
+      ]
+    },
+    {
+      "id": "H_SECONDARY_DUAL_METRIC_HEDGE",
+      "claim": "When A/B top-1 disagrees, pass-B rank 2 can be a safe attempt-2 hedge only when it is top 2 under both pass-B KGMon and augmentation-NLL and receives at least three B-view votes.",
+      "mde": 0.5,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.25,
+      "registered_at": "2026-11-02T13:39:47Z",
+      "frozen": true,
+      "status": "shadow_only_no_actual_trigger",
+      "experiments": [
+        {
+          "cv": 39.833333333333336,
+          "fold_deltas": [
+            0.5
+          ],
+          "cost_hours": 0.1,
+          "notes": "The hedge adds 4c7dc4dd_0 with three changed public outputs and no losses across the public, stress, targeted, transformed, rank-fusion, or local-TTT panels. Final frozen public reference is 39.8333/120 = 33.1944 percent. High-support rank-3 alternatives were rejected because they lost 2d0172a1_1 or d8e07eb2_0.",
+          "recorded_at": "2026-11-02T13:39:47Z",
+          "artifact": "research/ARC2_SECONDARY_DUAL_METRIC_HEDGE_20261102.md"
+        },
+        {
+          "cv": 0.0,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.4,
+          "notes": "The actual Evgen A/B transfer run completed 4c7dc4dd without triggering the secondary hedge; the truth remained absent. Keep as shadow only because it adds 4c7dc4dd_0 on the independent Woguoat pool with zero observed losses, but it is excluded from the safe primary.",
+          "recorded_at": "2026-11-02T14:01:27Z"
+        }
+      ]
+    },
+    {
+      "id": "H_STRUCTURAL_SEMANTIC_TRANSFER",
+      "claim": "Adding only the demonstration-complete horizontal framed-object expert to the structural sparse finalist will restore b5ca7ac4 after pooled A+B selection loses it, without synthetic pixel churn or attempt-1 changes.",
+      "mde": 0.8333,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 0.5,
+      "registered_at": "2026-11-02T14:02:00Z",
+      "frozen": true,
+      "status": "promote_safe_primary",
+      "experiments": [
+        {
+          "cv": 38.333333333333336,
+          "fold_deltas": [
+            1.0
+          ],
+          "cost_hours": 0.45,
+          "notes": "Frozen public pool moves 34.8333 structural to 38.3333 after semantics, Astra and sparse experts, with five gains and zero losses. Paired bootstrap versus structural is [+0.4167,+6.2500] points. The actual three-task Evgen A/B panel scores 0/3 structural and 1/3 after semantics, restoring b5ca7ac4 with zero attempt-1 changes. Safe primary candidate is kaggle_kernels/candidate_arc2_evgen_structural_semantic.",
+          "recorded_at": "2026-11-02T14:02:00Z",
+          "artifact": "research/ARC2_STRUCTURAL_SEMANTIC_20261102.md"
+        },
+        {
+          "cv": 6.5,
+          "fold_deltas": [
+            2.5
+          ],
+          "cost_hours": 0.57,
+          "notes": "v2 remote dev COMPLETE: 120 tasks / 172 outputs, attempt-1 changes 0, changed-wrong outputs 0, known losses 0. Horizontal semantics executed and promoted b5ca7ac4_0; Astra added 0934a4d8_0; connector/code-pack added cbebaa4b_0/1 and f560132c_1. Seven-task selected panel moved 4.0 -> 6.5 task units. No scoring was submitted. Artifact research/ARC2_STRUCTURAL_SEMANTIC_DEV_V2_RESULT_20261103.json.",
+          "recorded_at": "2026-11-03T00:52:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "experiment_id": "H2F-staged-retry-state-veto",
+  "registered_at_utc": "2026-10-25T13:30:37Z",
+  "completed_at_utc": "2026-10-25T13:32:17Z",
+  "status": "reject_keep_noop_only_staged_retry",
+  "control": "noop_hud20 >= 0.25 staged retry",
+  "best_treatment": "noop_hud20 >= 0.25 and unique_state20 <= 0.45",
+  "results": {
+    "control": {
+      "mean_delta": 0.15304486809839069,
+      "gain_over_pure_170": 0.07806652466590452,
+      "wins": 16,
+      "losses": 0,
+      "ties": 9,
+      "late_success_exposures": 2
+    },
+    "best_treatment": {
+      "mean_delta": 0.11587228519510978,
+      "gain_over_pure_170": 0.04089394176262362,
+      "wins": 16,
+      "losses": 0,
+      "ties": 9,
+      "bootstrap_lower": 0.05350404851091902,
+      "late_success_exposures": 0,
+      "leave_one_game_out_selected_policy_count": 25,
+      "leave_one_game_out_losses": 0
+    }
+  },
+  "decision_reason": "The veto removes both late-success exposures but falls below the preregistered +0.05 gain-over-pure-170 threshold.",
+  "fallback": "retain noop_hud20-only staged retry",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "plan": "research/experiments/plans/staged_retry_state_veto.json",
+    "experiment_card": "research/experiments/H2F_STAGED_RETRY_STATE_VETO.md",
+    "audit_json": "research/ARC3_STAGED_RETRY_AUDIT.json",
+    "audit_markdown": "research/ARC3_STAGED_RETRY_AUDIT.md"
+  }
+}

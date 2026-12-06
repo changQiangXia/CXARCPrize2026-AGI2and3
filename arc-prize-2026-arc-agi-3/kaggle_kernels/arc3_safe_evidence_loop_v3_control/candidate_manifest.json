@@ -1,0 +1,92 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "kaggle_kernels/candidate_duck_memory_composite_nonregressive",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_safe_evidence_loop_v3_control",
+  "claim_boundary": "Local candidate artifact only. It encodes the evidence/context closure experiment and adoption telemetry, but has no remote or hidden-score evidence.",
+  "created_at": "2026-10-26T03:58:33.042265+00:00",
+  "default_profile": "v3",
+  "difference_contract": {
+    "allowed_differences": [
+      "title and candidate identity",
+      "default/profile evidence-loop settings"
+    ],
+    "differing_cell_indices": [
+      0,
+      30
+    ],
+    "runtime_cells_identical": true
+  },
+  "disabled": [
+    "generic no-progress threshold",
+    "context-drain checkpoint",
+    "prediction grammar",
+    "early fork",
+    "epistemic controller",
+    "goal predicate verifier",
+    "scheduler changes",
+    "concurrency changes",
+    "model training"
+  ],
+  "files": {
+    "episodic_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_episodic_controller.py",
+      "sha256": "c7923f94fc5f549f5430c2a8ec07c4b8530107e81155395e541071479c5b0f32"
+    },
+    "evidence_loop_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_evidence_loop.py",
+      "sha256": "35bf46b2791e8dd6ba71e611ce11bec6abbbafc024ac4f80e3306f7f41c92e12"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_safe_evidence_loop_v3_control/kernel-metadata.json",
+      "sha256": "26cf358ab73f518878ef4a4d330f224ae2ff0c085bc9ac5f556cbd7d01e7dfd0"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_safe_evidence_loop_v3_control/arc3_safe_evidence_loop_v3_control.ipynb",
+      "sha256": "2f9282ad6c5759ea18fdcb3a706ede2d5007824b75b59bd5f07e7d31efee7e8e"
+    },
+    "operating_consensus": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_NEXT_CANDIDATE_CONSENSUS_20261026.md",
+      "sha256": "424bc9fedc346f997892da3dd7576fca7a432dd6b50494e6624696ba2f245a59"
+    },
+    "replay_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_EVIDENCE_LOOP_REPLAY_AUDIT.json",
+      "sha256": "4d0cdb13218bee42120a38fa5ada0533b27fc4477452b497f70dd12279df0fd0"
+    },
+    "stage0_gate": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_nonregressive_stage0_gate.py",
+      "sha256": "99c220fdc3efc9931f70780e4d8d0446df1da67fa583e1a3f76f2dc143037619"
+    },
+    "stage0_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/composite_safe_evidence_stage0.json",
+      "sha256": "b525b98f2ab7413fcb030c6cedcaa02b60078e5bdbcf66ad643f576511f7d3bd"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-safe-evidence-loop-v3-control",
+  "kernel_title": "ARC3 Safe Evidence Loop V3 Control",
+  "mechanism": "on-demand lossless evidence, evidence-linked playbook, and retrieval-adoption telemetry over the frozen safe-v3 policy",
+  "profile_overrides": {},
+  "role": "control",
+  "schema_version": 1,
+  "telemetry": {
+    "episodic_metrics_dir": "/kaggle/working/episodic_metrics",
+    "evidence_loop_metrics_dir": "/kaggle/working/evidence_loop_metrics",
+    "tracks": [
+      "retrieval helper call sites",
+      "evidence IDs",
+      "playbook fact IDs",
+      "retrieval turns followed by actions",
+      "retrieval turns followed by gameplay change",
+      "context trims",
+      "playbook prompt refreshes and fallbacks"
+    ]
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 627092
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_plus",
+  "construction_checks": {
+    "aggressive_overlay_present": true,
+    "attempt1_frozen_after_rules": true,
+    "attempt1_guard_preserved": true,
+    "attempt2_only": true,
+    "attempt2_only_preserved": true,
+    "base_library_present": true,
+    "d4_priority_preserved": true,
+    "dev_cases_cover_new_experts": true,
+    "exact_rule_library_present": true,
+    "new_experts_cell_present": true,
+    "new_experts_precede_bridge": true,
+    "no_task_id_dispatch_in_expert": true,
+    "plus_import_active": true,
+    "plus_module_before_finalizer": true,
+    "plus_module_present": true,
+    "rule_overlay_fail_open": true,
+    "rule_source_mit0": true,
+    "structural_fail_open": true,
+    "structural_fallback_present": true,
+    "unique_rule_output_required": true
+  },
+  "created_at": "2026-11-01T15:40:47.559404+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 776,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_plus/kernel-metadata.json",
+      "sha256": "a93a466b87c1569b946bfd3e2672e7ba0d38ce467de18786f9344318d5bd51ac"
+    },
+    "notebook": {
+      "bytes": 858676,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_plus/candidate_arc2_koushik_aggressive_plus.ipynb",
+      "sha256": "660b75ba3d0a59deca3bc4dbe436e68901569f76ae369b8323ae8e897e0b5c45"
+    },
+    "readme": {
+      "bytes": 367,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_plus/README.md",
+      "sha256": "9cf63ed614dbd53447a0710953c51bdbfe1abb39359db7013a00dd3374c65314"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-astra-aggressive-exact-plus",
+  "kernel_title": "ARC2 Koushik Astra Aggressive Exact Plus",
+  "parent_candidate": "kaggle_kernels/candidate_arc2_koushik_astra_aggressive_exact_rules",
+  "schema_version": 1,
+  "supplemental_rules": {
+    "audit": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/ARC2_EXACT_RULE_SUPPLEMENT_20261101.json",
+    "audit_sha256": "260029bb4632f7ef16376ff169d673596f018741dad363ed5d1614d04ec5cb60",
+    "claim_boundary": "Four color-mapped transforms and two Verantyx CEGIS programs were added only after all training and test-shaped firings were exact. Candidate inference uses no task IDs or stored answers.",
+    "source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/exact_rule_library_plus.py",
+    "source_sha256": "0b8843b37c7942239110baaf6f26fcc727b6ba66e930c539a9fdeb4cdc1a4ae8",
+    "test_shaped": {
+      "activations": 5,
+      "exact": 5,
+      "name": "test_shaped",
+      "new_outputs_vs_base": [
+        "00576224_0",
+        "00d62c1b_0",
+        "0c9aba6e_0",
+        "195ba7dc_0"
+      ],
+      "outputs": 259,
+      "rows": [
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "00576224_0",
+          "reasons": [
+            "verantyx:mod_copy_flip"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "00d62c1b_0",
+          "reasons": [
+            "verantyx:fill_enclosed:bg=0:wall=3:fill=4"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "0c9aba6e_0",
+          "reasons": [
+            "supplemental:mark_double_background_vertical_separator_three",
+            "supplemental:union_vertical_panels_across_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "195ba7dc_0",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "1b2d62fb_0",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        }
+      ],
+      "tasks": 240,
+      "unique": 5,
+      "wrong": 0
+    },
+    "training": {
+      "activations": 14,
+      "exact": 14,
+      "name": "training",
+      "new_outputs_vs_base": [
+        "00576224_0",
+        "00d62c1b_0",
+        "0c9aba6e_0",
+        "195ba7dc_0",
+        "5d2a5c43_0",
+        "5d2a5c43_1",
+        "e133d23d_0"
+      ],
+      "outputs": 1076,
+      "rows": [
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "00576224_0",
+          "reasons": [
+            "verantyx:mod_copy_flip"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "00d62c1b_0",
+          "reasons": [
+            "verantyx:fill_enclosed:bg=0:wall=3:fill=4"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "0c9aba6e_0",
+          "reasons": [
+            "supplemental:mark_double_background_vertical_separator_three",
+            "supplemental:union_vertical_panels_across_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "195ba7dc_0",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "1b2d62fb_0",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "506d28a5_0",
+          "reasons": [
+            "supplemental:mark_double_background_vertical_separator_three",
+            "supplemental:union_vertical_panels_across_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "5d2a5c43_0",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "5d2a5c43_1",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "6430c8c4_0",
+          "reasons": [
+            "supplemental:mark_double_background_vertical_separator_three",
+            "supplemental:union_vertical_panels_across_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "a416b8f3_0",
+          "reasons": [
+            "verantyx:mod_copy_flip"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "a5313dff_0",
+          "reasons": [
+            "verantyx:fill_enclosed:bg=0:wall=2:fill=1"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "ce4f8723_0",
+          "reasons": [
+            "supplemental:mark_double_background_vertical_separator_three",
+            "supplemental:union_vertical_panels_across_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": false,
+          "exact": true,
+          "key": "e133d23d_0",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        },
+        {
+          "base_already_exact": true,
+          "exact": true,
+          "key": "f2829549_0",
+          "reasons": [
+            "supplemental:mark_double_background_horizontal_separator_eight",
+            "supplemental:mark_double_background_horizontal_separator_three"
+          ],
+          "unique_predictions": 1
+        }
+      ],
+      "tasks": 1000,
+      "unique": 14,
+      "wrong": 0
+    }
+  }
+}

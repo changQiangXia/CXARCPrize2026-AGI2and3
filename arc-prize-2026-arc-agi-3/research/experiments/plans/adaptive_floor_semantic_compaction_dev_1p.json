@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-semantic-compaction-dev-1p",
+  "created_at_utc": "2026-10-28T19:52:00Z",
+  "created_utc": "2026-10-28T19:52:00Z",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-dead-reasoning",
+      "version": 1,
+      "notebook_sha256": "e07a151ab2138daf804983db82ae61e3d82e1f66bd0f01445a99b77a3162c80e",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-semantic-compaction",
+      "version": 1,
+      "notebook_sha256": "b2ddfa80b6064ef11285c4e941863649d8317b1bc7dad04a3c1691271e8637e1",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "output_auditor": "src/audit_arc3_semantic_compaction_pair.py",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "H58 dead-reasoning treatment remains byte-exact",
+    "summary interval is exactly 8192 tokens",
+    "summary history replacement remains disabled",
+    "summary thinking is disabled",
+    "summary output cap is exactly 12288 tokens",
+    "summaries are accepted and logged",
+    "completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "actions and wall-clock per completed level do not materially regress",
+    "no fatal startup, worker, timeout, or OOM regression"
+  ],
+  "kill_rule": "Reject if summaries are mostly unusable, action or wall-clock starvation appears, a win or completed level is lost, or the score direction is negative after the matched panel.",
+  "non_claims": [
+    "Public discussion 752191 used another model and one run per configuration.",
+    "The trigger exposure is a lower-bound estimate, not a trajectory replay.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

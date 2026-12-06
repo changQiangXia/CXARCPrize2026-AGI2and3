@@ -1,0 +1,54 @@
+{
+  "activation_cell": [
+    43
+  ],
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_safe_arbiter_goal_reset",
+  "checks": {
+    "activation_compiles": true,
+    "adaptive_bigram_070": true,
+    "adaptive_early_60": true,
+    "adaptive_entropy_045": true,
+    "adaptive_schedule_enabled": true,
+    "adaptive_window_32": true,
+    "base_hash_exact": true,
+    "candidate_matches_builder": true,
+    "cell_count_plus_two": true,
+    "competition_attached": true,
+    "context_drain_disabled": true,
+    "gpu_enabled": true,
+    "hypothesis_probe_source_exact": true,
+    "internet_disabled": true,
+    "kernel_id_exact": true,
+    "kernel_title_exact": true,
+    "max_two_per_level": true,
+    "metadata_matches_builder": true,
+    "module_compiles": true,
+    "modules_adjacent_before_activation": true,
+    "new_level_disabled": true,
+    "no_submission_call": true,
+    "notebook_under_1mb": true,
+    "one_hypothesis_probe_cell": true,
+    "one_state_evidence_cell": true,
+    "private_kernel": true,
+    "probe_enabled_once": true,
+    "probe_installer_present": true,
+    "repeat_180": true,
+    "safe_arbiter_preserved": true,
+    "state_evidence_source_exact": true,
+    "status_dir_present": true,
+    "threshold_120": true,
+    "tree_dataset_attached": true
+  },
+  "failed": [],
+  "hypothesis_probe_cell": [
+    42
+  ],
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-goal-reset",
+  "metadata_sha256": "6afd11583f961f54b4708e59d55036e3a1cb6ed96b83e06b0247057183d315ba",
+  "notebook_sha256": "0cda3ae08a22cea25689f4ffb925c6949bfca6b7af673931f7ff7fb06ec2b9f1",
+  "ok": true,
+  "schema_version": 1,
+  "state_evidence_cell": [
+    41
+  ]
+}

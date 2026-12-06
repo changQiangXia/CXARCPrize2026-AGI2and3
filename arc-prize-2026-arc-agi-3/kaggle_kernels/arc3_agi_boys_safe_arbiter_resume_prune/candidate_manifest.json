@@ -1,0 +1,54 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_safe_arbiter_resume_prune",
+  "claim_boundary": "This is a runtime-latency component candidate. It must not be pushed until a matched local or remote comparison shows that pruning does not reduce task quality.",
+  "control": {
+    "candidate": "arc3_agi_boys_tree_effect_safe_arbiter",
+    "notebook_sha256": "6ede3ffd7af3b8fdedd8c3787d03e94861ff56154794f2f607feee9e9ae9a1cc"
+  },
+  "created_at": "2026-10-31T04:03:43.224806+00:00",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-resume-prune",
+  "kernel_title": "ARC3 AGI Boys Safe Arbiter Resume Prune",
+  "promotion_status": "component_validated_not_dev_ready",
+  "schema_version": 1,
+  "single_treatment": {
+    "changed_cells": [
+      0,
+      5
+    ],
+    "claim_boundary": "Offline request-log replay establishes removable context pressure, not unchanged production actions or score.",
+    "environment": {
+      "ARC3_PRUNE_CONTROL_CONTEXT": "1"
+    },
+    "evidence": "research/ARC3_RESUME_CONTEXT_REPLAY_20261031.json",
+    "mechanism": "Remove tagged scheduling-resume messages and their repeated unchanged board images when committing model history. The harness also trims trailing user openers for alternation repair; later invocations regenerate those openers. Assistant messages, tool calls, tool results, and earlier user messages remain.",
+    "name": "prune_resume_control_context",
+    "public_evidence": "research/ARC3_RESUME_PRUNE_PUBLIC_EVIDENCE_20261031.md",
+    "slow_game_replay": {
+      "assistant_tool_calls_retained": 5012,
+      "control_character_share": 0.13222,
+      "estimated_prompt_token_saving": 0.09009,
+      "games": [
+        "r11l",
+        "re86",
+        "vc33"
+      ],
+      "noncontrol_message_loss": 0,
+      "orphan_tool_messages_after": 0,
+      "orphan_tool_messages_before": 0,
+      "prompts_over_100k_after": 20,
+      "prompts_over_100k_before": 48,
+      "requests": 258,
+      "resume_control_messages": 1402,
+      "resume_images": 1402,
+      "resume_requests": 77,
+      "trailing_user_openers_removed": 115
+    },
+    "why_substantive": "The three slowest terminal games accumulated over one thousand redundant resume messages and images. In r11l, estimated prompt-token savings reach 15.0% and no logged prompt remains above 100k tokens after transformation."
+  },
+  "validation": "validation.json"
+}

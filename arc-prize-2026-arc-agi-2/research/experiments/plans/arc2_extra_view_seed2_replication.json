@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T16:05:00Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_EXTRA_VIEW_SEED2_REPLICATION",
+  "status": "reject_extra_view_replication",
+  "question": "Does the confidence-gated extra-view mechanism recover 8e5c0c38_0 under a second independent TTT seed?",
+  "task": "8e5c0c38",
+  "treatment": "LEVEL1_RHO=0 with the original output_confident gate; no forced extra views.",
+  "seeds": {
+    "train": 307,
+    "lora": 3042,
+    "eval": 3002
+  },
+  "control": "The base subset from the same run, excluding .x candidates.",
+  "promotion": "Exact output gain with unchanged attempt 1 and zero output loss.",
+  "kill": "No gain, any loss, malformed output, or timeout before a complete task result.",
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "budget_minutes": 30,
+    "network": false
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "result": {
+    "recorded_at": "2026-10-31T20:49:28Z",
+    "control_score": 50.0,
+    "treatment_score": 50.0,
+    "gained": [],
+    "lost": [],
+    "extra_view_files": 14,
+    "timed_out": false,
+    "decision": "reject_extra_view_replication",
+    "reason": "The second independent seed did not generate the exact 8e5c0c38_0 truth in the extra-view pool."
+  }
+}

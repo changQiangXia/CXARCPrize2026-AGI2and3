@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-structured-summary-dev-1p",
+  "created_at_utc": "2026-10-28T20:09:00Z",
+  "created_utc": "2026-10-29T04:09:00+08:00",
+  "status": "rejected_local_surrogate_length_gate",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-semantic-replacement",
+      "version": 1,
+      "notebook_sha256": "cd49f7231af26aece2735dcb0f089795fbc8bcc4ecd6d75b66d71542c008edcf",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-structured-summary",
+      "version": 1,
+      "notebook_sha256": "c5648d47304bb2764c2c21da4214e14b46328189174fa9bf968e678ae64adbcf",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "output_auditor": "src/audit_arc3_semantic_compaction_pair.py",
+  "output_auditor_args": [
+    "--require-replacement",
+    "--require-structured-summary"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "local Qwen3-1.7B surrogate does not regress field coverage or fact recall",
+    "local surrogate improves at least one retention endpoint",
+    "local mean summary length rises by no more than 25 percent",
+    "same ten-game panel for both arms",
+    "H60 treatment remains exact except the summary-prompt source patch",
+    "structured prefix applies exactly once to summary requests",
+    "accepted summaries include current level/action and next probes",
+    "median summary length increases by no more than 15 percent",
+    "completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "actions and wall-clock per completed level do not materially regress",
+    "no fatal startup, worker, timeout, or OOM regression"
+  ],
+  "kill_rule": "Reject if fields are mostly omitted, summary length inflates without level gain, a win or completed level is lost, or summary compaction starves actions.",
+  "non_claims": [
+    "The local Qwen3-1.7B surrogate is not the production Flash-Next model.",
+    "The public notes-on versus notes-off contrast is not a controlled test of these headings.",
+    "No local surrogate can establish summary content quality for the production model.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

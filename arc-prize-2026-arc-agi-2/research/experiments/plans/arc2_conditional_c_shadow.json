@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T15:31:23Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_CONDITIONAL_C_SHADOW",
+  "status": "candidate_built_shadow_only",
+  "hypothesis": "A bounded independent C pass can recover low-support outputs whose primary top-2 misses the truth, while preserving high-support solved outputs.",
+  "control": {
+    "candidate": "kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-astra-expert"
+  },
+  "treatment": {
+    "candidate": "kaggle_kernels/candidate_arc2_koushik_v1_conditional_c",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-conditional-c",
+    "confidence_quantile": 0.4,
+    "maximum_top1_support": 3,
+    "maximum_tail_tasks": 32,
+    "minimum_remaining_seconds": 1800,
+    "tail_seeds": {
+      "train": 31,
+      "lora": 211,
+      "eval": 47,
+      "score": 31047
+    },
+    "selection": "whole stronger pass top-2",
+    "cross_pass_score_pooling": false,
+    "fail_open": true
+  },
+  "targeted_evidence": {
+    "output": "b5ca7ac4_0",
+    "exact_panel_tail_tasks": [
+      "b5ca7ac4"
+    ],
+    "primary_truth_in_top2": false,
+    "tail_truth_rank": 2,
+    "primary_top1_score": -5.094980835914612,
+    "tail_top1_score": -3.698605537414551,
+    "gated_selection_recovers_truth": true
+  },
+  "verification": {
+    "selector_tests": 4,
+    "arc2_suite": "35 passed",
+    "validation": "research/ARC2_CONDITIONAL_C_VALIDATION.json"
+  },
+  "decision_rule": {
+    "remote_dev": "Requires a new explicit user approval for this exact kernel and one pass; no scoring is authorized.",
+    "promotion": "Only after the tail pass completes, only b5ca-like low-support outputs are gated, and no existing correct output is lost.",
+    "claim_boundary": "The end-to-end tail-pass runtime and hidden-test score remain unverified."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

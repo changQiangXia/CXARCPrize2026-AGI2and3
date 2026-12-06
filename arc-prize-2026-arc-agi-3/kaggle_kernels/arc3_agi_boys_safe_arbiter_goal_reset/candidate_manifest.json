@@ -1,0 +1,51 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_safe_arbiter_goal_reset",
+  "claim_boundary": "The adaptive checkpoint exposure is validated, but the local prompt-only intervention did not change the first action or complete additional levels. It must not be pushed as a score candidate without a materially stronger intervention.",
+  "control": {
+    "candidate": "arc3_agi_boys_tree_effect_safe_arbiter",
+    "notebook_sha256": "6ede3ffd7af3b8fdedd8c3787d03e94861ff56154794f2f607feee9e9ae9a1cc"
+  },
+  "created_at": "2026-10-31T03:48:59.980235+00:00",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-goal-reset",
+  "kernel_title": "ARC3 AGI Boys Safe Arbiter Goal Reset",
+  "promotion_status": "held_after_negative_local_prompt_proxy",
+  "schema_version": 1,
+  "single_treatment": {
+    "changed_cells": [
+      0,
+      5
+    ],
+    "control_switch": "ARC3_HYPOTHESIS_PROBE=0",
+    "evidence_grade": "500-run trigger observability, full local runtime tests, and a 7-pair exact-state Qwen3-1.7B proxy. The prompt-only treatment changed 0/7 first actions and gained 0 levels.",
+    "exposure_evidence": "research/ARC3_ADAPTIVE_GOAL_RESET_SCHEDULE_AUDIT.json",
+    "hypothesis_probe_source_sha256": "f205b245c5ab349753624c6bf699bb550f647ed45f206117842c126464a0d09b",
+    "local_proxy_evidence": "research/ARC3_ADAPTIVE_GOAL_RESET_PROXY_20261031.json",
+    "mechanism": "At long stall checkpoints, force a compact goal/alternative hypothesis reset and a bounded one-action discriminating probe, then carry the observed outcome into the next checkpoint.",
+    "module_cells_inserted": [
+      "arc3_state_evidence.py",
+      "arc3_hypothesis_probe.py"
+    ],
+    "name": "adaptive_long_stall_goal_reset_probe",
+    "plan": "research/experiments/plans/arc3_safe_arbiter_goal_reset_plan.json",
+    "promotion_decision": "held: prompt-only goal reset is not sufficient for dev",
+    "state_evidence_source_sha256": "33a45ac0c29fbd9ba972aedb23f5029ab6a8e19f43bdae90bb01319e34423084",
+    "trigger": {
+      "adaptive_early_actions": 60,
+      "adaptive_max_entropy": 0.45,
+      "adaptive_min_bigram_repeat": 0.7,
+      "adaptive_schedule": true,
+      "adaptive_window": 32,
+      "context_drain": false,
+      "max_probes_per_level": 2,
+      "new_level": false,
+      "no_progress_actions": 120,
+      "repeat_actions": 180
+    }
+  },
+  "validation": "validation.json"
+}

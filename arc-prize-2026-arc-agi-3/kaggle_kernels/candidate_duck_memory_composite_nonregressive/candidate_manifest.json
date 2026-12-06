@@ -1,0 +1,258 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "candidate_duck_memory_composite_top3_phase_goal_epistemic_lean",
+  "beta_phase_gate": {
+    "audit": "research/ARC3_PHASE_BETA_GATE_AUDIT.json",
+    "maximum_posterior_success_probability": 0.2,
+    "minimum_failure_support": 2,
+    "override": "one immediate reissue",
+    "prior": "Jeffreys Beta(0.5, 0.5)",
+    "purpose": "Avoid single-observation phase blocks and abstain when success evidence raises the posterior success probability."
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_composite_nonregressive",
+  "claim_boundary": "Risk-reduced local candidate only. Fail-open installation lowers catastrophic failure risk but does not prove score non-inferiority. A matched multi-pass gate is still required.",
+  "control_reference": "arc3-memory-attribution-on version 6",
+  "created_at": "2026-10-26T17:29:02.221663+00:00",
+  "default_profile": "safe",
+  "fail_open": {
+    "epistemic_controller": true,
+    "frontier_components": true,
+    "goal_predicate_verifier": true,
+    "hypothesis_probe_activation": true,
+    "memory_activation": true,
+    "reason": "An optional-layer installation failure is recorded and the remaining memory-v3-compatible path continues."
+  },
+  "files": {
+    "circuit_breaker_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_composite_circuit_breaker.py",
+      "sha256": "d28eeae77fefe420569df3cddc0083e8049e516b440acb3887a6f7b2986edf55"
+    },
+    "click_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_click_effect_extratrees_v1.json",
+      "sha256": "bd39ca3b6ec8867dfec2f13bdcc395bab22f00e44a5f5b70d6d533b2eb7d9ea9"
+    },
+    "effect_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_counterfactual_effect_logistic_v1.json",
+      "sha256": "10d749cab9e82fafd27fc1720270d5c5ebb1e9da55c39f0532870acaab305040"
+    },
+    "epistemic_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_epistemic_controller.py",
+      "sha256": "0b831049a5efd701f117b20f99893d2c5e9896799ae22ffe2fa154ae43d42b77"
+    },
+    "full_gate_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/composite_nonregression_8p.json",
+      "sha256": "3ef3477e83de3a7cc043280bdd48314856e95b96ef5e9486f914d2b35ffebabe"
+    },
+    "goal_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_goal_predicate_verifier.py",
+      "sha256": "73e408f161091b35a1859e569da9a48e3b01a0dcbdb26fa138c68ade32ed7257"
+    },
+    "harness_patch": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/dprime_harness_changes.patch",
+      "sha256": "357fefa93f0cc3c17c8f6117eeab3fab37624e791185e68c8e23c285bd63ef6e"
+    },
+    "memory_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/solved_level_memory.py",
+      "sha256": "836d93c5f14fdfbbf24590068a0c4e1c40ae83e3f9b00d7869d64d006ccf9ba7"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_composite_nonregressive/kernel-metadata.json",
+      "sha256": "2921c90a5cad91133859ec738467e2af49d1a27666b95f9e5b669aa5dd103989"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_composite_nonregressive/candidate_duck_memory_fork_retry_frontier_epistemic.ipynb",
+      "sha256": "7b878d9c06aa4b64a036b9b97c4ef6ffea703cd760c48711343ca7495504dfcc"
+    },
+    "patched_memory_source_sha256": "80d62b9ed5f69ab592b885b83d774d7f6d3e481b7515dfac4fd6d959df8bfc6b",
+    "patched_runtime_source_sha256": "1777debebe6646a795ac1e97aaa58321fee90c7b363f1d469fb673caa56d5f87",
+    "runtime_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_runtime_postprocess.py",
+      "sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a"
+    },
+    "stage0_gate": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_nonregressive_stage0_gate.py",
+      "sha256": "746d2c777bf70b75c81afe8fff5f7e5fca6d4833143b41af116edaacea9be399"
+    },
+    "stage0_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/composite_safe_noprog_stage0.json",
+      "sha256": "2f50639d4833aa65fca015a7912aeb0519ba4ebb5d888a10cba469a0a39cb320"
+    },
+    "staged_retry_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_STAGED_RETRY_AUDIT.json",
+      "sha256": "70f8035d1f35859c3b17fa9712282f6aac9df99eca12cf25dade023a41634c47"
+    },
+    "tool_risk_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_tool_risk_control.py",
+      "sha256": "1cba7e14d0f64ec9bce0c3067f08f5bf78a6f98e5c6ca6246bbb210253b40a5b"
+    },
+    "top3_success_ucb_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_TOP3_SUCCESS_UCB_AUDIT.json",
+      "sha256": "72d603932a845a3b83d0a46af984ac204554a3fb4844d6eb14729f30bc19fed3"
+    },
+    "v3_control_readiness": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_NONREGRESSIVE_V3_CONTROL_READINESS.json",
+      "sha256": "c4ffd23d4975b76b5877e0ee52ddb5ee14c4669740a45d21c3b5d62419cfc94f"
+    }
+  },
+  "gates": {
+    "default_profile_is_safe": true,
+    "full_profile_opt_in": true,
+    "learned_priors_not_default": true,
+    "merged_profile_opt_in": true,
+    "no_kaggle_polling": true,
+    "no_remote_dev_or_submission": true,
+    "optional_activation_is_fail_open": true,
+    "v3_control_available_from_same_notebook": true
+  },
+  "kernel_id": "intoxicatinglips/arc3-nonregressive-memory-composite",
+  "kernel_title": "ARC3 Nonregressive Memory Composite",
+  "local_evaluation_status": {
+    "blocker": "No matched candidate run exists. The non-inferiority gate requires same-panel v3 and safe-profile run directories.",
+    "local_panel_evaluation_performed": false,
+    "multi_pass_rhae": null,
+    "panels_run": [],
+    "screens_passed": []
+  },
+  "noninferiority_protocol": {
+    "control_kernel": "intoxicatinglips/arc3-nonregressive-v3-control",
+    "control_readiness": "research/ARC3_NONREGRESSIVE_V3_CONTROL_READINESS.json",
+    "full_gate_plan": "research/experiments/plans/composite_nonregression_8p.json",
+    "noninferiority_evaluated": false,
+    "noninferiority_passed": null,
+    "stage0_gate": "src/arc3_nonregressive_stage0_gate.py",
+    "stage0_panel": "dev_default_10",
+    "stage0_plan": "research/experiments/plans/composite_safe_noprog_stage0.json",
+    "stage0_status": "ready_waiting_for_dev_approval"
+  },
+  "posterior_gate": {
+    "audit": "research/ARC3_TOP3_POSTERIOR_GATE_AUDIT.json",
+    "evidence_actions_per_level": 30,
+    "method": "Dirichlet(alpha=0.5) over five canonical controls",
+    "minimum_top3_mass": 0.8,
+    "purpose": "Keep injection eligibility controlled by the unchanged frequency-mass gate while using success evidence and a bounded exploration bonus to cover underexplored controls.",
+    "ranker": "Jeffreys Beta(0.5, 0.5) posterior mean + 0.5 SD",
+    "ranker_audit": "research/ARC3_TOP3_SUCCESS_UCB_AUDIT.json"
+  },
+  "profiles": {
+    "full": {
+      "purpose": "reproduce the aggressive composite",
+      "retains": [
+        "every deterministic mechanism in the aggressive composite"
+      ]
+    },
+    "merged": {
+      "disables": [
+        "learned effect model",
+        "learned click model",
+        "recovery hints"
+      ],
+      "purpose": "opt-in deterministic merge of safe controls with the aggressive candidate's non-learned mechanisms",
+      "retains": [
+        "all safe-profile controls",
+        "family success-UCB top3 prior",
+        "level-1 early fork",
+        "prediction-checked queues",
+        "deterministic epistemic tools",
+        "goal-predicate verifier"
+      ]
+    },
+    "safe": {
+      "disables": [
+        "solved-level action transcripts",
+        "solved-level turn reasoning",
+        "episodic evidence injection",
+        "context-drain forced-action checkpoints",
+        "generic no-progress probes",
+        "level-1 early fork",
+        "prediction grammar",
+        "epistemic tools",
+        "goal predicate verifier",
+        "learned effect/click policies",
+        "recovery hints"
+      ],
+      "purpose": "default low-disturbance treatment with rule-only memory",
+      "retains": [
+        "rule-only solved-level memory",
+        "posterior-gated success-UCB top3 action prior",
+        "stagnation-gated one-shot retry at 120 with 170 fallback",
+        "runtime postprocess",
+        "phase failure memory"
+      ]
+    },
+    "v3": {
+      "disables": [
+        "top3 action prior",
+        "hypothesis probe and retry",
+        "prediction gate",
+        "episodic evidence",
+        "runtime postprocess",
+        "phase failure memory",
+        "epistemic tools",
+        "goal predicate verifier"
+      ],
+      "purpose": "same-notebook optional-layer-off control",
+      "retains": [
+        "solved-level memory"
+      ]
+    }
+  },
+  "retry_policy": {
+    "audit": "research/ARC3_STAGED_RETRY_AUDIT.json",
+    "full_threshold": 140,
+    "one_shot": true,
+    "reason": "Use the observed noop/HUD rate at action 120 to enter the existing one-shot RESET early; otherwise fall back to 170. The turn-boundary audit selected the same policy in 25 leave-one-game-out folds or its adjacent 0.30 threshold, with W/L/T 16/0/9, mean proxy delta +0.1530, +0.0781 over pure 170, and bootstrap lower bound +0.0659.",
+    "safe_checkpoint_semantics": "first model-turn boundary at or after the threshold",
+    "safe_early_gate": "noop_hud20 >= 0.25",
+    "safe_early_threshold": 120,
+    "safe_stagnation_window": 20,
+    "safe_threshold": 170,
+    "staged_checkpoint_evaluated_once": true
+  },
+  "scored_reference": "candidate_duck_memory",
+  "scored_reference_score": 30.23,
+  "single_variable": false,
+  "stacked_mechanisms": true,
+  "tool_risk_control": {
+    "calibration_source": "research/ARC3_TOOL_CALIBRATION_DECISION_20261025.json",
+    "claim_boundary": "This is risk-controlled abstention, not a strict conformal guarantee; a larger per-tool calibration set is still needed.",
+    "combined_validation_passed": true,
+    "drift_cooldown_seconds": 120.0,
+    "drift_fraction": 0.8,
+    "drift_max_cooldown_seconds": 600.0,
+    "drift_min_calls": 5,
+    "drift_window": 8,
+    "failure_budget": 0.1,
+    "five_second_floor_conformal": true,
+    "latency_limits_seconds": {
+      "candidate_actions": 5.0,
+      "counterfactual_click_scores": 5.0,
+      "counterfactual_effect_scores": 5.0,
+      "forecast_effect": 5.0,
+      "goal_hypotheses": 5.0,
+      "hierarchical_lookup": 5.0,
+      "object_roles": 5.0,
+      "retrieve_similar_objects": 5.0,
+      "route_table": 5.0,
+      "supervisor_status": 5.0,
+      "validate_goal_predicate": 5.0,
+      "validate_world_model": 5.0
+    },
+    "method": "per-tool calibrated latency limits plus Wilson lower-confidence failure-rate budget",
+    "minimum_calls": 3,
+    "minimum_floor_seconds": 5.0,
+    "one_shot_timing_source": "research/ARC3_EPISTEMIC_PERFORMANCE.json",
+    "raw_strict_conformal_passed": false,
+    "scope": "optional helper tools only",
+    "selected_multiplier": 1.0,
+    "split_conformal_decision": "research/ARC3_TOOL_CALIBRATION_DECISION_20261025.json"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 624297
+  }
+}

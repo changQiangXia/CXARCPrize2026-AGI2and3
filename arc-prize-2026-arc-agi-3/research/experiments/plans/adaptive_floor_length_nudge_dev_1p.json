@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-length-nudge-dev-1p",
+  "created_at_utc": "2026-10-28T19:35:00Z",
+  "created_utc": "2026-10-28T19:35:00Z",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+      "version": 1,
+      "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-length-nudge",
+      "version": 1,
+      "notebook_sha256": "c66660ef590e14c1c7169b649fda511b1fd2fd4f45e4b53e636de2b39965706a",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "embedded source patch applies exactly once",
+    "completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "completion tokens spent on short-reasoning retries decrease",
+    "no increase in malformed tool calls",
+    "no fatal startup, worker, timeout, or OOM regression",
+    "circuit breaker remains untriggered"
+  ],
+  "kill_rule": "Reject if repeated output-limit burns remain unchanged, a win or completed level is lost, malformed tool calls increase, or the score effect is only noise.",
+  "non_claims": [
+    "The fix changes retry wording only after a response is already truncated.",
+    "One matched dev pass cannot resolve a small effect under harness noise.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

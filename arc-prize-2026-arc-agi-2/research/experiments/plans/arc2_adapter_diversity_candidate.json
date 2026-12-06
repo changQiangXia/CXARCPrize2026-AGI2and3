@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_ADAPTER_DIVERSITY_CANDIDATE",
+  "registered_at_utc": "2026-11-01T01:54:30Z",
+  "status": "independent_confirmation_passed_pending_user_dev_approval",
+  "candidate": "kaggle_kernels/candidate_arc2_adapter_diversity_astra",
+  "kernel_id": "intoxicatinglips/arc2-adapter-diversity-astra",
+  "control": {
+    "source": "kaggle_kernels/arc2_woguoat_triple_pass_exact/source.ipynb",
+    "sha256": "97b69e53f6642f8f045380f40180773618c879b05dee7f4932822d06efcba3fb",
+    "public_score": 31.94
+  },
+  "treatment": {
+    "main_a": "base checkpoint",
+    "tail_b": "base checkpoint with the established independent seed",
+    "tail_c": "global adapter with the observed adapter seeds",
+    "tail_c_trigger": "at least one output has base top-1 support >= 0.75, nonzero second vote, and more than one unique candidate",
+    "attempt_1": "frozen base A+B rank one",
+    "attempt_2_default": "base A+B rank two",
+    "attempt_2_diversity": "highest adapter-C grid absent from the full base pool, shape-compatible and distinct",
+    "astra": "fail-open after selection, attempt-2 only"
+  },
+  "adapter": {
+    "dataset_target": "intoxicatinglips/arc2-nabidnur-sft-rot4-r256",
+    "sha256": "e975ff4847fba125b210546ea9090d4466fabab22828dc108eb37b49ac3b8546"
+  },
+  "pilot": {
+    "tasks": 8,
+    "control_score": 22.916666666666664,
+    "composite_score": 35.41666666666667,
+    "gain": "31f7f899_0",
+    "losses": [],
+    "changed_outputs": 1,
+    "attempt1_unchanged": true
+  },
+  "confirmation": {
+    "tasks": 16,
+    "test_outputs": 18,
+    "report": "research/ARC2_ADAPTER_CONFIDENT_NOVELTY_EVAL16_20261101.json",
+    "status": "passed",
+    "control_score": 31.25,
+    "composite_score": 37.5,
+    "gain": "8f3a5a89_0",
+    "losses": [],
+    "changed_outputs": 1
+  },
+  "static_validation": {
+    "ok": true,
+    "checks": 28,
+    "notebook_bytes": 111479,
+    "notebook_sha256": "98ad76eca297a3e5a3dc7951150cf3b15789ce688142a571bd9b2cf3143a0b16"
+  },
+  "promotion_gate": {
+    "independent_gain": 1,
+    "independent_loss": 0,
+    "all_tasks_terminal": true,
+    "no_timeout": true,
+    "valid_schema": true,
+    "attempt1_unchanged": true
+  },
+  "authorization": {
+    "kernel_push": false,
+    "dataset_upload": true,
+    "remote_dev": false,
+    "competition_scoring": false
+  },
+  "dataset_upload": {
+    "status": "ready",
+    "private": true,
+    "transport": "resumable chunks via storage.googleapis.com",
+    "url": "https://www.kaggle.com/datasets/intoxicatinglips/arc2-nabidnur-sft-rot4-r256",
+    "compressed_bytes": 827109077,
+    "compressed_sha256": "fddba4b90ea045ebe74b22e17fd8b00bc185fc7d0f15698b7da4981b0b3b36ac",
+    "decompressed_sha256": "e975ff4847fba125b210546ea9090d4466fabab22828dc108eb37b49ac3b8546"
+  }
+}

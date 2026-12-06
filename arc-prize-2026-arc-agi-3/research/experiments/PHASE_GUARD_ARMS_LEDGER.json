@@ -1,0 +1,81 @@
+{
+  "artifacts": {
+    "experiment_card": "research/experiments/PHASE_GUARD_ARMS.md",
+    "matrix": "kaggle_kernels/arc3_phase_guard_arms/matrix_manifest.json",
+    "plan": "research/experiments/plans/phase_guard_factorial_4p.json",
+    "readiness": "research/ARC3_PHASE_GUARD_ARMS_READINESS.json",
+    "result_gate": "src/arc3_phase_guard_gate.py"
+  },
+  "evidence": {
+    "exact_hint_counterfactual": "research/ARC3_PHASE_HINT_COUNTERFACTUAL.json",
+    "inverse_direction_minus_random_lower": -0.2777777777777778,
+    "random_legal_effect_rate": 0.7723118279569893,
+    "human_noop_hud_opportunities": 992,
+    "exact_repeat_next_effective_rate": 0.07291666666666667,
+    "exact_repeat_rate": 0.1935483870967742,
+    "changed_exact_next_effective_rate": 0.69,
+    "human_context3_audit": "research/ARC3_GT_PHASE_GUARD_AUDIT_20261025.md",
+    "human_context3_failure_groups": 4,
+    "human_context3_potential_redundant_actions": 6,
+    "human_context3_potential_action_rate": 0.0004089700770226978,
+    "human_context3_later_success_conflicts": 0,
+    "human_context3_mouse_actions": 0,
+    "human_to_model_potential_rate_ratio": 0.005021018767407379,
+    "supports_cross_source_coverage_transfer": false,
+    "diagnostic_alternative": {
+      "key": "action_phase_4",
+      "model_failure_groups": 143,
+      "model_potential_actions": 394,
+      "model_later_success_conflicts": 1,
+      "human_failure_groups": 24,
+      "human_potential_actions": 25,
+      "human_later_success_conflicts": 0,
+      "paired_delta_vs_context3": {
+        "model": {
+          "absolute_delta": 91,
+          "mean_rate_delta": 0.025931024684414918,
+          "rate_delta_lower": 0.010836698143873082,
+          "rate_delta_upper": 0.042500855743117585,
+          "wins": 12,
+          "ties": 10,
+          "losses": 3
+        },
+        "human": {
+          "absolute_delta": 19,
+          "mean_rate_delta": 0.0007527170567816071,
+          "rate_delta_lower": 0.00014098071609017432,
+          "rate_delta_upper": 0.0015307464463369305,
+          "wins": 6,
+          "ties": 18,
+          "losses": 1
+        }
+      },
+      "known_conflict": {
+        "game": "sk48",
+        "action": "UP",
+        "first_action_num": 205,
+        "first_effect": "noop",
+        "later_action_num": 209,
+        "later_effect": "gameplay_change",
+        "phase": 1
+      },
+      "status": "diagnostic_only"
+    }
+  },
+  "experiment_id": "phase-guard-factorial-4p",
+  "remote_status": {
+    "competition_submissions": 0,
+    "dev_runs": 0,
+    "polling": false,
+    "pushes": 0
+  },
+  "status": "local_ready_remote_not_started",
+  "validation": {
+    "base_python_tests": "378/378",
+    "behavior_contract": "guard-off passes through; guard-on blocks once and permits explicit reissue",
+    "kaggle_python_tests": "378/378",
+    "matrix_checks": "20/20",
+    "per_arm_checks": "25/25"
+  },
+  "validated_at_utc": "2026-10-25T10:46:00Z"
+}

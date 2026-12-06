@@ -1,0 +1,57 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo",
+  "claim_boundary": "This candidate binds the staged screen to the exact NVARC source used for local validation. Exact-score improvement is not claimed until the matched local and remote panels pass.",
+  "construction_checks": {
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "control_notebook_present": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "scheduler_present": true,
+    "solver_enables_staged_defaults": true,
+    "stable_seed_present": true,
+    "staged_after_base_train": true,
+    "staged_condition_unconditional": true,
+    "starter_enables_staged_defaults": true,
+    "tail_default_enabled": true
+  },
+  "control": {
+    "metadata_sha256": "91da96edb74d7814fe34c4c583bb80560bb40acd806eb2fbe5901a115e43e27d",
+    "notebook_sha256": "d009f9f4b23677521e784c92264f177b35e490d2fc3313975f61190291dbef57",
+    "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_nvarc_adaptive"
+  },
+  "created_at": "2026-11-01T23:46:58.610686+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 731,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo/kernel-metadata.json",
+      "sha256": "9ee2b8f42ebb8ed771603eddfdbf2bedbf10b120c4e0760809431d60f559e12e"
+    },
+    "notebook": {
+      "bytes": 106981,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo/candidate_arc2_nvarc_staged_loo.ipynb",
+      "sha256": "75f082a7d272220d33656a36e5241b8237ea609aeadb770ec1219817be37eb38"
+    },
+    "readme": {
+      "bytes": 315,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo/README.md",
+      "sha256": "81d8aa167baeb668a02e11641d6cd6637324de906253191a7dd008c94fc62dc8"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-nvarc-staged-loo",
+  "kernel_title": "ARC2 NVARC Staged LOO",
+  "mechanism": {
+    "attempt1_frozen": true,
+    "base_ttt_steps": 128,
+    "loo_augment_per_holdout": 1,
+    "loo_learning_rate": 1e-05,
+    "loo_steps": 24,
+    "stable_scoring_seed": true
+  },
+  "schema_version": 1
+}

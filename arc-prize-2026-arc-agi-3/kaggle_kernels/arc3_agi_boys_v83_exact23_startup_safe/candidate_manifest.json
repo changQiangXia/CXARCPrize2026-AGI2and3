@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T08:00:00Z",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23_startup_safe",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-v83-startup-safe",
+  "kernel_title": "ARC3 AGI Boys v83 Startup Safe",
+  "role": "startup_reliability_treatment",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-agi-boys-v83-exact23",
+    "notebook_sha256": "b9d357bbda90da8190d4bb778b352db0d40334b816ffcd0f2a1de561775c78a9",
+    "cells": 23
+  },
+  "public_lineage": {
+    "kernel": "romantamrazov/the-agi-boys-i-am-better",
+    "version": 83,
+    "historical_public_score": 35.35
+  },
+  "single_treatment": {
+    "name": "startup_reliability_only",
+    "changed_cell_indices": [
+      4,
+      12,
+      20
+    ],
+    "server_startup_timeout_seconds": 3300,
+    "http_retry_initial_seconds": 3300,
+    "serving_gpu_sitecustomize_isolation": true,
+    "serving_host_libcuda_replacement": true,
+    "serving_host_glvnd_library_paths": true,
+    "gateway_wait_seconds": 3600,
+    "game_list_attempts": 5,
+    "start_reset_attempts": 4
+  },
+  "preserved": {
+    "cell_count": 23,
+    "harness_patch_exact": true,
+    "model_exact": true,
+    "prompt_exact": true,
+    "vision_exact": true,
+    "scheduler_exact": true,
+    "memory_exact": true,
+    "guards_exact": true,
+    "gameplay_policy_exact": true
+  },
+  "promotion_status": "held_startup_reliability_treatment",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "files": {
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23_startup_safe/arc3_agi_boys_v83_exact23_startup_safe.ipynb",
+      "sha256": "c8f8c90595f8c0b821c97d73be7198fabff86d72b9e401ec2c6bd78a81d2b34d"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23_startup_safe/kernel-metadata.json",
+      "sha256": "61dbfdf82fb613adb9d8001fb9d88e17df5054feb5ea4c16c445c27eb53928f2"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23_startup_safe/README.md",
+      "sha256": "dcbdd7392764de590e30a343504818c6e3e000e7d7e11fbbc722e044d1eadad9"
+    }
+  },
+  "claim_boundary": "Startup reliability only. It changes no healthy-path gameplay logic, but it has no remote admission or hidden-score evidence."
+}

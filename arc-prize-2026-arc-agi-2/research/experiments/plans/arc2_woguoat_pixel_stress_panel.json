@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T12:40:00Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_WOGUOAT_PIXEL_STRESS_PANEL",
+  "status": "advance_pixel_mechanism",
+  "hypothesis": "The hierarchical 10/12-then-3/4 pixel guard retains at least one of its two public replay gains on independently transformed tasks without losing an output.",
+  "source_tasks": [
+    "3dc255db",
+    "b5ca7ac4",
+    "7ed72f31",
+    "80a900e0"
+  ],
+  "transform": {
+    "salt": "woguoat-pixel-confirm-v1",
+    "operations": [
+      "task-wide deterministic color permutation",
+      "transpose before rotation",
+      "zero to three counter-clockwise quarter turns",
+      "withhold one demonstration from tasks with at least three, retaining at least two"
+    ]
+  },
+  "control": "Global pooled score_kgmon selection from the exact Woguoat scheduler.",
+  "treatment": "Hierarchical pixel guard: use 10/12 top-six votes when available; otherwise use the top-two 3/4 guard. Attempt 1 is unchanged.",
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "budget_minutes": 90,
+    "network": false
+  },
+  "decision": {
+    "advance": "At least one exact output gain and zero output losses.",
+    "inconclusive": "No output has truth in the generated candidate pool, so the selector has no recoverable opportunity.",
+    "kill": "Any lost exact output, or a recoverable oracle exists while the treatment gains nothing.",
+    "claim_boundary": "Independent stress evidence only. It does not authorize dev."
+  },
+  "result": {
+    "recorded_at": "2026-10-31T13:26:41Z",
+    "control_score": 25.0,
+    "pixel_score": 50.0,
+    "gained": [
+      "tx17fafab979_0"
+    ],
+    "lost": [],
+    "recoverable_oracle": [
+      "tx17fafab979_0"
+    ],
+    "decision": "advance_pixel_mechanism",
+    "correction": "Pass-A rank-2 structural fallback was required because the pure pixel guard duplicated an incumbent on the transformed b5ca output."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

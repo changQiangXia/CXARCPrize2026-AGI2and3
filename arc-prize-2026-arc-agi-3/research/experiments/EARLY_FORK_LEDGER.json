@@ -1,0 +1,72 @@
+{
+  "experiment_id": "H15-early-goal-fork",
+  "registered_at_utc": "2026-10-24T19:46:41Z",
+  "candidate": "kaggle_kernels/candidate_duck_memory_early_fork",
+  "candidate_notebook_sha256": "e3b7c4e175d6104f35d65cd3e1413831d2e0f84591ba0e184e399f7203c07cb6",
+  "early_fork_module_sha256": "e3b0b0bf94f4deb4ad192ec30a5c9f4cc30d5c1de45e86e001ee5b328c44c9b8",
+  "control": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_EARLY_FORK=0",
+  "treatment": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_EARLY_FORK=1",
+  "exact_memory_control": "ARC3_HYPOTHESIS_PROBE=0",
+  "mechanism": "one level-1 goal fork after four actions plus one contradiction retry after no-op or HUD-only evidence",
+  "status": "local_ready_remote_not_started",
+  "local_evidence": {
+    "full_suite_passed": 173,
+    "tests_failed": 0,
+    "static_readiness": true,
+    "readiness_checks": 86,
+    "successful_route_offsets": {
+      "offset_4": {
+        "checkpoints": 172,
+        "current_rank1_state_rate": 0.25,
+        "early_fork_rank1_state_rate": 0.31976744186046513
+      },
+      "offset_8": {
+        "checkpoints": 153,
+        "current_rank1_state_rate": 0.20915032679738563,
+        "early_fork_rank1_state_rate": 0.3790849673202614
+      }
+    },
+    "skyfall_offset_8": {
+      "rank1_probes": 16,
+      "rank1_canonical_hits": 9,
+      "rank1_canonical_rate": 0.5625
+    },
+    "tufa_level1_trigger_frequency": {
+      "runs": 500,
+      "triggers": 500,
+      "trigger_rate_per_run": 1.0,
+      "failed_share": 0.496
+    },
+    "pass0_retry_opportunity": {
+      "level1_started": 25,
+      "retryable_actions": 4,
+      "retry_rate": 0.16,
+      "retryable_completed_level1": 2,
+      "retryable_failed_level1": 2
+    }
+  },
+  "promotion_gate": {
+    "panel": "stable_screen",
+    "passes_per_variant": 4,
+    "minimum_mean_rhae_delta": 1.0,
+    "minimum_completed_level_delta": 2,
+    "maximum_early_fork_calls_per_game": 2,
+    "maximum_blocked_batch_fraction": 0.05,
+    "zero_level1_coverage_regressions": true,
+    "zero_timeout_or_artifact_regressions": true
+  },
+  "kill_rule": "Reject on level-1 coverage regression, any game losing two or more levels, one-game/one-pass dependence, action-contract failure, timeout/artifact regression, or no completion gain after four paired passes.",
+  "remote_status": {
+    "kernel": "not_pushed",
+    "dev_runs": 0,
+    "competition_submissions": 0
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H15_EARLY_GOAL_FORK.md",
+    "plan": "research/experiments/plans/early_fork_h14_ab_4p.json",
+    "dev_request": "research/DEV_REQUEST_EARLY_FORK.md",
+    "readiness": "research/ARC3_EARLY_FORK_CANDIDATE_READINESS.json",
+    "operator_audit_json": "research/ARC3_EARLY_FORK_OPERATOR_AUDIT.json",
+    "operator_audit_markdown": "research/ARC3_EARLY_FORK_OPERATOR_AUDIT.md"
+  }
+}

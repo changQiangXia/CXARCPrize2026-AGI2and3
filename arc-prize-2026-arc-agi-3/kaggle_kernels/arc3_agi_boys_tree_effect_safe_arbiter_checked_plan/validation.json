@@ -1,0 +1,33 @@
+{
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan",
+  "changed_cells": [
+    0,
+    5
+  ],
+  "checks": {
+    "base_hash_exact": true,
+    "candidate_matches_builder": true,
+    "cell_count_preserved": true,
+    "competition_attached": true,
+    "gpu_enabled": true,
+    "internet_disabled": true,
+    "kernel_id_exact": true,
+    "kernel_title_exact": true,
+    "metadata_matches_builder": true,
+    "no_submission_call": true,
+    "notebook_under_1mb": true,
+    "only_title_and_setup_changed": true,
+    "private_kernel": true,
+    "render_disabled_absent": true,
+    "render_enabled_present": true,
+    "safe_arbiter_preserved": true,
+    "step_verification_enabled_once": true,
+    "tree_dataset_attached": true
+  },
+  "failed": [],
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter-checked-plan",
+  "metadata_sha256": "00cec6d779f9658db0edfa8e5ce4b82f96ced63a17b0570ef724645653e1cca0",
+  "notebook_sha256": "99d9c80d62b545d14831e3d759e205a7812c12b8f60dae36806658d43d302bc9",
+  "ok": true,
+  "schema_version": 1
+}

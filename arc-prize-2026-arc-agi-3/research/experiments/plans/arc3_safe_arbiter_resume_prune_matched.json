@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-safe-arbiter-resume-prune",
+  "created_at_utc": "2026-10-31T04:00:00Z",
+  "status": "local_component_validated_no_dev_authorization",
+  "panel": "dev_default_10",
+  "control": {
+    "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+    "kernel": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter",
+    "version_evidence": 3
+  },
+  "treatment": {
+    "candidate": "kaggle_kernels/arc3_agi_boys_safe_arbiter_resume_prune",
+    "kernel": "intoxicatinglips/arc3-agi-boys-safe-arbiter-resume-prune",
+    "notebook_sha256": "63d87f08f7584b60fa754e28a54a4711ecc0e1c01a5fb3fd53cf9cad6f7e0fc7"
+  },
+  "single_change": {
+    "environment": {
+      "ARC3_PRUNE_CONTROL_CONTEXT": "1"
+    },
+    "scope": "tagged resume control messages only",
+    "current_resume_still_rendered": true
+  },
+  "local_evidence": {
+    "request_log_games": [
+      "r11l",
+      "re86",
+      "vc33"
+    ],
+    "requests": 258,
+    "resume_control_messages": 1402,
+    "resume_images": 1402,
+    "control_character_share": 0.13222,
+    "estimated_prompt_token_reduction": 0.09009,
+    "prompts_over_100k_before": 48,
+    "prompts_over_100k_after": 20,
+    "runtime_preservation_audit": "research/ARC3_RESUME_PRUNE_RUNTIME.json"
+  },
+  "promotion_gates": {
+    "minimum_local_action_quality_evidence": "same selected actions on a representative request panel or transcript proof that dropped controls carry no unique evidence",
+    "minimum_matched_mean_rhae_delta": 2.0,
+    "maximum_lost_full_wins": 0,
+    "maximum_game_level_regression": 1,
+    "prompt_token_reduction_required": 0.05,
+    "server_errors_must_not_increase": true,
+    "all_ten_games_required": true
+  },
+  "kill_conditions": [
+    "any lost full win",
+    "any game loses two or more levels",
+    "no measurable prompt-token or wallclock reduction",
+    "a repeated server or malformed-history failure",
+    "production actions diverge in a way that removes evidence required by the next turn"
+  ],
+  "authorization": {
+    "kernel_push": false,
+    "remote_dev": false,
+    "scoring_submission": false
+  },
+  "claim_boundary": "The local replay proves removable context pressure. It does not prove score improvement or unchanged production actions."
+}

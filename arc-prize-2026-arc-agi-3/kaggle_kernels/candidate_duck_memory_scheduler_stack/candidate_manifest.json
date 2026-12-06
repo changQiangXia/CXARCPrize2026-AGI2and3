@@ -1,0 +1,115 @@
+{
+  "base_candidate": "candidate_duck_memory",
+  "base_public_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_scheduler_stack",
+  "candidate_switch": "ARC3_HYPOTHESIS_PROBE=1",
+  "click_operator_audit": "research/ARC3_CLICK_OPERATOR_AUDIT.md",
+  "click_ranker_audit": "research/ARC3_CLICK_RANKER_AUDIT.md",
+  "control_switch": "ARC3_HYPOTHESIS_PROBE=0",
+  "created_at": "2026-10-24T20:19:01.137772+00:00",
+  "evidence_audit": "research/ARC3_STATE_EVIDENCE_AUDIT_20261024.md",
+  "files": {
+    "early_fork_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_EARLY_FORK_OPERATOR_AUDIT.json",
+      "sha256": "fd463a62c06ac9ef1feda9c07b6cb202011314cd4230510ea027e68b77cded4a"
+    },
+    "hypothesis_probe_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_operator_stack_probe.py",
+      "sha256": "b8834ebaa0ccecc01ebf6dbfb335dbd280cb8de8ea83f93f90640ae91007d906"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_scheduler_stack/kernel-metadata.json",
+      "sha256": "7e8edec1130ca59a520dfa785c5116d5c3ff7e1760e1515f280befcd3d35087a"
+    },
+    "mixed_modality_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_MIXED_ROUTE_MODALITY_AUDIT.json",
+      "sha256": "ee18281a8967ffb6ae9d51005506d275a322720f9e5180db5147366a98cea416"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_scheduler_stack/candidate_duck_memory_scheduler_stack.ipynb",
+      "sha256": "290fa1c8946735b1c9aa3cb97e6f8715d05b470b01d30aadd4ba3dbb4f65fe01"
+    },
+    "scheduler_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_level1_priority.py",
+      "sha256": "cc91e6b49c78bc346c7d067945840a55fec807e7b293190073d5951aa5bb17c6"
+    },
+    "skyfall_operator_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/SKYFALL_OPERATOR_COUNTERFACTUAL_V2.json",
+      "sha256": "4da053bf345e070e4a5d68c7d8b7d6b10150d84c790aa9f833543ed6b38cc11d"
+    },
+    "state_evidence_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_state_evidence_v2.py",
+      "sha256": "f303bbe2d8f3274412b859a208074b5461a2930f6ea67740468dfadcc757b96e"
+    }
+  },
+  "matched_fork_control": "ARC3_HP_EARLY_FORK=0",
+  "matched_fork_treatment": "ARC3_HP_EARLY_FORK=1",
+  "matched_mixed_click_control": "ARC3_HP_MIXED_CLICK=0",
+  "matched_mixed_click_treatment": "ARC3_HP_MIXED_CLICK=1",
+  "matched_scheduler_control": "ARC3_LEVEL1_PRIORITY_FLOOR=0",
+  "matched_scheduler_treatment": "ARC3_LEVEL1_PRIORITY_FLOOR=1",
+  "mechanism": "bounded level-1 scheduler priority floor for the first 75 actions, one once-per-game level-1 early goal fork after four actions, one contradiction retry after a no-op/HUD-only probe, mixed-modality exposure of two controls plus one secondary click, last-click persistence and changed-region click fallback, completion-first persistent-cycle and stagnation checkpoints, state-conditioned stable-control continuation, compiled action-effect operators, spatial-repeat click targeting, unique same-shape click successors, INTERACT-guarded mixed-modality targeting, deterministic grid evidence, probe-outcome feedback, compact carryover, and one-action probe",
+  "mixed_modality_audit": "research/ARC3_CLICK_OPERATOR_MIXED_AUDIT.md",
+  "per_game_metrics_dir": "/kaggle/working/hypothesis_probe_metrics",
+  "ranking_audit": "research/ARC3_OPTIMAL_ROUTE_RANKING_AUDIT.md",
+  "scheduler_status_artifact": "/kaggle/working/level1_priority_status.json",
+  "skyfall_operator_audit": "research/SKYFALL_OPERATOR_COUNTERFACTUAL_V2.md",
+  "source_audit": "research/ARC3_MIXED_ROUTE_MODALITY_AUDIT.md",
+  "status_artifact": "/kaggle/working/hypothesis_probe_install_status.json",
+  "trigger_policy": {
+    "action_effect_compiler": true,
+    "action_effect_window": 32,
+    "allow_compact_border_objects": true,
+    "carry_checkpoint": true,
+    "click_operator": "non-HUD components with spatial-repeat continuation",
+    "click_priority": [
+      "repeat click target",
+      "unique same-shape successor",
+      "persist last click coordinate",
+      "nearest gameplay change",
+      "largest per color"
+    ],
+    "context_drain": true,
+    "control_first_modality": true,
+    "cycle_confirmations": 4,
+    "cycle_min_actions": 8,
+    "early_fork": true,
+    "early_fork_actions": 4,
+    "early_fork_retry_after_failure": true,
+    "early_fork_scope": "level_1_only",
+    "evidence": true,
+    "exclude_border_hud_components": true,
+    "inverse_control_inference": true,
+    "last_click_modality_priority": "repeat or unique same-shape successor only when INTERACT is unavailable and state is safe",
+    "level1_priority_actions": 75,
+    "level1_priority_floor": true,
+    "level1_priority_value": 250,
+    "max_action_effect_chars": 420,
+    "max_carry_chars": 250,
+    "max_click_probes": 1,
+    "max_click_repeat_distance": 16,
+    "max_control_probes": 2,
+    "max_evidence_chars": 1600,
+    "max_probes_per_level": 2,
+    "mixed_click_count": 1,
+    "mixed_click_requires_interact_unavailable": true,
+    "mixed_click_requires_safe_state": true,
+    "mixed_control_click_exposure": true,
+    "mixed_control_count": 2,
+    "new_level": false,
+    "no_progress_actions": 50,
+    "persistent_cycle": true,
+    "probe_feedback": true,
+    "probe_priority": [
+      "continue stable control unless cycle/HUD/noop",
+      "mixed",
+      "changes",
+      "inferred",
+      "untried"
+    ],
+    "repeat_actions": 180,
+    "repeat_guard": true,
+    "second_click_deployed": false,
+    "unique_same_shape_successor": true
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_current",
+  "claim_boundary": "Deterministic simulation on recorded H63 summaries only. No H64 remote dev or hidden-score improvement exists.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-handoff-summary",
+    "notebook_sha256": "3551411ad6d6a11199a588e25b9ece3ee26d1c2b62ec0cc1b7140ef8329280fa"
+  },
+  "created_at": "2026-10-28T21:51:51.376542+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_current/kernel-metadata.json",
+      "sha256": "d9110c6e459d6bc93458903ca72ff84adabd61ed3d97261e37d9dca1b29134cc"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_current/arc3_adaptive_floor_handoff_current.ipynb",
+      "sha256": "d660e4d8f51252f57a550005ad42e3f945c7859398bc7ffc13737f49b9c23116"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_current/README.md",
+      "sha256": "7113cbb8b7e64836d05a4740bef934d4d3fe0dade9fb5cd9ceb24a541301d3f6"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-handoff-current",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Handoff Current",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "handoff_summary_control_notebook": true,
+    "semantic_replacement_treatment_exact": true,
+    "solved_memory_exact": true,
+    "summary_boundaries_exact": true,
+    "summary_prompt_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "local_simulation": {
+      "control_base": {
+        "cases": 40,
+        "fact_recall_bootstrap_95": [
+          0.0,
+          0.05
+        ],
+        "fact_recall_delta": 0.021666666666666667,
+        "field_coverage_delta": 0.0,
+        "games": 10,
+        "runtime_consistency": {
+          "contract_missing_after": [],
+          "contract_missing_before": [
+            "re86_s047",
+            "tr87_s015",
+            "tr87_s028",
+            "tu93_s043"
+          ],
+          "status_contradictions_after": [],
+          "status_contradictions_before": [
+            "sb26_s043",
+            "tu93_s033"
+          ]
+        },
+        "summary_chars_delta": 16.8
+      },
+      "dev": {
+        "cases": 40,
+        "fact_recall_bootstrap_95": [
+          0.005902777777777779,
+          0.03397817460317459
+        ],
+        "fact_recall_delta": 0.019543650793650787,
+        "field_coverage_delta": 0.0,
+        "games": 10,
+        "runtime_consistency": {
+          "contract_missing_after": [],
+          "contract_missing_before": [
+            "r11l_s021",
+            "re86_s068",
+            "sb26_s021",
+            "sc25_s043",
+            "tu93_s007",
+            "tu93_s021"
+          ],
+          "status_contradictions_after": [],
+          "status_contradictions_before": [
+            "ar25_s041",
+            "ft09_s009",
+            "sb26_s028"
+          ]
+        },
+        "summary_chars_delta": 15.9
+      },
+      "holdout": {
+        "cases": 25,
+        "fact_recall_bootstrap_95": [
+          0.01,
+          0.10999999999999999
+        ],
+        "fact_recall_delta": 0.05333333333333333,
+        "field_coverage_delta": 0.005714285714285712,
+        "games": 25,
+        "runtime_consistency": {
+          "contract_missing_after": [],
+          "contract_missing_before": [
+            "ar25_t035",
+            "ka59_t041",
+            "s5i5_t037",
+            "sk48_t033",
+            "tu93_t017"
+          ],
+          "status_contradictions_after": [],
+          "status_contradictions_before": []
+        },
+        "summary_chars_delta": 18.84
+      }
+    },
+    "name": "deterministic_current_summary_header",
+    "runtime_fields": [
+      "level",
+      "end_action_num",
+      "level_transition",
+      "game_over",
+      "run_complete",
+      "executed_count",
+      "executed_actions"
+    ]
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 677219
+  }
+}

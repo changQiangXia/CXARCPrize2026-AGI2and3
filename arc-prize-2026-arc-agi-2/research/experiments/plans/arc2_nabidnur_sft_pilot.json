@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_NABIDNUR_SFT_PILOT",
+  "registered_at": "2026-11-01T00:08:00Z",
+  "purpose": "Test whether a genuinely broader public ARC2 completion-only SFT corpus improves per-task TTT coverage over the grids15 checkpoint.",
+  "data": {
+    "dataset": "Nabidnur/arc-agi-2-grids",
+    "source_split": "sft/train_sft128.jsonl.gz",
+    "rows": 128000,
+    "tasks": 1000,
+    "evaluation_task_overlap": 0,
+    "selection": "four fixed augmented views per task (views 0, 32, 64, 96), 4000 rows"
+  },
+  "training": {
+    "start_checkpoint": "models/qwen3_4b_grids15_sft139",
+    "method": "completion-only LoRA",
+    "lora_rank": 256,
+    "lora_alpha": 32,
+    "learning_rate": 0.00003,
+    "max_steps": 2000,
+    "batch_size": 1,
+    "max_seq_length": 8192,
+    "one_gpu_process": true
+  },
+  "panel": [
+    "2b83f449",
+    "8e5c0c38",
+    "31f7f899",
+    "0934a4d8",
+    "28a6681f",
+    "dd6b8c4b",
+    "135a2760",
+    "1ae2feb7"
+  ],
+  "control": "same task TTT, DFS, selection and Astra with the unmodified grids15 checkpoint",
+  "promotion_gate": {
+    "minimum_exact_gain": 1,
+    "maximum_exact_loss": 0,
+    "attempt_1_frozen_in_safe_merge": true,
+    "no_budget_timeouts": true,
+    "new_adapter_must_be_saved_and_hashed": true
+  },
+  "kill": "Reject the adapter if it adds no exact output, loses an incumbent output, times out, or fails the artifact gate.",
+  "external_action": "none"
+}

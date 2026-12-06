@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T13:29:13Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "experiment_id": "H91_history_features",
+  "status": "rejected",
+  "hypothesis": {
+    "claim": "Short-window action-history features, especially trailing-action run length, improve the tree direction ranker's immediate-effect top-one accuracy without reducing top-two recall on official-public game-disjoint OOF or the dense Skyfall OOD panel.",
+    "mechanism": "The existing model observes individual recent action counts but not whether the current state is part of a sustained movement run. Adding run length, switch rate, and candidate continuation can separate productive repeated movement from a stalled state.",
+    "falsification": "Reject if the extended model loses any top-two hit on the public OOF or dense Skyfall panel, or if its top-one gain is below the pre-registered MDE on the official-public dataset."
+  },
+  "training_data": {
+    "primary": "datasets/arc3_counterfactual_direction_v1",
+    "extra": "datasets/arc3_public_noop_direction_v1",
+    "skyfall_used_for_training": false
+  },
+  "evaluation": {
+    "primary_metric": "game-disjoint official-public OOF top-one",
+    "mde_absolute": 0.005,
+    "guardrails": [
+      "top-two recall on public OOF must not decrease",
+      "top-two recall on the 134-state public no-op subset must not decrease",
+      "dense Skyfall top-two recall must not decrease",
+      "no game may lose a top-two hit on official-public OOF"
+    ]
+  },
+  "candidate_scope": "experiment-only; no production model or kernel was changed",
+  "remote_action_authorized": false
+}

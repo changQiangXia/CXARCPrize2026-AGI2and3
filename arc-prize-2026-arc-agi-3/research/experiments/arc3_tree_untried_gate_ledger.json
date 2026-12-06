@@ -1,0 +1,47 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "created_at": "2026-10-30T12:54:15Z"
+  },
+  "hypothesis": {
+    "id": "H89_untried_gate",
+    "claim": "Excluding actions previously tried from an equal visible board preserves top-two recall while reducing repeated exploration.",
+    "primary_metric": "same-denominator tree top-two hits on 134 public no-op states",
+    "decision_rule": "Reject if the filtered candidate set loses any top-one or top-two hit.",
+    "frozen_before_candidate_change": true
+  },
+  "experiment": {
+    "rows": 134,
+    "games": [
+      "ar25",
+      "ls20",
+      "m0r0",
+      "sc25",
+      "sk48",
+      "wa30"
+    ],
+    "full": {
+      "top1_hits": 122,
+      "top2_hits": 134
+    },
+    "filter_to_untried": {
+      "accepted": 132,
+      "top1_hits": 121,
+      "top2_hits": 126
+    },
+    "delta_vs_full": {
+      "top1_hits": -1,
+      "top2_hits": -8
+    },
+    "lost_top2_games": {
+      "ar25": 4,
+      "m0r0": 2,
+      "wa30": 2
+    },
+    "state_mismatches": 0
+  },
+  "decision": "rejected",
+  "reason": "Equal visible boards can have different hidden states; tried-action history is not a safe exclusion rule.",
+  "production_candidate_modified": false,
+  "remote_action_performed": false
+}

@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-10-25T10:33:00Z",
+  "plan_id": "p0-top3-minimal-4p",
+  "schema_version": 1,
+  "status": "local_ready_remote_not_started",
+  "shared": {
+    "panel": "stable_screen",
+    "target_passes_per_arm": 4,
+    "matrix": "kaggle_kernels/arc3_p0_top3_arms",
+    "readiness": "research/ARC3_P0_TOP3_ARMS_READINESS.json",
+    "experiment_card": "research/experiments/P0_TOP3_MINIMAL_ARMS.md",
+    "result_gate": "src/arc3_p0_top3_gate.py",
+    "stage0_gate": "src/arc3_p0_top3_stage0_gate.py"
+  },
+  "execution_protocol": {
+    "stage0_passes_per_arm": 1,
+    "stage0_purpose": "integration, prior adoption, and safety only",
+    "stage0_score_gate": false,
+    "stage1_total_passes_per_arm_if_stage0_passes": 4,
+    "reuse_stage0_pass": true
+  },
+  "arms": {
+    "control": {
+      "kernel_id": "intoxicatinglips/arc3-p0-top3-off",
+      "action_prior": "0"
+    },
+    "top3_on": {
+      "kernel_id": "intoxicatinglips/arc3-p0-top3-on",
+      "action_prior": "1"
+    }
+  },
+  "fixed": {
+    "ARC3_HYPOTHESIS_PROBE": "1",
+    "EXPOSE_RESET": "1",
+    "ARC3_HP_LEVEL1_RETRY": "1",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+    "ARC3_HP_EARLY_FORK": "0",
+    "ARC3_HP_CONTEXT_DRAIN": "0",
+    "ARC3_HP_CYCLE_TRIGGER": "0",
+    "ARC3_HP_EVIDENCE": "0",
+    "ARC3_HP_REPEAT_GUARD": "0",
+    "ARC3_HP_ACTION_EFFECTS": "0",
+    "ARC3_SLM_ACTION_PRIOR_LIMIT": "3",
+    "ARC3_SLM_ACTION_PRIOR_MIN_ACTIONS": "30",
+    "ARC3_SLM_MAX_BLOCK_CHARS": "8000"
+  },
+  "promotion_gate": {
+    "primary_score_margin": 1.0,
+    "positive_game_cluster_bootstrap_lower": true,
+    "no_level1_coverage_regression": true,
+    "no_game_loses_two_levels": true,
+    "control_prior_off": true,
+    "treatment_prior_on": true,
+    "treatment_active_injection_min": 1,
+    "prior_limit": 3,
+    "prior_min_actions": 30,
+    "memory_block_max_chars": 8000,
+    "no_timeout_schema_or_artifact_regression": true
+  },
+  "local_validation": {
+    "per_arm_checks": "18/18",
+    "matrix_checks": "16/16",
+    "base_python_tests": "378/378",
+    "kaggle_python_tests": "378/378",
+    "remote_status": "not_started"
+  },
+  "pass0_adoption": {
+    "audit": "research/ARC3_TOP3_PASS0_ADOPTION_20261025.md",
+    "gate": 30,
+    "level_start_injections": 7,
+    "level_starts": 42,
+    "games_with_injection": 5,
+    "control_first": 6,
+    "top1_hits": 0,
+    "top3_hits": 5,
+    "claim_boundary": "Matching observed first actions is not causal adoption or score."
+  },
+  "claim_boundary": "Local preregistration only. No kernel push, remote dev, polling, submission, or score claim."
+}

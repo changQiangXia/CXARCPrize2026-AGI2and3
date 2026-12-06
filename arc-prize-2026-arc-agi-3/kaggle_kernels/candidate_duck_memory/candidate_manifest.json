@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-10-22T19:26:32.263551+00:00",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory",
+  "base": {
+    "kernel": "dfranzen/arc-agi-3-milestone-2-solution",
+    "version": 1,
+    "public_score": 34.3,
+    "source_sha256": "0c1680f6ea68fd4fa8ec6d92f6588be82a58f58cc1e0e94cb612aead74af5e6c"
+  },
+  "memory_reference": {
+    "kernel": "lalalia9/arc3-franzen-v19",
+    "version": 1,
+    "public_score": 31.46,
+    "source_sha256": "b92f0e033cdd4ef9e12d114284fc5a46f6e783ceb4e4973e92fc5bb44f5d5d8f"
+  },
+  "files": {
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory/candidate_duck_memory.ipynb",
+      "sha256": "7aec70b7e32ba81d1cd69c85f3facad8ab158676b79fe1e034f487aa4b7f0faf"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory/kernel-metadata.json",
+      "sha256": "d7b1d92dec14599861e4561e6b359934aff12203761e8d1fe0d6bf0ce69cadae"
+    },
+    "memory_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/solved_level_memory.py",
+      "sha256": "836d93c5f14fdfbbf24590068a0c4e1c40ae83e3f9b00d7869d64d006ccf9ba7"
+    }
+  },
+  "mechanism": "cache-safe solved-level memory only",
+  "control_switch": "ARC3_SOLVED_LEVEL_MEMORY=0",
+  "candidate_switch": "ARC3_SOLVED_LEVEL_MEMORY=1"
+}

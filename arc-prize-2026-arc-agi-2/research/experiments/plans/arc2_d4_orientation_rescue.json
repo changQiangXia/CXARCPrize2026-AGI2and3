@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_D4_ORIENTATION_RESCUE",
+  "registered_at_utc": "2026-11-01T06:34:00Z",
+  "status": "completed_held_shadow",
+  "hypothesis": "A rank-1 candidate may be correct up to a D4 orientation; selecting the highest-centroid D4 variant over the frozen attempt 2 can recover a new exact output without changing attempt 1.",
+  "mde_outputs": 1,
+  "change": "D4 variants of rank 1; choose maximum centroid similarity to top-8 same-shape raw candidates; require +0.05 over current attempt 2.",
+  "result": {
+    "public_delta_points": 1.0,
+    "public_changed": 1,
+    "public_gain": ["fc7cae8d_0"],
+    "public_losses": [],
+    "independent_positive_replication": false
+  },
+  "kill": [
+    "any independent output loss",
+    "no independent positive trigger after the fixed panel set",
+    "margin-sensitive public behavior without a new task-disjoint replication",
+    "any attempt-1 change"
+  ],
+  "decision": "shadow_only",
+  "external_action": "none"
+}

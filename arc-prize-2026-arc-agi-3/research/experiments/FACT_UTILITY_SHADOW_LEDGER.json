@@ -1,0 +1,38 @@
+{
+  "experiment_id": "H48-fact-utility-shadow",
+  "registered_at_utc": "2026-10-26T11:34:00Z",
+  "completed_at_utc": "2026-10-26T11:40:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "8b46fb85f69eda05a6a1980e7704d76d743244e3e49de4dd17f42867c9ad26ef",
+  "control": "no utility-based shadow score",
+  "treatment": "smoothed fact-utility shadow score and eligibility",
+  "status": "locally_validated_remote_not_started",
+  "formula": {
+    "positive": "gameplay_change or level_completion",
+    "negative": "noop or hud_only",
+    "smoothed_success_rate": "(positive + 1) / (positive + negative + 2)",
+    "minimum_citations": 3,
+    "minimum_observed_effect_turns": 2
+  },
+  "safety": {
+    "live_ranking_changed": false,
+    "behavior_change_applied": false,
+    "unknown_fact_refs_separate": true
+  },
+  "local_validation": {
+    "base_python_tests_passed": 503,
+    "isolated_python_tests_passed": 503,
+    "static_validation_passed": true
+  },
+  "claim_boundary": "Shadow telemetry only. No action policy or hidden-score evidence.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H48_FACT_UTILITY_SHADOW.md",
+    "analysis": "research/ARC3_FACT_UTILITY_SHADOW_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

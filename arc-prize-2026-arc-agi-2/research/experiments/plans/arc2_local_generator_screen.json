@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_LOCAL_GENERATOR_SCREEN",
+  "registered_at_utc": "2026-11-01T19:07:01Z",
+  "status": "pre_registered_before_arm_results",
+  "question": "Which local candidate-generation mechanism produces an exact output outside the frozen base pool?",
+  "panel": "research/arc2_adapter_tail_public16/panel_manifest.json",
+  "tasks": [
+    "8f3a5a89",
+    "31f7f899",
+    "332f06d7",
+    "800d221b"
+  ],
+  "arms": {
+    "full_d4_adapter": {
+      "adapter": "/root/arc2_artifacts/models/arc2_nabidnur_full_d4_steps2000_rank256",
+      "attempt1_frozen": true,
+      "attempt2_only": true,
+      "min_base_top1_support_ratio": 0.75,
+      "require_adapter_top1_anchor": true,
+      "candidate_outside_base_pool": true,
+      "shape_compatible": true
+    },
+    "task_loo_ttt": {
+      "hold_out_each_visible_demonstration": true,
+      "n_augment_per_holdout": 1,
+      "attempt1_frozen": true,
+      "attempt2_only": true,
+      "min_base_top1_support_ratio": 0.75,
+      "candidate_outside_base_pool": true,
+      "shape_compatible": true
+    },
+    "verified_python_program_agent": {
+      "model": "/root/autodl-tmp/models/qwen2_5_coder_7b_instruct",
+      "samples": 4,
+      "min_verified_program_support": 2,
+      "all_demonstrations_must_match": true,
+      "sandbox_timeout_seconds": 10,
+      "candidate_outside_base_pool": true
+    }
+  },
+  "advance_gate": {
+    "min_exact_outputs_outside_control": 1,
+    "max_known_exact_losses": 0,
+    "attempt1_changes": 0,
+    "all_tasks_terminal": true,
+    "max_timeouts": 0,
+    "valid_schema": true,
+    "confirmation_panel": "research/arc2_adapter_tail_public16/panel_manifest.json"
+  },
+  "labels_used_only_after_candidates_are_frozen": true,
+  "external_action_authorized": false
+}

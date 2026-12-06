@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-10-24T19:46:41Z",
+  "experiment": {
+    "candidate": "kaggle_kernels/candidate_duck_memory_early_fork",
+    "candidate_sha256": "e3b7c4e175d6104f35d65cd3e1413831d2e0f84591ba0e184e399f7203c07cb6",
+    "control": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_EARLY_FORK=0",
+    "treatment": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_EARLY_FORK=1",
+    "primary_metric": "paired mean RHAE over the fixed stable_screen panel",
+    "secondary_metrics": [
+      "net completed levels",
+      "level-1 coverage",
+      "early-fork triggers per game",
+      "early-fork retry triggers per game",
+      "checkpoint action acceptance",
+      "blocked batch calls",
+      "tokens per action",
+      "actions per game"
+    ],
+    "mde": ">= +1.0 mean RHAE and >= +2 net completed levels",
+    "confidence_gate": "game-cluster paired bootstrap 95% lower bound > 0",
+    "trigger_budget": "one initial fork and at most one contradiction retry per game",
+    "compliance_gate": "at least 90% of scheduled forks reach an action and <= 5% of checkpoint calls violate the one-action contract",
+    "reliability_gate": "zero zero-first-action games and zero timeout/artifact regressions",
+    "kill_rule": "reject on any level-1 coverage regression, any game losing two or more levels, one-game/one-pass dependence, contract failure, timeout regression, or no completion gain after four passes",
+    "claim": "One bounded level-1 goal fork after four actions, with a single contradiction retry only after a no-op or HUD-only probe, improves early goal interpretation enough to complete more levels than the matched H14 recovery policy.",
+    "evidence": "The successful-route ranking audit at offset 4 has 172 checkpoints and raises rank-1 canonical-state selection from 25.0% to 32.0%; offset 8 has 153 checkpoints and raises it from 20.9% to 37.9%. Native Skyfall offset 8 reaches 9/16 canonical probes with zero execution errors. These select action ranking only and do not establish hidden score. The Tufa 25x20 benchmark gives exactly one eligible level-1 fork per run; pass-0 events show 4/25 action-4 probes are retryable, bounding retry exposure."
+  },
+  "panel": "stable_screen",
+  "plan_id": "early-fork-h14-ab-4p",
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "target_passes": 4,
+  "variants": {
+    "control": {
+      "ARC3_HP_EARLY_FORK": "0"
+    },
+    "treatment": {
+      "ARC3_HP_EARLY_FORK": "1"
+    }
+  }
+}

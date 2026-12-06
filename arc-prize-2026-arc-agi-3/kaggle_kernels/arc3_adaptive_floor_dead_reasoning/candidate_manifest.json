@@ -1,0 +1,64 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_dead_reasoning",
+  "claim_boundary": "Static and package validation only. No matched remote dev or score exists for the dead-reasoning candidate.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-length-nudge",
+    "notebook_sha256": "c66660ef590e14c1c7169b649fda511b1fd2fd4f45e4b53e636de2b39965706a"
+  },
+  "created_at": "2026-10-28T19:50:38.376735+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_dead_reasoning/kernel-metadata.json",
+      "sha256": "9bfd5705c9f36689d03cf9bf3a4160ee5184c5f4b24e9fa06efe73370cff83c3"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_dead_reasoning/arc3_adaptive_floor_dead_reasoning.ipynb",
+      "sha256": "e07a151ab2138daf804983db82ae61e3d82e1f66bd0f01445a99b77a3162c80e"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_dead_reasoning/README.md",
+      "sha256": "04d98fee4fa4d787b9eac332f617691cd6d734342156fd2229a172ab69c545d2"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-dead-reasoning",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Dead Reasoning",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "length_nudge_source_patch_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "adaptive_length_completion_tokens": 61440,
+    "adaptive_length_no_tool_calls": 5,
+    "combined_dev_length_no_action_responses": 12,
+    "combined_dev_max_prompt_token_growth": 13363,
+    "combined_dev_median_prompt_token_growth": 12943,
+    "combined_dev_no_action_responses": 14,
+    "combined_dev_stop_no_action_responses": 2,
+    "control_length_no_tool_calls": 7,
+    "control_stop_no_tool_calls": 2,
+    "env": "ARC3_STUB_DEAD_REASONING",
+    "name": "dead_reasoning_context_stub",
+    "observed_retry_prompt_token_increases": [
+      12927,
+      12959
+    ],
+    "public_evidence": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/743319",
+    "public_full_p0_length_no_tool_calls": 1,
+    "public_full_p0_stop_no_tool_calls": 7,
+    "value": "1"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 666707
+  }
+}

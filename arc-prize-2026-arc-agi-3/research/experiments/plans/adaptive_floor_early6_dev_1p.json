@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-early6-dev-1p",
+  "created_at_utc": "2026-10-28T19:10:00Z",
+  "created_utc": "2026-10-28T19:10:00Z",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+      "version": 1,
+      "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-early6",
+      "version": 1,
+      "notebook_sha256": "fcb241507551506d5b3fafac92f9d795af504a52eb06fd7844a494b625fe62ca",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "total completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "no fatal startup, worker, timeout, or OOM regression",
+    "early image floor installs",
+    "levels one through three never use image scale below six",
+    "circuit breaker remains untriggered",
+    "r11l and sc25 improve without losing the re86 gain"
+  ],
+  "kill_rule": "Reject if any existing win is lost, progress falls, the early floor does not bind, the re86 gain disappears without compensating progress, or the breaker falls back.",
+  "non_claims": [
+    "One pass is a direction check, not a hidden-score estimate.",
+    "The early-4 cohort has only three games and includes one counterexample.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "plan_id": "H2E-staged-retry-safe-170",
+  "registered_at_utc": "2026-10-25T13:17:48Z",
+  "status": "completed_keep_trace_evidence_local_only",
+  "question": "Can high-stagnation runs enter the existing one-shot level-1 retry before action 170 while preserving game-level non-inferiority against the current safe 170 threshold?",
+  "control": {
+    "policy": "unconditional one-shot retry at action 170",
+    "late_threshold": 170
+  },
+  "treatment_family": {
+    "early_thresholds": [
+      120,
+      130,
+      140
+    ],
+    "late_thresholds": [
+      170
+    ],
+    "features": {
+      "noop_hud20": {
+        "operator": ">=",
+        "thresholds": [
+          0.25,
+          0.3,
+          0.35
+        ]
+      },
+      "noop_hud40": {
+        "operator": ">=",
+        "thresholds": [
+          0.25,
+          0.3
+        ]
+      }
+    },
+    "policy": "If the observable stagnation condition is true at the early checkpoint, trigger the retry there; otherwise retain the action-170 fallback."
+  },
+  "data": {
+    "source": "external/tufa_duck_example_run/benchmark.json",
+    "games": 25,
+    "independent_passes_per_game": 20,
+    "first_level_only": true,
+    "features_are_computed_from_the_prefix_at_each_early_threshold": true
+  },
+  "primary_metric": "game-clustered reachability-corrected level-score proxy",
+  "hypotheses": {
+    "H0": "The selected staged policy does not improve the primary metric over pure action-170.",
+    "H1": "The selected staged policy improves the primary metric over pure action-170 by at least 0.05 while preserving every observed game."
+  },
+  "mde_level_score_proxy": 0.05,
+  "selection_rule": {
+    "eligibility": "zero negative game deltas versus the single-pass baseline on all training games",
+    "objective": "maximize the minimum per-game delta, then mean delta, then lower reachability risk",
+    "cross_validation": "leave one game out; fit the policy family on the other 24 games and apply the selected policy to the held-out game"
+  },
+  "keep_rule": [
+    "global selected policy has zero observed game-level losses",
+    "global mean score-proxy gain exceeds pure 170 by at least 0.05",
+    "global game-cluster bootstrap lower bound is positive",
+    "no held-out game has a negative delta after leave-one-game-out selection",
+    "the selected policy uses no game identity or public-route future information"
+  ],
+  "kill_rule": [
+    "any all-data game-level loss",
+    "any leave-one-game-out held-out game loss",
+    "less than 0.05 gain over pure 170",
+    "gain depends on a one- or two-game concentration",
+    "the policy cannot be expressed from observable action/effect history"
+  ],
+  "explicit_non_claims": [
+    "This is not a same-context reset simulation.",
+    "Second attempts are represented by independent passes.",
+    "No remote dev, submission, Kaggle polling, or training is authorized."
+  ],
+  "amendment_1": {
+    "recorded_at_utc": "2026-10-25T13:26:00Z",
+    "reason": "A provisional exact-prefix audit was too optimistic for deployment because the agent may execute a multi-action batch within one turn. The runtime controller can only observe checkpoints at turn boundaries.",
+    "measurement_change": "At action 120 and 170, use the first observed turn boundary at or after the threshold and compute the latest-20 effect window from that actual boundary. Use the actual boundary as the reset cost.",
+    "unchanged": [
+      "policy family",
+      "noop_hud20 >= 0.25 gate",
+      "one-shot reset semantics",
+      "mineff objective",
+      "leave-one-game-out protocol",
+      "keep and kill rules"
+    ],
+    "provisional_result_status": "superseded_not_used_for_promotion"
+  }
+}

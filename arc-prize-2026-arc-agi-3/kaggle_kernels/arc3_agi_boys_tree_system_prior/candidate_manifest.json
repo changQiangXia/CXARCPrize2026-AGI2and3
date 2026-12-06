@@ -1,0 +1,64 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_system_prior",
+  "control": {
+    "candidate": "arc3_agi_boys_public_control",
+    "kernel": "intoxicatinglips/arc3-agi-boys-public-control",
+    "notebook_sha256": "2253c747fd68786077f400b1b889df9cc9917e16712686ced9e1494a22371140",
+    "public_score": 35.35,
+    "source": "romantamrazov/the-agi-boys-i-am-better version 83"
+  },
+  "control_policy": {
+    "all_control_cells_preserved_except_title": true,
+    "inserted_cells": [
+      39,
+      40,
+      41
+    ],
+    "profile": "agi_control"
+  },
+  "created_at": "2026-10-30T16:51:54.531598+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 946,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_system_prior/kernel-metadata.json",
+      "sha256": "086951a3201150f67c178b617c7befa9815d6bf48ec503446259566fce848ed4"
+    },
+    "notebook": {
+      "bytes": 703769,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_system_prior/arc3_agi_boys_tree_system_prior.ipynb",
+      "sha256": "af3c6ed6a1c7bd500e78d29f7db64a55a0739f345a82739439d29de9a163a251"
+    },
+    "readme": {
+      "bytes": 519,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_system_prior/README.md",
+      "sha256": "9310cc2ee9e471c7b2a3900ac88515f3201a946516204fa12b4bab8c68f03aeb"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-system-prior",
+  "kernel_title": "ARC3 AGI Boys Tree System Prior",
+  "schema_version": 1,
+  "single_treatment": {
+    "bridge_sha256": "8f1e6d7e6b2a7681b29791de3d54056a1f26584390e0df08801dac0b9447b15c",
+    "fail_open": true,
+    "max_calls_per_game": 6,
+    "max_calls_per_level": 2,
+    "min_interval_seconds": 12.0,
+    "min_margin": 0.04,
+    "module_sha256": "120677e8fd4b8869336c959612a0999f8f1bd0e8b1627bccc5b56dca45eeab3c",
+    "name": "counterfactual_top2_system_prior",
+    "prefer_non_space_second": true,
+    "prompt_channel": "system",
+    "read_only": true,
+    "runtime": "numpy",
+    "skip_mouse_repeat": true,
+    "top_k": 2,
+    "tree_dataset": "intoxicatinglips/arc3-counterfactual-direction-trees-v1",
+    "tree_model": "arc3_counterfactual_direction_effect_trees_v4.json",
+    "trigger": "observed_noop_or_visible_state_repeat"
+  }
+}

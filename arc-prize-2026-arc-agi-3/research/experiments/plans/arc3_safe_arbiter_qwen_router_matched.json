@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-safe-arbiter-qwen-router",
+  "created_at_utc": "2026-10-31T04:50:00Z",
+  "status": "held_after_qwen_attribution_rejection",
+  "panel": "dev_default_10",
+  "control": {
+    "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+    "kernel": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter",
+    "version": 3
+  },
+  "treatment": {
+    "candidate": "kaggle_kernels/arc3_safe_arbiter_qwen_router",
+    "kernel": "intoxicatinglips/arc3-safe-arbiter-qwen-router",
+    "notebook_sha256": "67b09ca151d314330423cfa8fd8107d2db6d42ac85d904effab6685e930dad52"
+  },
+  "routing": {
+    "tree_skip_margin": 0.25,
+    "qwen_min_margin": 0.3,
+    "single_control_skip": true,
+    "qwen_evidence_vetoes": [
+      "noop",
+      "game_over"
+    ],
+    "qwen_max_calls_per_game": 3,
+    "qwen_max_calls_per_level": 2
+  },
+  "component_evidence": {
+    "tree_safe_arbiter_dev_mean": 71.082,
+    "qwen_v7_mean": 77.183,
+    "qwen_v7_control_mean": 65.144,
+    "qwen_v7_paired_delta": 12.038392655430641,
+    "qwen_v7_gate_failure": "tu93 lost 3 levels",
+    "retrospective_gate": "two tu93 game-over repeats vetoed"
+    ,
+    "followthrough": {
+      "accepted_recommendations_in_next_batch": 6,
+      "kept_followed_actions_at_margin_0_3": 1,
+      "dangerous_followed_actions_blocked": 2
+    }
+  },
+  "runtime_checks": {
+    "tree_installed": true,
+    "arbiter_installed": true,
+    "qwen_installed": true,
+    "high_tree_margin_skips_qwen": true,
+    "low_tree_margin_runs_qwen": true,
+    "safe_arbiter_replacement_preserved": true,
+    "errors": 0
+  },
+  "routing_overlap": {
+    "exact_accepted_qwen_decisions": 13,
+    "tree_high_confidence_actions": 1,
+    "overlap": 0
+  },
+  "promotion_gates": {
+    "no_lost_full_win": true,
+    "no_game_loses_two_levels": true,
+    "qwen_injected_in_multiple_games": true,
+    "per_game_metrics_required": true,
+    "zero_cross_game_cache_reuse": true,
+    "advisor_errors": 0,
+    "minimum_matched_mean_rhae_delta": 2.0
+  },
+  "kill_conditions": [
+    "any lost full win",
+    "any game loses two or more levels",
+    "Qwen never injects",
+    "high-confidence tree replacement count falls materially",
+    "cross-game metric or cache reuse",
+    "CPU advisor latency causes fewer actions or a wall-clock regression",
+    "positive mean is driven by one game only"
+  ],
+  "authorization": {
+    "kernel_push": false,
+    "remote_dev": false,
+    "scoring_submission": false
+  },
+  "claim_boundary": "Composite runtime and component evidence only. No end-to-end production score exists."
+}

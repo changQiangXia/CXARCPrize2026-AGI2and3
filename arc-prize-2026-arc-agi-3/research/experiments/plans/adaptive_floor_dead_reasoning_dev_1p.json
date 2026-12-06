@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-dead-reasoning-dev-1p",
+  "created_at_utc": "2026-10-28T19:50:00Z",
+  "created_utc": "2026-10-28T19:50:00Z",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-length-nudge",
+      "version": 1,
+      "notebook_sha256": "c66660ef590e14c1c7169b649fda511b1fd2fd4f45e4b53e636de2b39965706a",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-dead-reasoning",
+      "version": 1,
+      "notebook_sha256": "e07a151ab2138daf804983db82ae61e3d82e1f66bd0f01445a99b77a3162c80e",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "H57 classifier remains byte-exact",
+    "ARC3_STUB_DEAD_REASONING is enabled exactly once",
+    "dead reasoning is absent from retry request messages",
+    "completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "malformed tool calls and no-tool finalizer failures do not increase",
+    "no fatal startup, worker, timeout, or OOM regression"
+  ],
+  "kill_rule": "Reject if dead reasoning remains in retry context, a win or completed level is lost, malformed tool calls increase, or the score effect is only noise.",
+  "non_claims": [
+    "One matched dev pass cannot resolve a small score effect.",
+    "The public no-action evidence comes from a different model and adapter setup.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

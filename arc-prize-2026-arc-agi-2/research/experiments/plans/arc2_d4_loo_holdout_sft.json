@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_D4_LOO_HOLDOUT_SFT",
+  "registered_at_utc": "2026-11-01T03:12:00Z",
+  "status": "pilot_rejected_no_promotion",
+  "hypothesis": "A completion-only LoRA trained on leave-one-demonstration-out episodes, with every D4 geometry and a deterministic colour permutation, adds exact pass@2 coverage on task-disjoint test-shaped tasks without losing an incumbent solved output.",
+  "why": "The public ARC-AGI-2025 and ARC-AGI-2024 evidence ranks test-time adaptation and representation-changing auxiliary tasks above additional threshold sweeps. The existing 256-example meta-SFT pilot was too small, and the public 128-view corpus adapter changes only four rotation views per task. This treatment turns every available demonstration into a held-out query and covers all eight D4 geometries while preserving a task-disjoint panel.",
+  "training_data": {
+    "method": "leave_one_demonstration_out_d4_meta_sft",
+    "dataset": "/root/arc2_artifacts/datasets/arc2_d4_loo_holdout240/train.jsonl",
+    "dataset_sha256": "2893f5972edec5e9758ed000902e45176cf036c80d5b436dd2ea8c1427bbba80",
+    "manifest": "/root/arc2_artifacts/datasets/arc2_d4_loo_holdout240/manifest.json",
+    "builder": "src/build_arc2_d4_loo_sft_dataset.py",
+    "eligible_tasks": 760,
+    "rows": 19719,
+    "geometries": 8,
+    "colour_permutations_per_row": 1,
+    "evaluation_task_overlap": 0,
+    "provided_test_task_overlap": 0
+  },
+  "training": {
+    "start_checkpoint": "models/qwen3_4b_grids15_sft139",
+    "method": "completion-only LoRA",
+    "lora_rank": 256,
+    "lora_alpha": 32,
+    "learning_rate": 0.00003,
+    "max_steps": 2000,
+    "batch_size": 1,
+    "max_sequence_length": 8192,
+    "one_gpu_process": true,
+    "output": "/root/arc2_artifacts/models/arc2_d4_loo_holdout760_steps2000_rank256"
+  },
+  "training_result": {
+    "adapter_sha256": "005fe2654d5d5e2fc126f7da995c7fb78e3086dafc1a43e925927b1245693541",
+    "elapsed_seconds": 1018.5379559993744,
+    "training_loss": 0.05164150730520487,
+    "adapter_bytes": 1057197744,
+    "adapter_tensor_count": 506,
+    "gpu_peak_memory_mb": 12142
+  },
+  "pilot_result": {
+    "control_score_percent": 22.916666666666664,
+    "raw_treatment_score_percent": 16.666666666666664,
+    "raw_losses": ["8e5c0c38_1"],
+    "strict_delta_points": 0.0,
+    "strict_gains": [],
+    "strict_losses": [],
+    "decision": "reject_before_24_or_32_task_confirmation"
+  },
+  "fixed_confirmation_panel": {
+    "manifest": "research/arc2_nabidnur_sft_confirmation24/panel_manifest.json",
+    "challenge_sha256": "a12125f80968a69156961c274ed4a49b67feb89ad924250744efeed62cf50d37",
+    "solution_sha256": "33288dbae331f91b785d441e46ca4dc561e396e7fca6955ea513acd415f14678",
+    "tasks": 24,
+    "test_outputs": 27,
+    "labels_used_only_for_post_prediction_scoring": true
+  },
+  "comparison_arms": {
+    "control": "unmodified grids15 checkpoint using the same per-task TTT, DFS and selection",
+    "plain_d4": "the existing holdout-trained D4 corpus adapter",
+    "loo_d4": "the leave-one-demonstration-out D4 adapter",
+    "safe_merge": "control attempt_1 frozen; treatment contributes only a shape-compatible alternative attempt_2",
+    "confident_novelty_diversity": "when control top-1 has at least 75% view support, the best treatment grid absent from the control pool may replace attempt_2"
+  },
+  "primary_metric": "task-balanced exact pass@2 on the fixed 24-task panel",
+  "promotion_gate": {
+    "minimum_panel_gain_outputs": 1,
+    "maximum_panel_loss_outputs": 0,
+    "attempt_1_frozen": true,
+    "all_24_tasks_terminal": true,
+    "no_timeouts": true,
+    "adapter_manifest_and_hash_recorded": true,
+    "preferred_over_plain_d4": "at least as many net exact gains with no additional losses and no additional timeout"
+  },
+  "kill": "Reject the LOO adapter if neither safe nor confident-novelty merge adds an exact output, if any incumbent output is lost, if any panel task or arm is missing, if a timeout occurs, or if its exact gain is strictly dominated by the plain D4 adapter.",
+  "external_action": "none; local training and local panel inference only"
+}

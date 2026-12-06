@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_SPARSE_EXACT_EXPERTS",
+  "registered_at_utc": "2026-11-02T05:16:00Z",
+  "claim": "Task-agnostic rigid-piece experts add exact outputs outside the stochastic NVARC candidate pool while preserving every existing attempt_1.",
+  "mde_task_units": 1.0,
+  "min_fold_wins": 1,
+  "cost_budget_hours": 0.1,
+  "frozen": true,
+  "arms": [
+    {
+      "id": "connector_assembly",
+      "mechanism": "Rigid pieces with shared connector cells; every connector cell overlaps exactly once and non-connector cells never overlap; unique largest-solid-rectangle anchor.",
+      "public_evaluation": {
+        "trigger_tasks": 1,
+        "exact_outputs": 2,
+        "wrong_outputs": 0
+      },
+      "training_corpus": {
+        "trigger_tasks": 0,
+        "wrong_outputs": 0
+      },
+      "decision": "keep"
+    },
+    {
+      "id": "code_panel_pack",
+      "mechanism": "One 2x2 code panel plus three rigid monochrome pieces; unique square polyomino tiling; quadrant color transfer.",
+      "public_evaluation": {
+        "trigger_tasks": 1,
+        "exact_outputs": 1,
+        "wrong_outputs": 0
+      },
+      "training_corpus": {
+        "trigger_tasks": 0,
+        "wrong_outputs": 0
+      },
+      "decision": "keep"
+    }
+  ],
+  "combined_public_replay": {
+    "before_percent": 28.194444444444446,
+    "after_percent": 29.444444444444446,
+    "delta_points": 1.25,
+    "replacements": 3,
+    "gained_outputs": 3,
+    "lost_outputs": 0,
+    "attempt_1_changes": 0
+  },
+  "candidates": [
+    "kaggle_kernels/candidate_arc2_koushik_object_union_connector",
+    "kaggle_kernels/candidate_arc2_evgen_v21_sparse_experts"
+  ],
+  "decision": "local_finalists_need_remote_dev",
+  "remote_authorization": false
+}

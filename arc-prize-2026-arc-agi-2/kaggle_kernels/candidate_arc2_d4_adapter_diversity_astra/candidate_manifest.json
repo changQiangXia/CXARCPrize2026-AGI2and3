@@ -1,0 +1,185 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_diversity_astra",
+  "construction_checks": {
+    "adapter_bundle_digest_pinned": true,
+    "adapter_bundle_predecompressed_once": true,
+    "adapter_pass_matches_observed_a_seeds": true,
+    "adapter_platform_expansion_fallback": true,
+    "astra_attempt2_only": true,
+    "attempt1_frozen": true,
+    "attempt1_pinned": true,
+    "base_global_weights_present": true,
+    "base_tail_preserved": true,
+    "cell_count_15": true,
+    "dev_panel_exercises_diversity": true,
+    "dev_tasks_exact": true,
+    "fail_open": true,
+    "fail_open_adapter_load": true,
+    "metadata_dataset_exact": true,
+    "metadata_kernel_id_exact": true,
+    "metadata_title_exact": true,
+    "new_dataset_present": true,
+    "new_sha_present": true,
+    "no_credentials": true,
+    "old_dataset_absent": true,
+    "old_sha_absent": true,
+    "pass_c_adapter_selected": true,
+    "residual_uncertainty_not_settled": true,
+    "selector_module_present": true
+  },
+  "control": {
+    "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/arc2_woguoat_triple_pass_exact/source.ipynb",
+    "public_score": 31.94,
+    "sha256": "97b69e53f6642f8f045380f40180773618c879b05dee7f4932822d06efcba3fb"
+  },
+  "created_at": "2026-11-01T04:39:40.873725+00:00",
+  "evidence": {
+    "adapter": "/root/arc2_artifacts/models/arc2_nabidnur_holdout760_d4_steps2000_rank256",
+    "checks": {
+      "attempt1_unchanged": true,
+      "control_all_tasks": true,
+      "net_new_output": true,
+      "no_treatment_timeouts": true,
+      "treatment_all_tasks": true,
+      "valid_schema": true,
+      "zero_losses": true
+    },
+    "claim_boundary": "Task-disjoint public-evaluation confirmation using a frozen cached control pool and a new adapter treatment run.",
+    "competition": "arc-prize-2026-arc-agi-2",
+    "confident_novelty_diversity": {
+      "changes": {
+        "31f7f899_0": {
+          "control_top1_support": 12,
+          "control_views": 16
+        }
+      },
+      "delta_points": 12.500000000000007,
+      "gained": [
+        "31f7f899_0"
+      ],
+      "lost": [],
+      "score": 35.41666666666667
+    },
+    "control": {
+      "score": 22.916666666666664,
+      "solved": [
+        "135a2760_0",
+        "1ae2feb7_2",
+        "8e5c0c38_1"
+      ]
+    },
+    "created_at": "2026-11-01T04:36:34Z",
+    "decision": "promote_adapter_confirmation",
+    "experiment_id": "ARC2_CACHED_CONTROL_ADAPTER_PANEL",
+    "ok": true,
+    "panel_manifest": "/root/arc2_artifacts/panels/arc2_sft_pilot8/panel_manifest.json",
+    "schema_version": 1,
+    "tasks": [
+      "2b83f449",
+      "8e5c0c38",
+      "31f7f899",
+      "0934a4d8",
+      "28a6681f",
+      "dd6b8c4b",
+      "135a2760",
+      "1ae2feb7"
+    ],
+    "telemetry": {
+      "control_tasks": [
+        "0934a4d8",
+        "135a2760",
+        "1ae2feb7",
+        "28a6681f",
+        "2b83f449",
+        "31f7f899",
+        "8e5c0c38",
+        "dd6b8c4b"
+      ],
+      "timeouts": [],
+      "treatment_tasks": [
+        "0934a4d8",
+        "135a2760",
+        "1ae2feb7",
+        "28a6681f",
+        "2b83f449",
+        "31f7f899",
+        "8e5c0c38",
+        "dd6b8c4b"
+      ]
+    },
+    "treatment": {
+      "delta_points": 12.500000000000007,
+      "gained": [
+        "31f7f899_0"
+      ],
+      "lost": [],
+      "score": 35.41666666666667
+    }
+  },
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_diversity_astra/kernel-metadata.json",
+      "sha256": "6669ca41cda0ee2b730e359e01aec5e298062fb59e495e3b26ac2cc7d874f8f6"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_diversity_astra/source.ipynb",
+      "sha256": "6a15d9805db9389f505c918ce882d4ec13213144a47efc0b16e4e13963c94029"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-d4-adapter-diversity-astra",
+  "kernel_title": "ARC2 D4 Adapter Diversity Astra",
+  "schema_version": 1,
+  "template_construction_checks": {
+    "adapter_bundle_digest_pinned": true,
+    "adapter_bundle_predecompressed_once": true,
+    "adapter_pass_matches_observed_a_seeds": true,
+    "adapter_platform_expansion_fallback": true,
+    "astra_attempt2_only": true,
+    "attempt1_pinned": true,
+    "base_global_weights_present": true,
+    "base_tail_preserved": true,
+    "cell_count_15": true,
+    "dev_panel_exercises_diversity": true,
+    "fail_open_adapter_load": true,
+    "pass_c_adapter_selected": true,
+    "residual_uncertainty_not_settled": true,
+    "selector_module_present": true
+  },
+  "template_evidence": {
+    "eight_task_adapter_score": 35.41666666666667,
+    "eight_task_control_score": 22.916666666666664,
+    "eight_task_gained": [
+      "31f7f899_0"
+    ],
+    "eight_task_lost": [],
+    "independent_confirmation": "research/ARC2_ADAPTER_CONFIDENT_NOVELTY_EVAL16_20261101.json"
+  },
+  "treatment": {
+    "adapter_confident_contested_tail": true,
+    "adapter_dataset": "intoxicatinglips/arc2-nabidnur-holdout760-d4-r256",
+    "astra_fail_open_attempt2_only": true,
+    "attempt1_frozen": true,
+    "base_main_pass": true,
+    "base_uncertain_tail_pass": true,
+    "confident_novelty_attempt2": true
+  },
+  "variant": {
+    "adapter_dataset": "intoxicatinglips/arc2-nabidnur-holdout760-d4-r256",
+    "adapter_sha256": "2d4d09798c6f279db4d5f0e6e1c9019d38c36451b66d2dde7ac2fcf048fa6d82",
+    "dev_tasks": [
+      "31f7f899",
+      "135a2760",
+      "8e5c0c38"
+    ],
+    "kernel_id": "intoxicatinglips/arc2-d4-adapter-diversity-astra",
+    "kernel_title": "ARC2 D4 Adapter Diversity Astra",
+    "template": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_diversity_astra",
+    "template_adapter_sha256": "e975ff4847fba125b210546ea9090d4466fabab22828dc108eb37b49ac3b8546",
+    "template_dataset": "intoxicatinglips/arc2-nabidnur-sft-rot4-r256"
+  }
+}

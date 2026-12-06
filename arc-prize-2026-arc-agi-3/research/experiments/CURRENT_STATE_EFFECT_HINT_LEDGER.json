@@ -1,0 +1,48 @@
+{
+  "experiment_id": "H51-current-state-effect-hint",
+  "registered_at_utc": "2026-10-26T12:03:00Z",
+  "completed_at_utc": "2026-10-26T12:10:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "8e36353a80bdddfe96a92135b1476e78fbd1b104fe0ded32cab2ea4ef02f7d8b",
+  "control": "state-action effects available only through explicit helper calls",
+  "treatment": "bounded one-shot current-state effect advisory appended to user prompt",
+  "status": "locally_validated_remote_not_started",
+  "offline_audit": {
+    "game_files": 111,
+    "actions": 11563,
+    "unique_states": 7709,
+    "multi_action_states": 432,
+    "states_with_noop": 291,
+    "state_action_pairs": 8367,
+    "conflicting_pairs": 1
+  },
+  "limits": {
+    "actions": 3,
+    "characters": 320,
+    "one_emission_per_state": true,
+    "hard_action_mask": false
+  },
+  "local_validation": {
+    "base_python_tests_passed": 506,
+    "isolated_python_tests_passed": 506,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "hint repeats every turn for the same state",
+    "a conflicting action is presented as certain",
+    "hint exceeds its char/action bounds",
+    "the model treats the text as a hard constraint",
+    "no completed-level directional gain after matched passes"
+  ],
+  "claim_boundary": "Advisory prompt mechanism only. No remote adoption or hidden-score evidence.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H51_CURRENT_STATE_EFFECT_HINT.md",
+    "analysis": "research/ARC3_CURRENT_STATE_EFFECT_HINT_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

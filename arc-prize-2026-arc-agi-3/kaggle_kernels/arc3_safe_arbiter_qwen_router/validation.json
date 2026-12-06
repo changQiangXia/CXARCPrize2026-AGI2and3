@@ -1,0 +1,41 @@
+{
+  "activation_cell": [
+    42
+  ],
+  "advisor_source_sha256": "48967c816c558f7d7338821a684fb0ef0eb48ceab36ac6a8946b4e12c092d577",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_safe_arbiter_qwen_router",
+  "checks": {
+    "base_hash_exact": true,
+    "candidate_matches_builder": true,
+    "cell_count_plus_one": true,
+    "gpu_enabled": true,
+    "internet_disabled": true,
+    "kernel_id_exact": true,
+    "kernel_title_exact": true,
+    "metadata_matches_builder": true,
+    "no_submission_call": true,
+    "one_qwen_module_cell": true,
+    "per_game_cache": true,
+    "private_kernel": true,
+    "qwen_budget_three": true,
+    "qwen_deps_attached": true,
+    "qwen_evidence_veto": true,
+    "qwen_margin_03": true,
+    "qwen_model_attached": true,
+    "qwen_module_before_activation": true,
+    "qwen_source_exact": true,
+    "safe_arbiter_before_qwen": true,
+    "single_control_skip": true,
+    "tree_dataset_attached": true,
+    "tree_skip_025": true
+  },
+  "failed": [],
+  "kernel_id": "intoxicatinglips/arc3-safe-arbiter-qwen-router",
+  "metadata_sha256": "353fcec7d538471cbc92c57767f78457c4c9a9c360290b880c1e47d29b91cfa3",
+  "notebook_sha256": "67b09ca151d314330423cfa8fd8107d2db6d42ac85d904effab6685e930dad52",
+  "ok": true,
+  "qwen_module_cell": [
+    41
+  ],
+  "schema_version": 1
+}

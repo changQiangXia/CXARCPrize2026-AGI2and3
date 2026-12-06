@@ -1,0 +1,88 @@
+{
+  "astra_stack": {
+    "local_lost_outputs": [],
+    "retained": true,
+    "seed_scores": {
+      "0": {
+        "consensus": 29.305555555555554,
+        "kgmon": 29.305555555555554
+      },
+      "1": {
+        "consensus": 28.194444444444446,
+        "kgmon": 27.361111111111107
+      }
+    }
+  },
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_consensus_astra_expert",
+  "control": {
+    "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-astra-expert",
+    "notebook_sha256": "1fa14a27bfe1aa4dcf930cb925b2da4fee8c68a7297317e9b1de81a8f970d7a6"
+  },
+  "created_at": "2026-10-30T15:21:59.840429+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 782,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_consensus_astra_expert/kernel-metadata.json",
+      "sha256": "e9352b2f9851e5662bb57fe1bf876d9997fe1e2e0602a93be81746308a38df03"
+    },
+    "notebook": {
+      "bytes": 59371,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_consensus_astra_expert/candidate_arc2_koushik_v1_consensus_astra_expert.ipynb",
+      "sha256": "968af688a15d6ad7fdaa0876bce52526fd9bc68bc1ee25e518857e6e9da44966"
+    },
+    "readme": {
+      "bytes": 549,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_consensus_astra_expert/README.md",
+      "sha256": "109c95db34df7d35feea1afd7d30ddc6d4034ba78e300c9db92f0b23bc07109a"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-v1-consensus-astra-expert",
+  "kernel_title": "ARC2 Koushik V1 Consensus Astra Expert",
+  "promotion_status": "shadow_only",
+  "schema_version": 1,
+  "selector_treatment": {
+    "agreed_top1": "kgmon",
+    "disagreed_top1": "full_probmul",
+    "exact_local_ttt_panel": {
+      "audit": "research/ARC2_CONSENSUS_TTT_PANEL_20261030.json",
+      "consensus_solved": [
+        "6e453dd6_0",
+        "53fb4810_0"
+      ],
+      "decision": "neutral",
+      "gained": [],
+      "kgmon_solved": [
+        "6e453dd6_0",
+        "53fb4810_0"
+      ],
+      "lost": [],
+      "tasks": [
+        "6e453dd6",
+        "53fb4810",
+        "b5ca7ac4"
+      ],
+      "top1_disagreements": []
+    },
+    "extra_compute": "none",
+    "local_audit": "research/ARC2_CONSENSUS_SELECTOR_AUDIT_20261030.json",
+    "local_lost_outputs": [],
+    "module": "score_consensus_probmul",
+    "name": "consensus_probmul",
+    "seed_scores": {
+      "0": {
+        "consensus": 28.47222222222222,
+        "kgmon": 28.47222222222222
+      },
+      "1": {
+        "consensus": 27.361111111111107,
+        "kgmon": 26.527777777777775
+      }
+    }
+  }
+}

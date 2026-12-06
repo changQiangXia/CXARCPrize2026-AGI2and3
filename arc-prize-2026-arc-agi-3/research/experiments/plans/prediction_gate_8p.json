@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-10-22T17:26:56.170376+00:00",
+  "panel": "public_full",
+  "plan_id": "H4_PREDICTION_GATE_8P",
+  "schema_version": 1,
+  "target_passes": 8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "variants": {
+    "control": {},
+    "treatment": {}
+  }
+}

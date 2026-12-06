@@ -1,0 +1,64 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_stable_seed_object_union_skip",
+  "claim_boundary": "Determinism repair only. Exact-score improvement is not claimed until a matched local panel and remote dev are run.",
+  "construction_checks": {
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "dev_cases_cover_gain_preserve": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "low_lr_exact": true,
+    "no_python_hash_seed": true,
+    "parent_metadata_hash": true,
+    "parent_notebook_hash": true,
+    "rule_skip_preserved": true,
+    "scoring_seed_replacement_exact": true,
+    "stable_seed_defined_once": true,
+    "stable_seed_used_once": true,
+    "staged_after_base_train": true,
+    "staged_solver_present": true,
+    "zlib_import_present": true
+  },
+  "created_at": "2026-11-01T22:59:50.242020+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 827,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_stable_seed_object_union_skip/kernel-metadata.json",
+      "sha256": "df7e4917068494b150fa73b68e1e663ca0786f24d10620a5978a20acbab4d5c2"
+    },
+    "notebook": {
+      "bytes": 927898,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_stable_seed_object_union_skip/candidate_arc2_koushik_staged_loo_stable_seed_object_union_skip.ipynb",
+      "sha256": "82eaef31c02d5cf3e6516d26e848be3c82de8b2cf7d0c07c424f631c1a095c7c"
+    },
+    "readme": {
+      "bytes": 416,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_stable_seed_object_union_skip/README.md",
+      "sha256": "fee5e19adced1eec8fcc72091b9fd8efad674c5e790d2976cc8607138f20c764"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-staged-loo-stable-seed-object-union-skip",
+  "kernel_title": "ARC2 Koushik Staged LOO Stable Seed Object Union Skip",
+  "parent": {
+    "metadata": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip/kernel-metadata.json",
+    "metadata_sha256": "b01bb90f8b583d23bb8b91fc84b94d157ebe2401b1168b81deab75db7840564a",
+    "notebook": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip/candidate_arc2_koushik_aggressive_object_union_skip.ipynb",
+    "notebook_sha256": "98ae73539edd31367215d005e0b90501837bba8d62223a60b0149d9a8957345f",
+    "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip"
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "astra_unchanged": true,
+    "loo_unchanged": true,
+    "model_unchanged": true,
+    "name": "crc32_candidate_scoring_augmentation_seed",
+    "replacement": "augment(seed=hash(bk) % 1024**2) -> augment(seed=stable_seed(bk))",
+    "selection_unchanged": true,
+    "ttt_unchanged": true
+  }
+}

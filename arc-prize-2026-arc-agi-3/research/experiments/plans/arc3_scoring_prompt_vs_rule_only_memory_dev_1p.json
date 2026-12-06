@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-rule-only-memory-dev-1p",
+  "created_at_utc": "2026-10-29T02:51:00Z",
+  "created_at_utc_plus_8": "2026-10-29T10:51:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-rule-only-memory",
+      "notebook_sha256": "d72ac18d43c5cfca6efc372b6d702f4dbd87bfcb8edfedb796be96b020fb75b9",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "actions",
+    "completion tokens",
+    "context trims",
+    "wall clock"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, scheduler, vision, harness patch, scoring prompt, length retry, and dead-reasoning stub",
+    "only the rendered solved-memory content policy differs",
+    "treatment keeps rules and successful action counts",
+    "treatment omits successful action traces and winning reasoning",
+    "completed levels and full wins are compared",
+    "actions, tokens, context trims, and wall clock are compared",
+    "no fatal startup, worker, timeout, OOM, or shared-scorecard failure"
+  ],
+  "kill_rule": "Reject rule-only memory if it loses an incumbent full win or two or more completed levels, adds token/action cost, or produces a zero-crossing score interval without a completed-level gain.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "Local exposure measurements establish context savings only, not behavioral gain.",
+    "No remote dev or score exists for this pair.",
+    "This plan does not authorize competition submission."
+  ]
+}

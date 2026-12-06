@@ -1,0 +1,61 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "kaggle_kernels/candidate_arc2_adapter_diversity_astra",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_sparse_experts",
+  "construction_checks": {
+    "adapter_bundle_digest_pinned": true,
+    "adapter_bundle_predecompressed_once": true,
+    "adapter_pass_matches_observed_a_seeds": true,
+    "adapter_platform_expansion_fallback": true,
+    "astra_attempt2_only": true,
+    "attempt1_guard_after_experts": true,
+    "attempt1_pinned": true,
+    "base_global_weights_present": true,
+    "base_tail_preserved": true,
+    "cell_count_15": true,
+    "code_pack_import_present_once": true,
+    "code_pack_module_present_once": true,
+    "connector_import_present_once": true,
+    "connector_module_present_once": true,
+    "dev_panel_exercises_diversity": true,
+    "experts_attempt2_only": true,
+    "experts_fail_open": true,
+    "fail_open_adapter_load": true,
+    "pass_c_adapter_selected": true,
+    "residual_uncertainty_not_settled": true,
+    "selector_module_present": true
+  },
+  "created_at": "2026-11-02T05:53:53.860532+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 772,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_sparse_experts/kernel-metadata.json",
+      "sha256": "7685e881bab6debc34bfeb0ecf7e94934ec0382e23072cff578b3917f42b6a67"
+    },
+    "notebook": {
+      "bytes": 138433,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_sparse_experts/source.ipynb",
+      "sha256": "1603a46653fad967312626c4c74847df9109f366c4f33a0fb0ffdf8f63fd3ce4"
+    },
+    "readme": {
+      "bytes": 252,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_sparse_experts/README.md",
+      "sha256": "9b61a5ad70e3ebd8d8026464eb3bc63b09be20c1ed822b75e2c869cffcfdda55"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-adapter-sparse-experts",
+  "kernel_title": "ARC2 Adapter Sparse Experts",
+  "schema_version": 1,
+  "treatment": {
+    "adapter_confident_contested_tail": true,
+    "adapter_dataset": "intoxicatinglips/arc2-nabidnur-sft-rot4-r256",
+    "attempt_1_frozen": true,
+    "code_pack_attempt2_only": true,
+    "connector_attempt2_only": true,
+    "experts_fail_open": true
+  }
+}

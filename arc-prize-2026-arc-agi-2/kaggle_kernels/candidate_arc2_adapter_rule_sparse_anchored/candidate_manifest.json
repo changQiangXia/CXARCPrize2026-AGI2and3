@@ -1,0 +1,90 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "kaggle_kernels/candidate_arc2_adapter_rule_sparse",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_rule_sparse_anchored",
+  "construction_checks": {
+    "adapter_anchor_required": true,
+    "adapter_bundle_digest_pinned": true,
+    "adapter_bundle_predecompressed_once": true,
+    "adapter_pass_matches_observed_a_seeds": true,
+    "adapter_platform_expansion_fallback": true,
+    "anchored_rank_cap": true,
+    "anchored_selector_present_once": true,
+    "astra_attempt2_only": true,
+    "attempt1_pinned": true,
+    "base_global_weights_present": true,
+    "base_tail_preserved": true,
+    "cell_count_15": true,
+    "code_pack_fail_open": true,
+    "code_pack_module_present_once": true,
+    "connector_fail_open": true,
+    "connector_module_present_once": true,
+    "dev_panel_exercises_diversity": true,
+    "dev_setup_syntax_and_env_order": true,
+    "experts_attempt2_only": true,
+    "experts_fail_open": true,
+    "fail_open_adapter_load": true,
+    "full_support_frozen": true,
+    "glob_import_global": true,
+    "old_selector_absent": true,
+    "pass_c_adapter_selected": true,
+    "rank2_promotion_guard": true,
+    "residual_uncertainty_not_settled": true,
+    "rule_attempt1_guard": true,
+    "rule_fail_open": true,
+    "rule_overlay_present_once": true,
+    "rule_payload_present_once": true,
+    "rule_precompute_present_once": true,
+    "selector_module_present": true,
+    "starter_rule_skip_present": true
+  },
+  "created_at": "2026-11-02T11:22:11.027397+00:00",
+  "evidence": {
+    "aggressive_control_gain": 2,
+    "aggressive_control_loss": 1,
+    "anchored_observed_gain": 2,
+    "anchored_observed_loss": 0,
+    "full_public16_anchored": 11.0,
+    "full_public16_control": 9.0,
+    "gained": [
+      "31f7f899_0",
+      "8f3a5a89_0"
+    ],
+    "lost": []
+  },
+  "files": {
+    "metadata": {
+      "bytes": 784,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_rule_sparse_anchored/kernel-metadata.json",
+      "sha256": "ea453deddafcb4ae212a7e68dff057cbeb2fc803b3567857fa9e5757a3a2aa29"
+    },
+    "notebook": {
+      "bytes": 291580,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_rule_sparse_anchored/source.ipynb",
+      "sha256": "3cbd0cf86ff51eb2237f9ce92b320a99fb23ac6902922991c802ae899a75a1d0"
+    },
+    "readme": {
+      "bytes": 353,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_rule_sparse_anchored/README.md",
+      "sha256": "6a10a74c9e3b7680d6497e3877f278bac698ff06453d6f5519d421d0ce74db2f"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-adapter-rule-sparse-anchored",
+  "kernel_title": "ARC2 Adapter Rule Sparse Anchored",
+  "schema_version": 1,
+  "treatment": {
+    "adapter_anchor_required": true,
+    "adapter_dataset": "intoxicatinglips/arc2-nabidnur-sft-rot4-r256",
+    "adapter_novel_rank_cap": 3,
+    "all_experts_fail_open": true,
+    "attempt_1_frozen": true,
+    "code_pack_attempt2_only": true,
+    "connector_attempt2_only": true,
+    "full_support_frozen": true,
+    "rule_prefilter": true
+  }
+}

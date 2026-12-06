@@ -1,0 +1,50 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base": {
+    "candidate": "arc3_agi_boys_tree_effect_prior",
+    "historical_public_score": 35.35,
+    "notebook_sha256": "7bc557d26d5f880b05a80c2f34cd972fc5c96ffdc057ad55c7074196d4b59c41",
+    "public_lineage": "romantamrazov/the-agi-boys-i-am-better v83"
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_repeat_fallback",
+  "claim_boundary": "Qwen3-1.7B next-action proxy and host contract checks only. Production Flash-Next and complete-game RHAE remain unmeasured.",
+  "created_at": "2026-10-30T19:33:41.128156+00:00",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-repeat-fallback",
+  "kernel_title": "ARC3 AGI Boys Tree Effect Repeat Fallback",
+  "promotion_status": "local_candidate_validated_pending_dev",
+  "schema_version": 1,
+  "single_treatment": {
+    "changed_cells": [
+      0,
+      40,
+      41
+    ],
+    "channel": "pre_execution_action_replacement",
+    "eligible_bootstrap_95": [
+      0.0,
+      0.038461538461538464
+    ],
+    "eligible_fallback_game_macro": 0.8121882674500053,
+    "eligible_game_losses": 0,
+    "eligible_game_macro_delta": 0.012820512820512775,
+    "eligible_game_ties": 12,
+    "eligible_game_wins": 1,
+    "eligible_tiered_game_macro": 0.7993677546294923,
+    "evidence": "research/ARC3_TREE_EFFECT_REPEAT_FALLBACK_20261031.json",
+    "fallback_source_sha256": "6043cc7171c431a20ee9ce68bbbf75e19e401f919386283e68ed3b2d0c0341c6",
+    "max_replacements_per_turn": 1,
+    "min_margin": 0.04,
+    "module_sha256": "e51c1446fd4580f25473127df4c97e0b3cfac0502746eaab0dc6006e84ee37ca",
+    "name": "repeat_noop_action_fallback",
+    "production_eligible_states": 180,
+    "repeat_last_action_board_changing": 0,
+    "repeat_requests_observed": 86,
+    "repeat_tree_top1_board_changing": 86,
+    "trigger": "single action repeats the immediately preceding confirmed no-op"
+  },
+  "validation": "validation.json"
+}

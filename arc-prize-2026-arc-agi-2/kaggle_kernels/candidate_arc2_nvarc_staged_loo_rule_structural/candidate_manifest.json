@@ -1,0 +1,61 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_union",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_structural",
+  "claim_boundary": "Structural V23 has a +1.6667 public task-normalized audit on the NVARC control; this combination has not been remotely tested.",
+  "construction_checks": {
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "control_notebook_present": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "rule_modules_present": true,
+    "rule_overlay_attempt1_guard": true,
+    "rule_overlay_fails_open": true,
+    "rule_union_imported_after_selection": true,
+    "scheduler_present": true,
+    "solver_enables_staged_defaults": true,
+    "stable_seed_present": true,
+    "staged_after_base_train": true,
+    "staged_condition_unconditional": true,
+    "starter_enables_staged_defaults": true,
+    "structural_attempt1_guard": true,
+    "structural_before_rule_union": true,
+    "structural_fails_open": true,
+    "structural_payload_present": true,
+    "tail_default_enabled": true
+  },
+  "created_at": "2026-11-02T01:17:39.723994+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 779,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_structural/kernel-metadata.json",
+      "sha256": "4d9df4b35026bfeb57205b59e19d4fa8bfd17a5383677d7aa4230216bd6623d4"
+    },
+    "notebook": {
+      "bytes": 995549,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_structural/candidate_arc2_nvarc_staged_loo_rule_structural.ipynb",
+      "sha256": "3930da7d5eac793a266fd37aa9d2a9a7519b9b4add662bb114c83e05921814a1"
+    },
+    "readme": {
+      "bytes": 298,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_structural/README.md",
+      "sha256": "68795e5e8e781c81f3d6c88437f67443dcc2c1179bb214b56621aaae8ab45c94"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-nvarc-staged-loo-rule-structural",
+  "kernel_title": "ARC2 NVARC Staged LOO Rule Structural",
+  "mechanism": {
+    "attempt1_frozen": true,
+    "exact_rule_union": true,
+    "source_bound_staged_loo": true,
+    "stable_scoring_seed": true,
+    "structural_before_rule_union": true,
+    "structural_v23": true
+  },
+  "schema_version": 1
+}

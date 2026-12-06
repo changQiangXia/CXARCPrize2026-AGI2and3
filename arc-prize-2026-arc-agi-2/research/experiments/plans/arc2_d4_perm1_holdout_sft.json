@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_D4_PERM1_HOLDOUT_SFT",
+  "registered_at_utc": "2026-11-01T05:10:00Z",
+  "status": "data_ready_not_trained",
+  "hypothesis": "Holding the 760-task/240-heldout split and D4 geometry coverage fixed while changing every geometry's colour-permutation slot produces an adapter that adds complementary exact candidates rather than merely repeating the perm0 adapter.",
+  "dataset": {
+    "path": "/root/arc2_artifacts/datasets/arc2_nabidnur_holdout760_d4_perm1/train.jsonl",
+    "sha256": "c45400f7383b49bc5548dec83d09ed28f25f64bf4cd780273446dd7387e43c92",
+    "rows": 6080,
+    "tasks": 760,
+    "views": [
+      1,
+      17,
+      33,
+      49,
+      65,
+      81,
+      97,
+      113
+    ],
+    "evaluation_task_overlap": 0,
+    "heldout_task_overlap": 0
+  },
+  "training": {
+    "start_checkpoint": "models/qwen3_4b_grids15_sft139",
+    "method": "completion-only LoRA",
+    "lora_rank": 256,
+    "learning_rate": 0.00003,
+    "max_steps": 2000,
+    "output": "/root/arc2_artifacts/models/arc2_nabidnur_holdout760_d4_perm1_steps2000_rank256"
+  },
+  "screen": {
+    "panel": "research/arc2_nabidnur_sft_confirmation24/panel_manifest.json",
+    "compare_against": [
+      "unmodified base",
+      "perm0 holdout D4 adapter"
+    ],
+    "purpose": "diagnose candidate complementarity; this panel is not independent of the perm0 adapter"
+  },
+  "confirmation": {
+    "panel": "research/arc2_nabidnur_sft_confirmation16_eval_seed_alt/panel_manifest.json",
+    "requirement": "at least one exact gain outside the perm0 adapter's gains, zero lost outputs, and unchanged attempt 1"
+  },
+  "kill": [
+    "the perm1 adapter exactly duplicates perm0 selected and oracle coverage",
+    "either merge arm loses a known exact output",
+    "the alternate panel yields no independent gain",
+    "any timeout or missing task"
+  ],
+  "external_action": "none; local training and local validation only"
+}

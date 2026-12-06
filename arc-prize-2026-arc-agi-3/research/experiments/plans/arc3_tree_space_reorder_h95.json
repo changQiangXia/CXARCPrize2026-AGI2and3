@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T13:59:25Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "experiment_id": "H95_space_reorder",
+  "status": "implemented_in_challenger",
+  "hypothesis": {
+    "claim": "When the v4 tree ranks SPACE first and a non-SPACE action second, placing the non-SPACE action first improves top-one immediate-effect accuracy without changing the candidate set.",
+    "mechanism": "SPACE is a long-range or timing-sensitive primitive; the second-ranked control is often a safer directional action. The treatment preserves the exact two-action set and changes only ordering."
+  },
+  "treatment": {
+    "rule": "If safe_rank[0] == SPACE and safe_rank[1] != SPACE, swap the first two entries.",
+    "candidate_set": "unchanged",
+    "top2_recall": "invariant by construction",
+    "model_training": "none"
+  },
+  "observed_before_registration": {
+    "official_public_oof": {
+      "states": 331,
+      "base_top1_hits": 305,
+      "treatment_top1_hits": 309,
+      "gain_hits": 4,
+      "loss_hits": 0,
+      "reordered_states": 7
+    },
+    "noop_subset": {
+      "states": 134,
+      "base_top1_hits": 122,
+      "treatment_top1_hits": 125,
+      "gain_hits": 3,
+      "loss_hits": 0,
+      "reordered_states": 3
+    },
+    "dense_skyfall": {
+      "states": 216,
+      "base_top1_hits": 207,
+      "treatment_top1_hits": 209,
+      "gain_hits": 2,
+      "loss_hits": 0,
+      "reordered_states": 2
+    }
+  },
+  "guardrails": [
+    "top-two set must remain byte-equivalent",
+    "no loss on official-public OOF",
+    "no loss on the public no-op subset",
+    "no loss on dense Skyfall",
+    "actual-host prompt and fail-open checks remain valid"
+  ],
+  "claim_boundary": "This is a deterministic candidate-set-preserving reorder. The public and dense figures were used to discover the rule, so dense is treated as transfer evidence, not a pre-treatment holdout.",
+  "remote_action_authorized": false,
+  "implementation": {
+    "module": "src/arc3_tree_direction_advisor_modality.py",
+    "candidate": "kaggle_kernels/arc3_agi_boys_tree_advisor",
+    "candidate_set_preserved": true,
+    "old_memory_tree_finalist_modified": false
+  },
+  "robustness": {
+    "permutation_iterations": 20000,
+    "official_public_oof_one_sided_p": 0.031248437578121093,
+    "dense_skyfall_one_sided_p": 0.6616669166541673,
+    "dense_skyfall_bootstrap_delta_95ci": [0.0, 1.5],
+    "interpretation": "Zero-loss exploratory reorder; the dense transfer signal is not statistically decisive."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_TRM_PANEL",
+  "created_at_utc": "2026-10-31T22:37:30Z",
+  "hypothesis": "TRM test-time training recovers exact outputs missed by the incumbent Qwen solver.",
+  "panel": "The 20 smallest public-evaluation tasks with at least one output missed by the incumbent local Astra submission.",
+  "checkpoint": "research/public_refresh_20261101/trm_data/step_723914",
+  "source": "christopherdaleman/arc-proof-search-trm-2026-source",
+  "training": {
+    "epochs": 4000,
+    "eval_interval": 2000,
+    "global_batch_size": 112,
+    "learning_rate": 0.0000875,
+    "warmup_steps": 229,
+    "num_aug": 128,
+    "workers": 1
+  },
+  "policies": [
+    "TRM alone",
+    "fill duplicate or vacant second slot",
+    "early/final checkpoint agreement",
+    "aggressive final TRM rank one"
+  ],
+  "kill": [
+    "no net-new exact output under the safe fill policy",
+    "any incumbent exact output lost by the safe fill policy",
+    "runtime or invalid-grid failure",
+    "aggressive policy loses more output than it gains"
+  ],
+  "claim_boundary": "Fixed missed-task panel; labels are opened only after TRM predictions are frozen."
+}

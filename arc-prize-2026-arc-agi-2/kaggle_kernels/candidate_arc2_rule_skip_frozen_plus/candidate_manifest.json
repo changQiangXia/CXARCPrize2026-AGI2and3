@@ -1,0 +1,63 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_plus",
+  "construction_checks": {
+    "attempt1_rule_guard": true,
+    "base_library_still_present": true,
+    "checkpoint_preserves_rules": true,
+    "exact_rule_fail_open": true,
+    "exact_rule_unique": true,
+    "finalizer_still_has_plus": true,
+    "frozen_overlay_module_present": true,
+    "no_credentials": true,
+    "plus_import_active": true,
+    "plus_module_before_finalizer": true,
+    "plus_module_present": true,
+    "precompute_before_pass_a": true,
+    "precompute_writes_fallback": true,
+    "primary_frozen": true,
+    "public_p4_removed": true,
+    "rule_base_before_pass_a": true,
+    "rule_cells_not_duplicated": true,
+    "rule_library_present": true,
+    "rule_overlay_present": true,
+    "rule_plus_before_pass_a": true,
+    "source_hash_exact": true,
+    "starter_filters_skip": true
+  },
+  "created_at": "2026-11-01T15:40:56.304603+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 774,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_plus/kernel-metadata.json",
+      "sha256": "2e98f5cc8c8779d382aaa7a08b5ffb07a3329be5c3395cf564f3ef31469a2b55"
+    },
+    "notebook": {
+      "bytes": 939345,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_plus/candidate_arc2_rule_skip_frozen_plus.ipynb",
+      "sha256": "19c2d94fafa4410d8087f68d1a8711c9015b5adf05badc58760a87a5403da74c"
+    },
+    "readme": {
+      "bytes": 362,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_plus/README.md",
+      "sha256": "dabc46d2a254e917c282fe5f8f022e80a7df337b9e0fdf9a2fedc2031b60fd7a"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-rule-skip-frozen-primary-exact-plus",
+  "kernel_title": "ARC2 Rule Skip Frozen Primary Exact Plus",
+  "parent_candidate": "kaggle_kernels/candidate_arc2_triple_pass_frozen_plus",
+  "rule_skip": {
+    "claim_boundary": "The skip set is computed from demonstrations and test inputs only. Public test-shaped rules are 72/72 exact.",
+    "expected_skipped_fraction": 0.2791666666666667,
+    "fallback": "exact-rule attempt 2",
+    "scheduler_budget_released": "about 27% of task TTT slots",
+    "selection": "skip only when every test output has one unique demonstration-exact rule grid",
+    "test_shaped_covered_outputs": 72,
+    "test_shaped_fully_covered_tasks": 67
+  },
+  "schema_version": 1
+}

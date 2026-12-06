@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_LEGC_4B_SMOKE",
+  "registered_at_utc": "2026-11-01T06:27:00Z",
+  "status": "rejected_local_substitute_tokenizer_incompatible",
+  "source": {
+    "public_kernel": "koushikrudra/failed-in-aimo",
+    "notebook_cell": 6,
+    "source_sha256": "9618f81bc3df02fe837bc913fde3d77a4824f861d652d6c0a0b0e4ff1817f73f",
+    "model_expected_by_public_code": "Qwen2.5-Coder-7B-Instruct",
+    "local_model_substitute": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/models/qwen3_4b_grids15_sft139"
+  },
+  "panel": "research/arc2_nabidnur_sft_confirmation24",
+  "purpose": "Test whether the verified-DSL induction mechanism can produce a train-verified test output with the available 4B ARC checkpoint; the public 7B coder model is not present in the public metadata.",
+  "run": {
+    "workers": 1,
+    "budget_hours": 0.25,
+    "per_task_cap_seconds": 120,
+    "k1": 2,
+    "k2": 1,
+    "merge": "attempt_2 only; attempt_1 is byte-frozen; fail-open if no verified program or any error",
+    "one_gpu_process": true
+  },
+  "promotion_gate": {
+    "minimum_verified_outputs": 1,
+    "minimum_net_exact_gain": 1,
+    "maximum_known_losses": 0,
+    "attempt1_changes": 0,
+    "all_generated_outputs_valid": true
+  },
+  "kill": [
+    "no train-verified output",
+    "no exact output gain",
+    "any incumbent exact loss",
+    "any attempt-1 change",
+    "model load or generation failure",
+    "wall-clock budget exceeded without fail-open output"
+  ],
+  "external_action": "none",
+  "result": {
+    "tasks": 4,
+    "verified_outputs": 0,
+    "errors": [
+      "missing chat_template",
+      "WordLevel tokenizer missing [UNK]"
+    ],
+    "decision": "do_not_promote_local_4b_substitute"
+  }
+}

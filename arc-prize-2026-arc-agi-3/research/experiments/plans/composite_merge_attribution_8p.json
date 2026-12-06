@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-25T14:46:00Z",
+  "plan_id": "composite-merge-attribution-8p",
+  "status": "local_ready_remote_not_started",
+  "question": "Does adding the deterministic merged layers preserve the safe candidate's score and safety?",
+  "panel": "stable_screen",
+  "minimum_passes": 8,
+  "margin_rhae": 0.5,
+  "arms": {
+    "control": {
+      "candidate": "ARC3 Nonregressive Memory Composite",
+      "kernel": "intoxicatinglips/arc3-nonregressive-memory-composite",
+      "profile": "safe",
+      "run_dirs": []
+    },
+    "treatment": {
+      "candidate": "ARC3 Nonregressive Memory Composite Merged",
+      "kernel": "intoxicatinglips/arc3-nonregressive-memory-composite-merged",
+      "profile": "merged",
+      "run_dirs": []
+    }
+  },
+  "gate": "src/arc3_nonregression_gate.py",
+  "claim_boundary": "Attribution preregistration only. Execute after the merged-vs-v3 Stage-0 if remote budget permits."
+}

@@ -1,0 +1,35 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan",
+  "claim_boundary": "Shadow challenger only. The public checked-plan notebook does not provide a scored leaderboard result or an isolated matched comparison on the AGI Boys lineage.",
+  "control": {
+    "candidate": "arc3_agi_boys_tree_effect_safe_arbiter",
+    "notebook_sha256": "6ede3ffd7af3b8fdedd8c3787d03e94861ff56154794f2f607feee9e9ae9a1cc"
+  },
+  "created_at": "2026-10-30T19:45:06.808716+00:00",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter-checked-plan",
+  "kernel_title": "ARC3 AGI Boys Safe Arbiter Checked Plan",
+  "promotion_status": "shadow_challenger_pending_dev",
+  "schema_version": 1,
+  "single_treatment": {
+    "behavior": "Ask the model to compare predicted and observed state while executing multi-action plans and stop when a mismatch invalidates the remaining plan.",
+    "changed_cells": [
+      0,
+      5
+    ],
+    "environment_variable": "ARC3_STEP_VERIFICATION_HINT",
+    "evidence": [
+      "https://github.com/pbshgthm/arc-skill at aebfe39f4bcae4a5c9216fa422c3d26ee8ee31cf",
+      "https://www.kaggle.com/code/evgendvorkin/arc-3-checkedplan-sc25-47-6-tu93-22-2"
+    ],
+    "evidence_grade": "public self-report plus existing harness test",
+    "name": "existing_soft_step_verification_addendum",
+    "plan": "research/experiments/plans/arc3_safe_arbiter_checked_plan_plan.json",
+    "value": "1"
+  },
+  "validation": "validation.json"
+}

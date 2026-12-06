@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-evidence-loop-devwait-single-arm",
+  "created_at_utc": "2026-10-26T17:35:03Z",
+  "updated_at_utc": "2026-10-26T19:33:49Z",
+  "status": "scoring_failed_zero",
+  "approval_record": "research/ARC3_DEV_SERVER_GATE_APPROVAL_20261026.json",
+  "previous_approval_record": "research/ARC3_EVIDENCE_LOOP_TRIM_FIX_DEV_APPROVAL_20261026.json",
+  "hypothesis": "A dev-only server-ready gate removes slow model loading from the behavioral evaluation window, allowing the corrected evidence loop to be measured after the model server is actually ready.",
+  "kernel": {
+    "id": "intoxicatinglips/arc3-agi-boys-cache-safe-playbook",
+    "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+    "next_version": 13,
+    "notebook_bytes": 661295,
+    "notebook_sha256": "efce65d7d538d1229dba718c14ffda63169c5c49cf9322297f673f92f9eb1692"
+  },
+  "profile": "agi_cache",
+  "ARC3_NOOP_REPEAT_GUARD": 0,
+  "passes": 1,
+  "panel": "dev_default_10",
+  "panel_games": [
+    "lp85",
+    "sb26",
+    "tr87",
+    "ft09",
+    "tu93",
+    "re86",
+    "ar25",
+    "r11l",
+    "sc25",
+    "vc33"
+  ],
+  "runtime": {
+    "accelerator": "NvidiaRtxPro6000",
+    "internet": false,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:57e612b484cf3df5026ee4dcc3cb176974b22b2bc0937fb1e16132a8be4cb13c",
+    "training": false
+  },
+  "purpose": [
+    "wait for model readiness before releasing the dev benchmark",
+    "verify the corrected trim-refresh config contract in a real run",
+    "quantify context trims, helper call sites, retrieval turns, and playbook updates",
+    "reject the branch if trim-refresh errors remain or evidence telemetry stays inert"
+  ],
+  "hard_acceptance": [
+    "kernel reaches COMPLETE",
+    "startup preflight reports one RTX PRO 6000 with 38 target shards and 2 draft shards",
+    "model server reaches ready with positive generated tokens",
+    "server_health.json records benchmark_release.dev_wait_enabled=true with ready=true",
+    "all ten games produce clean records",
+    "no competition scoring submission is made",
+    "the log contains no trim-refresh AttributeError",
+    "all evidence-loop metric files parse"
+  ],
+  "activation_acceptance": [
+    "helper_call_sites is positive or retrieval_turns is positive",
+    "all evidence-loop schema fields are present",
+    "all ten evidence-loop metric files are present"
+  ],
+  "kill_criteria": [
+    "any trim-refresh AttributeError",
+    "DEV_SERVER_GATE timeout or process exit",
+    "missing RTX PRO 6000",
+    "fewer than ten valid games",
+    "evidence telemetry still wholly inert under the corrected renderer",
+    "any scoring submission attempt"
+  ],
+  "authorization": {
+    "approved_at_utc": "2026-10-26T18:33:00Z",
+    "approval_text": "推",
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "scoring_submission": {
+    "approval_text": "交",
+    "submitted_at_utc": "2026-10-26T19:36:35Z",
+    "submission_ref": 57676764,
+    "kernel_version": 13,
+    "output_file": "submission.parquet",
+    "status": "COMPLETE_ZERO",
+    "public_score": 0.0,
+    "observed_by": "user",
+    "analysis": "research/ARC3_SCORING_57676764_ZERO_ANALYSIS_20261027.md",
+    "local_score_polling": false
+  },
+  "local_verification": {
+    "verified_at_utc": "2026-10-26T18:32:32Z",
+    "base_python_tests_passed": 512,
+    "base_python_tests_total": 512,
+    "kaggle_python_tests_passed": 512,
+    "kaggle_python_tests_total": 512,
+    "candidate_validator_passed": true,
+    "server_ready_gate_tests_passed": true,
+    "launcher_dry_run_passed": true,
+    "unauthorized_execute_failed_closed": true
+  },
+  "previous_result": {
+    "kernel_status": "COMPLETE",
+    "functional_status": "failed_cold_start",
+    "run_dir": "remote_outputs/arc3_evidence_loop_trimfix_v12_success",
+    "validation_report": "research/ARC3_EVIDENCE_LOOP_TRIM_FIX_V12_REPORT.json",
+    "startup_preflight_passed": true,
+    "server_ready": false,
+    "server_phase": "loading",
+    "server_elapsed_seconds": 2670.365,
+    "last_loaded_shard": 34,
+    "expected_shards": 38,
+    "real_actions": 1,
+    "generated_tokens": 0,
+    "mean_score": 0.0,
+    "trim_refresh_errors": 0,
+    "evidence_retrieval_active": false,
+    "competition_submissions": 0
+  },
+  "result": {
+    "kernel_status": "COMPLETE",
+    "functional_status": "passed",
+    "run_dir": "remote_outputs/arc3_dev_server_gate_v13_success",
+    "validation_report": "research/ARC3_DEV_SERVER_GATE_V13_REPORT.json",
+    "server_ready": true,
+    "server_ready_seconds": 621.071,
+    "dev_server_gate_seconds": 624.054,
+    "mean_score": 71.34,
+    "completed_levels": 61,
+    "fully_completed_games": 4,
+    "actions": 2280,
+    "generated_tokens": 1490153,
+    "context_trims": 39,
+    "retrieval_turns": 3,
+    "evidence_retrieval_active": true,
+    "trim_refresh_errors": 0,
+    "competition_submissions": 0
+  },
+  "remote_status": {
+    "previous_version": 12,
+    "pushed_version": 13,
+    "previous_pushed_at_utc": "2026-10-26T17:38:46Z",
+    "pushed_at_utc": "2026-10-26T18:33:15Z",
+    "previous_launch_status": "COMPLETE_FUNCTIONAL_FAILURE",
+    "next_version": 13,
+    "launch_status": "COMPLETE_SUCCESS",
+    "competition_submissions": 0
+  },
+  "claim_boundary": "This is a telemetry-repair smoke run, not a score comparison. A pass establishes that the fixed evidence loop is observable; it does not establish leaderboard improvement."
+}

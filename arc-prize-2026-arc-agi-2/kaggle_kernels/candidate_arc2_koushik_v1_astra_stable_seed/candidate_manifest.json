@@ -1,0 +1,46 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_stable_seed",
+  "claim_boundary": "Determinism improvement only. Exact-score improvement remains unmeasured until a matched local panel is run.",
+  "control": {
+    "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-astra-expert",
+    "notebook_sha256": "57561747776f4ab647b53a741a38fbaf7fbe18a9222012e05fdc925126272afd"
+  },
+  "created_at": "2026-10-31T22:00:02.471453+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 767,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_stable_seed/kernel-metadata.json",
+      "sha256": "208d05e0aca64769cf70bbb7485c24956b06049de1d3bec34ec08d01a642279d"
+    },
+    "notebook": {
+      "bytes": 61687,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_stable_seed/candidate_arc2_koushik_v1_astra_stable_seed.ipynb",
+      "sha256": "20c5cbfc5a6b4c5f3fd4db8abcdd8ab7518b62e6bae5435d55473c80e2eafdcf"
+    },
+    "readme": {
+      "bytes": 402,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_stable_seed/README.md",
+      "sha256": "80c9cc3373492663ba654a02357d0443816694ba9069d0bd45d9efeb1f6a706e"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-v1-astra-stable-seed",
+  "kernel_title": "ARC2 Koushik V1 Astra Stable Seed",
+  "schema_version": 1,
+  "single_treatment": {
+    "astra_unchanged": true,
+    "changed_cell_indices": [
+      4
+    ],
+    "model_unchanged": true,
+    "name": "stable_crc32_scoring_augmentation_seed",
+    "remote_authorization": false,
+    "selection_unchanged": true,
+    "ttt_unchanged": true
+  }
+}

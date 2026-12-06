@@ -1,0 +1,66 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current",
+  "change": {
+    "adaptive_module_cells_removed": true,
+    "added_extra_cell_indexes": [
+      7,
+      8,
+      9,
+      24
+    ],
+    "circuit_breaker_cells_removed": true,
+    "env": {
+      "ARC3_DRAIN_STOP_AT_SUMMARIES": "1",
+      "ARC3_STUB_DEAD_REASONING": "1",
+      "ARC3_SUMMARY_ENABLE_THINKING": "0",
+      "ARC3_SUMMARY_INTERVAL_TOKENS": "8192",
+      "ARC3_SUMMARY_MAX_GEN": "12288",
+      "ARC3_SUMMARY_REPLACES_HISTORY": "1",
+      "ARC3_SUMMARY_TURN_CONTEXT": "1"
+    },
+    "name": "pure_summary_current_stack"
+  },
+  "claim_boundary": "Pure de-adapted summary/current candidate only. No remote dev or score exists.",
+  "created_at": "2026-10-28T21:52:01.041072+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current/kernel-metadata.json",
+      "sha256": "7907b527a3dc98fa83ba0e6125471d8cebbee1f3e5f552e0ad544d7be2f65efc"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current/arc3_pure_summary_current.ipynb",
+      "sha256": "e8f0ec74774fda40750ee5d64d2804712fda9444f0bf97ac9c3270c86fa95763"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current/README.md",
+      "sha256": "3af34297f847c7188458df452fe7e862c7395aadf993de2481a0324e7d8b3750"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-pure-summary-current",
+  "kernel_title": "ARC3 Memory V3 Pure Summary Current",
+  "policy_base": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-startup-hardened",
+    "notebook_sha256": "fb16f76667f120f566e6419095739a24156989d22e465e7f68fd41721a73e5e1"
+  },
+  "preserved": {
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "solved_memory_exact": true,
+    "startup_hardening": true
+  },
+  "schema_version": 1,
+  "source_control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-summary-current-safe",
+    "notebook_sha256": "0586936636b1690765947aa885bd2417ad1c3466b74f90b96e89822699019709"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 628671
+  }
+}

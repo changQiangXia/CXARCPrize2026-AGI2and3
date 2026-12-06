@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-nonregressive-matched-stage0",
+  "created_at_utc": "2026-10-25T13:37:19Z",
+  "updated_at_utc": "2026-10-25T16:25:25Z",
+  "status": "dev_complete",
+  "panel": "dev_default_10",
+  "panel_games": [
+    "lp85",
+    "sb26",
+    "tr87",
+    "ft09",
+    "tu93",
+    "re86",
+    "ar25",
+    "r11l",
+    "sc25",
+    "vc33"
+  ],
+  "passes_per_arm": 1,
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-nonregressive-v3-control",
+      "pushed_version": 2,
+      "profile": "v3",
+      "run_dir": "remote_outputs/v3_control_safe_match_v2"
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-nonregressive-memory-composite",
+      "pushed_version": 1,
+      "profile": "safe",
+      "run_dir": "remote_outputs/safe_stage0_v1"
+    }
+  },
+  "gate": "src/arc3_nonregressive_stage0_gate.py",
+  "required_checks": [
+    "all 10 games in the exact runnable dev_default_10 panel",
+    "valid records on both arms",
+    "no crashed/error/failed/exception game states",
+    "no level-1 game coverage regression",
+    "no game loses two levels",
+    "control profile is v3",
+    "treatment profile is safe",
+    "both circuit breakers installed and untriggered",
+    "safe staged-retry telemetry schema; execution is required only when level 1 reaches 120 actions",
+    "per-game hypothesis, episodic, and prediction telemetry is preserved"
+  ],
+  "non_claims": [
+    "One pass cannot establish score non-inferiority.",
+    "Observed RHAE delta is diagnostic only.",
+    "This plan does not authorize kernel push, remote dev, or submission."
+  ],
+  "approval_phrase": "批准 ARC3 safe vs v3 matched dev，不提交",
+  "result": {
+    "stage0_passed": false,
+    "failed_checks": [
+      "no_game_lost_two_levels"
+    ],
+    "delta_rhae": -3.073271436346291,
+    "delta_ci95": [
+      -23.492087559798147,
+      17.430996971791263
+    ],
+    "report": "research/ARC3_SAFE_VS_V3_STAGE0_REPORT_20261026.json",
+    "analysis": "research/ARC3_SAFE_VS_V3_STAGE0_ANALYSIS_20261026.md"
+  },
+  "full_gate_plan": "research/experiments/plans/composite_nonregression_8p.json"
+}

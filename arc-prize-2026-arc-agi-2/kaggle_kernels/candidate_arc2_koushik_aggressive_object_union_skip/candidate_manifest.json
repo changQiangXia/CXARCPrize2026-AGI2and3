@@ -1,0 +1,86 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip",
+  "construction_checks": {
+    "aggressive_overlay_present": true,
+    "attempt1_frozen_after_rules": true,
+    "attempt1_guard_preserved": true,
+    "attempt1_guard_retained": true,
+    "attempt2_only": true,
+    "attempt2_only_preserved": true,
+    "base_library_present": true,
+    "cache_path_bound": true,
+    "d4_priority_preserved": true,
+    "dev_cases_cover_new_experts": true,
+    "exact_rule_library_present": true,
+    "finalizer_uses_union": true,
+    "new_experts_cell_present": true,
+    "new_experts_precede_bridge": true,
+    "no_task_id_dispatch_in_expert": true,
+    "plus_import_active": true,
+    "plus_module_before_finalizer": true,
+    "plus_module_present": true,
+    "precompute_before_starter": true,
+    "public_notebook_hash_exact": true,
+    "rule_coverage_written": true,
+    "rule_overlay_fail_open": true,
+    "rule_source_mit0": true,
+    "runtime_cells_moved_before_starter": true,
+    "search_before_finalizer": true,
+    "search_fail_open": true,
+    "skip_file_bound_before_starter": true,
+    "starter_filters_skipped_tasks": true,
+    "structural_fail_open": true,
+    "structural_fallback_present": true,
+    "unique_rule_output_required": true,
+    "verified_modules_present": true
+  },
+  "created_at": "2026-11-01T18:22:16.840193+00:00",
+  "extended_rules": {
+    "audit_sha256": "cd7cd36d8333a87b6e5a4bb73b46648927fbe3e922a7ee0134fde048132c19ca",
+    "test_shaped": {
+      "task_normalized_floor": 31.666666666666664,
+      "tasks_with_exact_output": 76,
+      "unique_exact_outputs": 82,
+      "wrong": 0
+    },
+    "training": {
+      "task_normalized_floor": 32.75,
+      "tasks_with_exact_output": 328,
+      "unique_exact_outputs": 346,
+      "wrong": 0
+    }
+  },
+  "files": {
+    "metadata": {
+      "bytes": 781,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip/kernel-metadata.json",
+      "sha256": "b01bb90f8b583d23bb8b91fc84b94d157ebe2401b1168b81deab75db7840564a"
+    },
+    "notebook": {
+      "bytes": 922935,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip/candidate_arc2_koushik_aggressive_object_union_skip.ipynb",
+      "sha256": "98ae73539edd31367215d005e0b90501837bba8d62223a60b0149d9a8957345f"
+    },
+    "readme": {
+      "bytes": 363,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip/README.md",
+      "sha256": "50a9c7980b4c60f4c89bc6c37f95075dbda90ddd4949ec6a65b966960398cf47"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-astra-object-union-skip",
+  "kernel_title": "ARC2 Koushik Astra Object Union Skip",
+  "parent_candidate": "kaggle_kernels/candidate_arc2_koushik_aggressive_object_union",
+  "rule_skip": {
+    "fallback": "run model normally",
+    "task_fraction": 0.31666666666666665,
+    "test_shaped_expected_outputs": 82,
+    "test_shaped_expected_tasks": 76,
+    "trigger": "all outputs have one unique exact-rule or allowlisted verified-search grid"
+  },
+  "schema_version": 1
+}

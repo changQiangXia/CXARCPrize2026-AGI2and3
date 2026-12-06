@@ -1,0 +1,114 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_union",
+  "construction_checks": {
+    "attempt1_rule_guard": true,
+    "base_library_still_present": true,
+    "bridge_before_pass_a": true,
+    "checkpoint_preserves_rules": true,
+    "exact_rule_fail_open": true,
+    "exact_rule_unique": true,
+    "finalizer_still_has_plus": true,
+    "finalizer_uses_union": true,
+    "frozen_overlay_module_present": true,
+    "no_credentials": true,
+    "plus_import_active": true,
+    "plus_module_before_finalizer": true,
+    "plus_module_present": true,
+    "precompute_before_pass_a": true,
+    "precompute_uses_union": true,
+    "precompute_writes_fallback": true,
+    "primary_frozen": true,
+    "primitives_before_pass_a": true,
+    "public_notebook_hash_exact": true,
+    "public_p4_removed": true,
+    "rule_base_before_pass_a": true,
+    "rule_cells_not_duplicated": true,
+    "rule_data_defined_before_search": true,
+    "rule_library_present": true,
+    "rule_overlay_present": true,
+    "rule_plus_before_pass_a": true,
+    "search_cache_env_bound": true,
+    "search_fail_open": true,
+    "search_precompute_before_pass_a": true,
+    "search_prefilter_present": true,
+    "search_uses_prefiltered_queries": true,
+    "solver_before_pass_a": true,
+    "source_hash_exact": true,
+    "starter_filters_skip": true,
+    "union_before_pass_a": true,
+    "verified_modules_not_duplicated": true
+  },
+  "created_at": "2026-11-01T17:46:05.740543+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 767,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_union/kernel-metadata.json",
+      "sha256": "52e6420f7810c0aec7d41989f5e38ab64e2da46515bea5e35ad41cc2a2e0641d"
+    },
+    "notebook": {
+      "bytes": 992384,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_union/candidate_arc2_rule_skip_frozen_union.ipynb",
+      "sha256": "5fca4a824c7fa2ae611598878a490ead1ec6d621543023421d0484216d75f7e7"
+    },
+    "readme": {
+      "bytes": 521,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_frozen_union/README.md",
+      "sha256": "2ba616c402f165c3a2d93f7d85ed13dec3677a92f00a5756fabb17c3b00df558"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-rule-skip-verified-search-union",
+  "kernel_title": "ARC2 Rule Skip Verified Search Union",
+  "parent_candidate": "kaggle_kernels/candidate_arc2_rule_skip_frozen_plus",
+  "rule_skip": {
+    "claim_boundary": "Union coverage is measured on public test-shaped inputs with public training labels. Runtime inference recomputes the search and uses no task ID or stored answer lookup.",
+    "expected_skipped_fraction": 0.3125,
+    "fallback": "union attempt 2",
+    "selection": "skip only when every test output has one unique demonstration-exact rule or allowlisted verified-search grid",
+    "test_shaped_covered_outputs": 81,
+    "test_shaped_fully_covered_tasks": 75
+  },
+  "schema_version": 1,
+  "verified_search": {
+    "audit": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/ARC2_VERIFIED_SEARCH_UNION_20261102.json",
+    "audit_settings": {
+      "beam": 80,
+      "depth": 2,
+      "max_states": 20000,
+      "time_limit_seconds": 3.0,
+      "workers": 8
+    },
+    "audit_sha256": "1256eac827488579381b4d305bb3186b4b910175c307aaa603f26beb4146dd36",
+    "bridge_source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_verified_search_bridge.py",
+    "bridge_source_sha256": "2dcfff876c1e23848c1f546887789da8bac02327645432f62704120e53073627",
+    "program_allowlist_count": 46,
+    "program_allowlist_sha256": "ea7d09e3df84545e614dae203ad09324ca7f673295d77db03f169cff2a746f8d",
+    "public_kernel": "ruicodex/rc-arc2-cpu-verified-search",
+    "public_notebook_sha256": "9fb0dab7875aa2744e5c51c4052614354e1dad1db8c158956b2038278c285239",
+    "runtime_settings": {
+      "beam": 80,
+      "max_depth": 2,
+      "max_states": 20000,
+      "time_limit_seconds": 3.0,
+      "workers": 4
+    },
+    "test_shaped": {
+      "task_normalized_floor": 31.25,
+      "tasks_with_exact_output": 75,
+      "unique_exact_outputs": 81,
+      "wrong": 0
+    },
+    "training": {
+      "task_normalized_floor": 32.65,
+      "tasks_with_exact_output": 327,
+      "unique_exact_outputs": 345,
+      "wrong": 0
+    },
+    "union_source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/exact_rule_library_union.py",
+    "union_source_sha256": "ab497c0b24bc83d6a5d97043b3c7e0983f06091ead0055b0f82423f57c14f5b4"
+  }
+}

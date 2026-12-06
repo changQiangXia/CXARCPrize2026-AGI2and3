@@ -1,0 +1,68 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_repeat_guard",
+  "claim_boundary": "Composite package and recorded-loop exposure only. No remote dev or hidden-score evidence exists for H83.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-cyclebreaker",
+    "notebook_sha256": "4ce0b632a8e8b19d18910e662cea6d5688e92f0256c0f8469c6bfa64a5064139"
+  },
+  "created_at": "2026-10-29T17:08:10.643004+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_repeat_guard/kernel-metadata.json",
+      "sha256": "a4d87227927d12279d8211ae6459356f9ea59784dd15a05f08b3c6a53106371e"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_repeat_guard/arc3_adaptive_toolkit_repeat_guard.ipynb",
+      "sha256": "77691a8a2744d7374a5ebbcade0aea37c72ca68291d4d5da4db9650182c8dbba"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_repeat_guard/README.md",
+      "sha256": "493749ad89cda4a751ffd41067a6827deebdea35bef1efbd48b6fa812647731b"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-adaptive-toolkit-repeat-guard",
+  "kernel_title": "ARC3 Adaptive Toolkit Repeat Guard",
+  "preserved": {
+    "adaptive_context_disabled": true,
+    "adaptive_planning_toolkit": true,
+    "dead_reasoning_stub": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "length_retry_patch": true,
+    "level1_noop_cyclebreaker": true,
+    "scored_memory_byte_exact": true,
+    "scoring_and_pacing_prompt": true,
+    "startup_hardening": true,
+    "summary_disabled": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "activation_cell": 24,
+    "clears_between_snippets": true,
+    "env": "ARC3_REPEAT_STATE_GUARD",
+    "identity": "exact board plus model-facing action",
+    "local_exposure": {
+      "adaptive_actions": 2234,
+      "adaptive_groups_with_first_repeat": 0,
+      "startup_actions": 2317,
+      "startup_actions_after_first_repeat": 146,
+      "startup_affected_games": 2,
+      "startup_analysis_step_groups": 395,
+      "startup_groups_with_first_repeat": 5,
+      "startup_repeated_occurrences": 54
+    },
+    "name": "per_snippet_exact_repeat_state_guard",
+    "scope": "python_snippet",
+    "value": "1"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 651009
+  }
+}

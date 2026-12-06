@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_REVERSE_VERIFIER",
+  "created_at_utc": "2026-10-31T22:37:30Z",
+  "hypothesis": "Reversing every demonstration makes the true test input a stronger likelihood target for the correct candidate than for generator near-misses.",
+  "baseline": "Top-six candidate union from public NVARC seeds 0 and 1 on the 16 recorded selection-miss outputs; incumbent top-two excluded the truth.",
+  "mechanism": "For each candidate, reverse the task relation, use the candidate output as the query, and score the likelihood of reconstructing the original test input under four fixed augmented views of the base Qwen checkpoint.",
+  "primary_endpoint": "Truth is ranked first by reverse NLL among candidates for selection-miss outputs where the truth is present in the screened candidate union.",
+  "mde": "At least 2 of at least 8 truth-present outputs ranked first.",
+  "kill": [
+    "fewer than 2 truth-present outputs ranked first",
+    "truth ranks worse than the baseline candidate rank for a majority of outputs",
+    "any invalid or non-finite reverse score"
+  ],
+  "next_if_positive": "Repeat with a per-task reverse LoRA and require exact reconstruction of the test input, then test the full merge against a task-disjoint panel.",
+  "outcome": {
+    "decision": "kill_base_reverse_verifier",
+    "selection_miss_top1": "1/10",
+    "selection_miss_top2": "5/10",
+    "nonregression_stress_top1": "0/7",
+    "nonregression_stress_top2": "1/7",
+    "reason": "The apparent top-two opportunity disappears on the attempt-1-wrong / attempt-2-correct stress panel."
+  },
+  "compute": {
+    "model": "qwen3_4b_grids15_sft139",
+    "training": false,
+    "views": 4,
+    "workers": 1,
+    "gpu": "local serial GPU"
+  },
+  "claim_boundary": "A selection diagnostic, not a hidden-score estimate."
+}

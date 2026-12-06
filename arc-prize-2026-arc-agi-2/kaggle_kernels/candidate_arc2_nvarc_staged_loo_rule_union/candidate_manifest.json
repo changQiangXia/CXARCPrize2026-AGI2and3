@@ -1,0 +1,57 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo",
+  "base_control": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_nvarc_adaptive",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_union",
+  "claim_boundary": "Rule union is high-precision on audited public corpora but does not change the matched public-evaluation panel. No hidden-score claim is made.",
+  "construction_checks": {
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "control_notebook_present": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "rule_modules_present": true,
+    "rule_overlay_attempt1_guard": true,
+    "rule_overlay_fails_open": true,
+    "rule_union_imported_after_selection": true,
+    "scheduler_present": true,
+    "solver_enables_staged_defaults": true,
+    "stable_seed_present": true,
+    "staged_after_base_train": true,
+    "staged_condition_unconditional": true,
+    "starter_enables_staged_defaults": true,
+    "tail_default_enabled": true
+  },
+  "created_at": "2026-11-02T00:36:30.477080+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 764,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_union/kernel-metadata.json",
+      "sha256": "fc9148bd8b426df59fefeb8903c7ed47d1979527a1389ecb626e8e5cea0efef2"
+    },
+    "notebook": {
+      "bytes": 989041,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_union/candidate_arc2_nvarc_staged_loo_rule_union.ipynb",
+      "sha256": "6ba627012192236a658129a1ced3fd45720496863eaef4573bcabae9e5ba3ce8"
+    },
+    "readme": {
+      "bytes": 258,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_union/README.md",
+      "sha256": "036c0c63d056470d806ffde042bccc3e31ffc49679e1e4fc05bf6370d0bbe928"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-nvarc-staged-loo-rule-union",
+  "kernel_title": "ARC2 NVARC Staged LOO Rule Union",
+  "mechanism": {
+    "attempt1_frozen": true,
+    "exact_rule_union": true,
+    "rule_overlay_fails_open": true,
+    "stable_scoring_seed": true,
+    "staged_loo": true
+  },
+  "schema_version": 1
+}

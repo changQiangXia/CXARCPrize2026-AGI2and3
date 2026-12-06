@@ -1,0 +1,77 @@
+{
+  "action_prior": {
+    "claim": "candidate_set_prior_only",
+    "claim_boundary": "Public-route matching is a proxy, not hidden score or complete-game RHAE.",
+    "limit": 3,
+    "min_actions": 30,
+    "public_route_control_top3_recall": 0.8,
+    "source": "all solved-level stored action tails in the current game"
+  },
+  "base_candidate": "candidate_duck_memory_fork_retry_frontier_epistemic_lean",
+  "base_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_top3prior_fork_retry_frontier_epistemic_lean",
+  "created_at": "2026-10-25T14:24:57.213899+00:00",
+  "default_switches": {
+    "ARC3_EPISTEMIC_CANDIDATES": "1",
+    "ARC3_EPISTEMIC_CLICK_MODEL": "0",
+    "ARC3_EPISTEMIC_CONTROLLER": "1",
+    "ARC3_EPISTEMIC_EFFECT_MODEL": "0",
+    "ARC3_EPISTEMIC_GOALS": "1",
+    "ARC3_EPISTEMIC_ROLES": "1",
+    "ARC3_EPISTEMIC_ROUTING": "1",
+    "ARC3_EPISTEMIC_SUPERVISOR": "1",
+    "ARC3_EPISTEMIC_WORLD_MODEL": "1",
+    "ARC3_SLM_ACTION_PRIOR": "1",
+    "ARC3_SLM_ACTION_PRIOR_LIMIT": "3",
+    "ARC3_SLM_ACTION_PRIOR_MIN_ACTIONS": "30",
+    "ARC3_SOLVED_LEVEL_MEMORY": "1"
+  },
+  "files": {
+    "click_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_click_effect_extratrees_v1.json",
+      "sha256": "bd39ca3b6ec8867dfec2f13bdcc395bab22f00e44a5f5b70d6d533b2eb7d9ea9"
+    },
+    "effect_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_counterfactual_effect_logistic_v1.json",
+      "sha256": "10d749cab9e82fafd27fc1720270d5c5ebb1e9da55c39f0532870acaab305040"
+    },
+    "epistemic_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_epistemic_controller.py",
+      "sha256": "0b831049a5efd701f117b20f99893d2c5e9896799ae22ffe2fa154ae43d42b77"
+    },
+    "memory_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/solved_level_memory.py",
+      "sha256": "836d93c5f14fdfbbf24590068a0c4e1c40ae83e3f9b00d7869d64d006ccf9ba7"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_top3prior_fork_retry_frontier_epistemic_lean/kernel-metadata.json",
+      "sha256": "e621959deb9647863f2ed378af4b230295a3ddfbb056eadcf406337c1ea58862"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_top3prior_fork_retry_frontier_epistemic_lean/candidate_duck_memory_fork_retry_frontier_epistemic.ipynb",
+      "sha256": "07d392b2cebae5f894c7628e4b9438607e9f9c7fdedea55a94b2a1e65dc189b8"
+    },
+    "patched_memory_source_sha256": "d22df3adc9630706fae7e34d99a433134af8e042d537fa7cf13c2920102b329c",
+    "runtime_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_runtime_postprocess.py",
+      "sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a"
+    }
+  },
+  "gates": {
+    "learned_priors_not_default": true,
+    "no_kaggle_polling": true,
+    "no_remote_dev_or_submission": true,
+    "prediction_queue_remains_authoritative": true,
+    "prior_is_not_action_command": true,
+    "raw_tail_remains_available": true
+  },
+  "mechanism": [
+    "all deterministic frontier evidence and runtime layers",
+    "functional object roles and competing goal hypotheses",
+    "hierarchical effect lookup and deterministic scene routing",
+    "bounded candidate generation and advisory supervisor",
+    "observed-history world-model replay verifier",
+    "learned effect and click priors embedded but disabled",
+    "all-history top3 control candidate prior in solved-level memory"
+  ]
+}

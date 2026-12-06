@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T14:07:32Z",
+  "updated_at": "2026-10-30T19:12:43Z",
+  "external_actions_authorized": false,
+  "kaggle_remaining_time_note": "The user reported approximately two hours remaining at 2026-10-30 20:52 Asia/Shanghai and took over remote monitoring. Current remaining time is unknown to this agent; no dev or scoring action has been taken.",
+  "arc2": {
+    "preferred_candidate": "kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "kernel_id": "intoxicatinglips/arc2-koushik-v1-astra-expert",
+    "control": {
+      "public_score": 33.89,
+      "notebook_sha256": "f49762fcfc2b3a4d14640d0dd4ed508e2a4b8d4b71724cee870f2e714cb30fd2"
+    },
+    "treatment_notebook_sha256": "1fa14a27bfe1aa4dcf930cb925b2da4fee8c68a7297317e9b1de81a8f970d7a6",
+    "selector_shadow_candidate": {
+      "candidate": "kaggle_kernels/candidate_arc2_koushik_v1_consensus_astra_expert",
+      "notebook_sha256": "968af688a15d6ad7fdaa0876bce52526fd9bc68bc1ee25e518857e6e9da44966",
+      "status": "shadow_only_router_gate_failed_full_pool",
+      "exact_local_ttt_panel": {
+        "tasks": 3,
+        "selector_gained": [],
+        "selector_lost": [],
+        "kgmon_solved": ["6e453dd6_0", "53fb4810_0"],
+        "consensus_solved": ["6e453dd6_0", "53fb4810_0"],
+        "decision": "neutral"
+      }
+    },
+    "conditional_c_shadow_candidate": {
+      "candidate": "kaggle_kernels/candidate_arc2_koushik_v1_conditional_c",
+      "kernel_id": "intoxicatinglips/arc2-koushik-v1-conditional-c",
+      "notebook_sha256": "8952b58a637d5530658f255d982a4c2f641e079cc86eb2cd77df045033951bc9",
+      "status": "shadow_only",
+      "gate": {
+        "confidence_quantile": 0.4,
+        "maximum_top1_support": 3,
+        "maximum_tail_tasks": 32,
+        "minimum_remaining_seconds": 1800
+      },
+      "targeted_evidence": {
+        "exact_panel_tail_tasks": [
+          "b5ca7ac4"
+        ],
+        "primary_truth_in_top2": false,
+        "tail_truth_in_top2": true,
+        "tail_top1_stronger": true,
+        "gated_selection_recovers_truth": true,
+        "astra_preserves_recovered_truth": true,
+        "astra_attempt1_unchanged": true
+      },
+      "runtime_dry_run_verified": true,
+      "full_training_runtime_verified": false,
+      "full_pool_audit": {
+        "status": "shadow_only_no_unique_gain",
+        "task_count": 120,
+        "candidate_outputs": 164,
+        "primary_score": 26.111111111111107,
+        "fixed_q0.4_equal_budget_score": 26.944444444444443,
+        "conditional_c_score": 26.944444444444443,
+        "shared_gains": [
+          "36a08778_1",
+          "8e5c0c38_1"
+        ],
+        "conditional_unique_gains": [],
+        "conditional_unique_losses": [],
+        "pareto_cells": 72,
+        "pareto_best_score": 26.944444444444443,
+        "b5ca7ac4_selected_by_any_preregistered_route": false,
+        "default_ranked_eligible_tasks": 51,
+        "default_selected_tasks": 32,
+        "default_uncovered_tasks_selected": 6,
+        "evidence": "research/ARC2_CONDITIONAL_C_FULL_POOL_AUDIT_20261030.json"
+      }
+    },
+    "matched_astra_control": {
+      "candidate": "kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+      "notebook_sha256": "1fa14a27bfe1aa4dcf930cb925b2da4fee8c68a7297317e9b1de81a8f970d7a6"
+    },
+    "fallback_greedy_audit": {
+      "status": "closed_no_exact_match",
+      "zero_candidate_outputs": 8,
+      "zero_shot_exact_matches": [],
+      "ttt_exact_matches": [],
+      "truth_present_among_all_candidates": false,
+      "all_grids_valid": true,
+      "zero_shot_seconds": 1124.6,
+      "ttt_seconds": 1464.2,
+      "evidence": "research/ARC2_FALLBACK_GREEDY_AUDIT_20261031.md"
+    },
+    "broad_shadow_candidate": {
+      "candidate": "kaggle_kernels/candidate_arc2_koushik_v1_astra_broad",
+      "notebook_sha256": "666ee5d0b4f737b845035710d767a0c329ea866231f5848690316fcec3f2a76e",
+      "difference": "structural mask prefilter disabled; LOO, uniqueness, confidence, attempt_1 and fail-open retained",
+      "public_eval_candidates": 1,
+      "public_training_candidates": 2
+    },
+    "local_evidence": {
+      "astra_delta_task_units": 1.0,
+      "astra_delta_points": 0.8333333333333321,
+      "lost_outputs": [],
+      "public_eval_pre_gate_candidates": 1,
+      "public_training_candidates": 1,
+      "public_training_false_positives": 0,
+      "consensus_selector_seed0_score": {
+        "kgmon": 28.47222222222222,
+        "consensus": 28.47222222222222
+      },
+      "consensus_selector_seed1_score": {
+        "kgmon": 26.527777777777775,
+        "consensus": 27.361111111111107
+      },
+      "consensus_plus_astra_seed0_score": {
+        "kgmon": 29.305555555555554,
+        "consensus": 29.305555555555554
+      },
+      "consensus_plus_astra_seed1_score": {
+        "kgmon": 27.361111111111107,
+        "consensus": 28.194444444444446
+      },
+      "consensus_selector_lost_outputs": []
+    },
+    "tests": {
+      "arc2_suite": "41 passed"
+    },
+    "authorization": {
+      "kernel_push_authorized": false,
+      "remote_dev_authorized": false,
+      "competition_submission_authorized": false
+    }
+  },
+  "arc3": {
+    "effect_prior_candidate": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_prior",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-prior",
+      "notebook_sha256": "7bc557d26d5f880b05a80c2f34cd972fc5c96ffdc057ad55c7074196d4b59c41",
+      "module_sha256": "5df55dfb812de181fa5056255773ba06b6469ca144cbbdad6c2441f5a05fca27",
+      "status": "local_candidate_pending_dev",
+      "base_candidate": "kaggle_kernels/arc3_agi_boys_tree_system_prior",
+      "proxy_game_macro": 0.7540847531673219,
+      "proxy_delta": 0.2706422018348623,
+      "proxy_game_wins": 2,
+      "proxy_game_ties": 4,
+      "proxy_game_losses": 0,
+      "proxy_bootstrap_95": [
+        0.0,
+        0.6039755351681957
+      ],
+      "crosscheck_delta": 0.11126401630988789,
+      "crosscheck_game_wins": 3,
+      "crosscheck_game_ties": 3,
+      "crosscheck_game_losses": 0,
+      "expanded_noop_states": 191,
+      "expanded_noop_games": 13,
+      "expanded_noop_delta": 0.35103033921166676,
+      "expanded_noop_game_wins": 10,
+      "expanded_noop_game_ties": 3,
+      "expanded_noop_game_losses": 0,
+      "expanded_noop_bootstrap_95": [
+        0.20804661549399814,
+        0.5047574454387729
+      ],
+      "expanded_noop_batch_size": 1,
+      "expanded_noop_batch4_delta": 0.3272476998326972,
+      "expanded_noop_crosscheck_delta": 0.13264422212074667,
+      "expanded_noop_crosscheck_wins": 7,
+      "expanded_noop_crosscheck_ties": 5,
+      "expanded_noop_crosscheck_losses": 1,
+      "prompt_strategy": "short at margin >= 0.20, long below",
+      "validation": "kaggle_kernels/arc3_agi_boys_tree_effect_prior/validation.json",
+      "evidence": "research/ARC3_TREE_PROMPT_TIERED_QWEN_20261031.json",
+      "crosscheck_evidence": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_ADVISOR_QWEN_20261031.json",
+      "expanded_noop_evidence": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_NOOP_BATCH1_QWEN_20261031.json",
+      "expanded_noop_crosscheck_evidence": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_ADVISOR_QWEN_20261031.json"
+    },
+    "effect_repeat_fallback_candidate": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_repeat_fallback",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-repeat-fallback",
+      "notebook_sha256": "b4580412366ae6017df6775dde818394dd5201f4cb64a1c4c647ac915db47040",
+      "metadata_sha256": "560e02cd442ff0455abdfa389c0e25f029b87474e4eb28cc84c67a4d5d1f74bb",
+      "module_sha256": "e51c1446fd4580f25473127df4c97e0b3cfac0502746eaab0dc6006e84ee37ca",
+      "base_candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_prior",
+      "status": "local_candidate_validated_pending_dev",
+      "mechanism": "replace one requested repeat of the prior confirmed no-op with the safe tree top-1 action before execution",
+      "production_eligible_states": 180,
+      "eligible_current_game_macro": 0.7993677546294923,
+      "eligible_fallback_game_macro": 0.8121882674500053,
+      "eligible_game_macro_delta": 0.012820512820512775,
+      "eligible_game_wins": 1,
+      "eligible_game_ties": 12,
+      "eligible_game_losses": 0,
+      "eligible_bootstrap_95": [
+        0.0,
+        0.038461538461538464
+      ],
+      "repeat_requests_observed": 86,
+      "repeat_tree_top1_board_changing": 86,
+      "repeat_last_action_board_changing": 0,
+      "host_runtime_verified": true,
+      "tests": "703 passed, 6 subtests passed",
+      "validation": "kaggle_kernels/arc3_agi_boys_tree_effect_repeat_fallback/validation.json",
+      "evidence": "research/ARC3_TREE_EFFECT_REPEAT_FALLBACK_20261031.json",
+      "runtime_audit": "research/ARC3_AGI_BOYS_TREE_EFFECT_REPEAT_FALLBACK_RUNTIME.json"
+    },
+    "effect_safe_arbiter_candidate": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter",
+      "notebook_sha256": "6ede3ffd7af3b8fdedd8c3787d03e94861ff56154794f2f607feee9e9ae9a1cc",
+      "metadata_sha256": "49771acb6a71ebd8f572095dece1aef98892c0ccbea759beabeed5d6bd825e8a",
+      "module_sha256": "d9b5b3752670c5e0beb99ddd127def5748e085f107a60bfeecb1a0fa6bae6e23",
+      "base_candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_prior",
+      "status": "preferred_local_candidate_validated_pending_dev",
+      "mechanism": "for one primitive action, use safe tree top-1 before execution when margin >= 0.25 and the model chose another action, or when the request repeats the preceding confirmed no-op",
+      "production_eligible_states": 180,
+      "current_game_macro": 0.7993677546294923,
+      "arbiter_game_macro": 0.9212454212454213,
+      "sample_delta": 0.06666666666666665,
+      "game_macro_delta": 0.12187766661592891,
+      "game_wins": 6,
+      "game_ties": 7,
+      "game_losses": 0,
+      "bootstrap_95": [
+        0.0258139953228998,
+        0.23958128652543106
+      ],
+      "batch4_game_macro_delta": 0.1071987675333601,
+      "batch4_game_wins": 6,
+      "batch4_game_ties": 7,
+      "batch4_game_losses": 0,
+      "advisor_checkpoint_game_macro_delta": 0.5823866126078754,
+      "advisor_checkpoint_game_wins": 11,
+      "advisor_checkpoint_game_ties": 2,
+      "advisor_checkpoint_game_losses": 0,
+      "tree_v5_consensus": {
+        "primary_override_actions": 33,
+        "primary_top1_agreements": 33,
+        "batch4_override_actions": 33,
+        "batch4_top1_agreements": 33,
+        "advisor_override_actions": 160,
+        "advisor_top1_agreements": 160
+      },
+      "tree_top1_ood": {
+        "dense_generated_states": 197,
+        "dense_generated_top1": 0.9644670050761421,
+        "independent_holdout_states": 21,
+        "independent_holdout_top1": 0.9047619047619048
+      },
+      "threshold_sensitivity_zero_losses": [
+        0.25,
+        0.30,
+        0.35
+      ],
+      "host_runtime_verified": true,
+      "tests": "719 passed, 6 subtests passed",
+      "validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter/validation.json",
+      "evidence": "research/ARC3_TREE_EFFECT_SAFE_ARBITER_20261031.json",
+      "runtime_audit": "research/ARC3_AGI_BOYS_TREE_EFFECT_SAFE_ARBITER_RUNTIME.json"
+    },
+    "safe_arbiter_checked_plan_shadow": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter-checked-plan",
+      "notebook_sha256": "99d9c80d62b545d14831e3d759e205a7812c12b8f60dae36806658d43d302bc9",
+      "metadata_sha256": "00cec6d779f9658db0edfa8e5ce4b82f96ced63a17b0570ef724645653e1cca0",
+      "exact_control": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+      "status": "shadow_challenger_pending_dev",
+      "single_treatment": {
+        "environment_variable": "ARC3_STEP_VERIFICATION_HINT",
+        "value": "1"
+      },
+      "evidence_grade": "public self-report plus tested harness switch",
+      "promotion_gate": {
+        "minimum_paired_mean_rhae_delta": 1.0,
+        "maximum_lost_full_wins": 0,
+        "maximum_game_level_loss": 1
+      },
+      "validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan/validation.json",
+      "evidence": "research/ARC3_SAFE_ARBITER_CHECKED_PLAN_CHALLENGER_20261031.md",
+      "plan": "research/experiments/plans/arc3_safe_arbiter_checked_plan_plan.json"
+    },
+    "safe_arbiter_dynamic_checked_plan_next_dev": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_dynamic_checked_plan",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-dynamic-checked-plan",
+      "notebook_sha256": "8c6ce466f01645c65060e857fcdd9ef815392a1a055d9c8bcc5181e0fcc4baf7",
+      "metadata_sha256": "eeab29a0a969e04ebf21648313be67bdf525fd3f182bba9ca0922be3a6c5f12c",
+      "module_sha256": "7a37b07b0f68f4dcaaa00b045a02a74f5e2e5d77a7d295db34a4f0d6832f284a",
+      "exact_control": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+      "status": "next_dev_challenger_pending_user_approval",
+      "single_treatment": {
+        "helper": "checked_plan(actions, expectations, observe, max_steps=64)",
+        "guidance_mode": "tree_trigger_only",
+        "global_step_verification_hint": false
+      },
+      "local_validation": {
+        "dynamic_helper_tests": "4 passed",
+        "real_sandbox_execution": true,
+        "combined_real_toolagent_runtime": true,
+        "candidate_validator": true,
+        "full_suite": "719 passed, 6 subtests passed"
+      },
+      "cost_audit": {
+        "artifact": "research/ARC3_DYNAMIC_CHECKED_PLAN_COST_AUDIT_20261031.json",
+        "observed_guidance_tokens_v7": 994.0,
+        "observed_guidance_tokens_v8": 1562.0,
+        "worst_case_ten_games": 4260.0,
+        "helper_source_in_prompt": false
+      },
+      "validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_dynamic_checked_plan/validation.json",
+      "runtime_audit": "research/ARC3_SAFE_ARBITER_DYNAMIC_CHECKED_PLAN_RUNTIME.json",
+      "evidence": "research/ARC3_SAFE_ARBITER_DYNAMIC_CHECKED_PLAN_CANDIDATE_20261031.md",
+      "plan": "research/experiments/plans/arc3_dynamic_checked_plan_plan.json"
+    },
+    "safe_arbiter_checked_plan_helper_shadow": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan_helper",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-checked-plan-helper",
+      "notebook_sha256": "7234c7514cb4445a311ed29dbbda46f3f9150933693d1c43e7a3f807b02eedb1",
+      "metadata_sha256": "1891de9d3f207c835e33ac5585675687d452301d31aa0bb46cf935cf992899b9",
+      "module_sha256": "9a69ea2f656a934bb71f394029cf999230e64d4f26b54694750c04d1a03e7c82",
+      "exact_control": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan",
+      "status": "shadow_challenger_pending_dev",
+      "single_treatment": {
+        "helper": "checked_plan(actions, expectations, observe, max_steps=64)",
+        "channel": "persistent_python_sandbox"
+      },
+      "local_validation": {
+        "helper_tests": "5 passed",
+        "retained_restore": true,
+        "real_sandbox_execution": true,
+        "candidate_validator": true,
+        "combined_real_toolagent_runtime": true
+      },
+      "promotion_gate": {
+        "minimum_paired_mean_rhae_delta": 1.0,
+        "maximum_lost_full_wins": 0,
+        "maximum_game_level_loss": 1,
+        "requires_observed_helper_use": true
+      },
+      "validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan_helper/validation.json",
+      "evidence": "research/ARC3_CHECKED_PLAN_HELPER_CHALLENGER_20261031.md",
+      "combined_runtime_audit": "research/ARC3_SAFE_ARBITER_CHECKED_PLAN_HELPER_COMBINED_RUNTIME.json",
+      "plan": "research/experiments/plans/arc3_checked_plan_helper_plan.json"
+    },
+    "conservative_fallback": {
+      "candidate": "kaggle_kernels/arc3_tree_direction_advisor_modality",
+      "notebook_sha256": "ebad588896de0fd82f22b29c898ad41149b9b09a0a08a3ae32c5a80da225d1da",
+      "base_finalist": "kaggle_kernels/arc3_tree_direction_advisor",
+      "base_finalist_sha256": "4a6c7d979262b62ac31961d7cd2399aa6fbb5658f49c9ffb5bd3f87cc8f6699a",
+      "gates": [
+        "MOUSE-last abstain",
+        "non-SPACE second reorder"
+      ]
+    },
+    "high_upside_challenger": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_advisor",
+      "notebook_sha256": "80ceea26e4c26d3fdf496d318815eb4490cec08f0a4f1fef2c4db042486be6b7",
+      "public_lineage": "romantamrazov/the-agi-boys-i-am-better version 83",
+      "historical_public_score": 35.35,
+      "current_url_version_public_score": 0.0,
+      "gates": [
+        "MOUSE-last abstain",
+        "non-SPACE second reorder"
+      ],
+      "prompt_proxy_status": "soft_user_prompt_not_supported"
+    },
+    "tree_prompt_variant_audit": {
+      "status": "all_gain_claims_rejected",
+      "states": 134,
+      "generations": 804,
+      "incumbent_soft_user_prompt": {
+        "game_macro_delta": -0.1327217125382263,
+        "wins": 1,
+        "ties": 3,
+        "losses": 2
+      },
+      "json_enum": {
+        "game_macro_delta": 0.18322411533420702,
+        "wins": 3,
+        "ties": 1,
+        "losses": 2,
+        "decision": "diagnostic_only"
+      },
+      "system_prior": {
+        "game_macro_delta": 0.025993883792048922,
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "decision": "conservative_lead_below_mde"
+      },
+      "margin_aware_arbiter": {
+        "status": "rejected",
+        "fixed_margin": 0.04,
+        "game_macro": 0.6,
+        "game_wins": 3,
+        "game_ties": 1,
+        "game_losses": 2,
+        "retrospective_no_loss_threshold": 0.25,
+        "retrospective_no_loss_wins": 2,
+        "decision": "does_not_meet_preregistered_four_win_gate"
+      },
+      "evidence": "research/ARC3_TREE_PROMPT_VARIANTS_20261031.md"
+    },
+    "tree_system_prior_shadow": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_system_prior",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-system-prior",
+      "notebook_sha256": "af3c6ed6a1c7bd500e78d29f7db64a55a0739f345a82739439d29de9a163a251",
+      "status": "shadow_only_not_scoring_ready",
+      "base": "AGI Boys v83 historical public 35.35",
+      "prompt_channel": "system",
+      "weak_proxy_game_macro_delta": 0.025993883792048922,
+      "weak_proxy_wins": 1,
+      "weak_proxy_ties": 5,
+      "weak_proxy_losses": 0,
+      "remote_dev_verified": false,
+      "validation": "research/ARC3_AGI_BOYS_TREE_SYSTEM_PRIOR_VALIDATION.json",
+      "host_runtime": "research/ARC3_AGI_BOYS_TREE_SYSTEM_PRIOR_HOST_RUNTIME.json"
+    },
+    "strategy_audit_challenger": {
+      "candidate": "kaggle_kernels/arc3_agi_boys_strategy_audit",
+      "kernel_id": "intoxicatinglips/arc3-agi-boys-strategy-audit",
+      "notebook_sha256": "c52239e2d7ee586b988e935f2e6a0784e4b0036563bb0f1ba56f2887c1b4a88d",
+      "module_sha256": "b7f1179f9f2e7a5806155a3b22a1c8c746195f105dce73732c9dc82e39fdbb9b",
+      "base": "kaggle_kernels/arc3_agi_boys_public_control",
+      "single_treatment": "per-level strategy audit after 25% of the game runtime allowance",
+      "host_runtime_validated": true,
+      "promotion_status": "shadow_only",
+      "prompt_proxy": {
+        "model": "Qwen3-1.7B",
+        "states": 134,
+        "game_macro_delta": -0.03440366972477066,
+        "game_wins": 1,
+        "game_ties": 4,
+        "game_losses": 1,
+        "decision": "inconclusive",
+        "evidence": "research/ARC3_STRATEGY_AUDIT_PROMPT_PROXY_QWEN_20261030.json"
+      },
+      "v11_counterfactual_exposure": {
+        "games_exposed": 10,
+        "total_injections": 13,
+        "evidence": "research/ARC3_STRATEGY_AUDIT_EXPOSURE_20261030.json"
+      },
+      "push_authorized": false,
+      "dev_authorized": false
+    },
+    "common_model_sha256": "da2f8c8b2c74b84b9defdcc20541a531cf0999cb9d81fe0708b9e96570445762",
+    "modality_module_sha256": "120677e8fd4b8869336c959612a0999f8f1bd0e8b1627bccc5b56dca45eeab3c",
+    "tests": {
+      "arc3_suite": "698 passed, 6 subtests passed"
+    },
+    "authorization": {
+      "kernel_push_authorized": false,
+      "remote_dev_authorized": false,
+      "competition_submission_authorized": false
+    }
+  },
+  "decision": "All candidates are locally frozen. No Kaggle dev, retry, scoring submission, or dataset upload is authorized without a new explicit user approval.",
+  "arc3_public_mechanism_audit": {
+    "artifact": "research/ARC3_PUBLIC_DISCUSSION_MECHANISM_AUDIT_20261031.md",
+    "decision": "Keep safe-arbiter first; all checked-plan variants remain shadow-only until transcript evidence proves actual use; full-game variance dominates one-point mean differences."
+  },
+  "arc3_next_dev_handoff": {
+    "artifact": "research/ARC3_NEXT_DEV_HANDOFF_20261031.md",
+    "preferred_candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+    "preferred_kernel": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter",
+    "preferred_notebook_sha256": "6ede3ffd7af3b8fdedd8c3787d03e94861ff56154794f2f607feee9e9ae9a1cc",
+    "required_authorization": "批准 ARC3 safe-arbiter 首推 dev，1 pass，不提交 scoring"
+  },
+  "arc3_safe_arbiter_dev_v3": {
+    "status": "COMPLETE",
+    "mean_score": 71.082,
+    "wins": 5,
+    "completed_levels": 59,
+    "total_levels": 72,
+    "arbiter_replacements": 3,
+    "arbiter_errors": 0,
+    "version_4_status": "CANCEL_ACKNOWLEDGED",
+    "decision": "keep v3 artifacts; do not re-push v4",
+    "evidence": "research/ARC3_SAFE_ARBITER_DEV_V3_RESULT_20261031.md"
+  },
+  "arc3_adaptive_goal_reset": {
+    "status": "held_after_negative_local_prompt_proxy",
+    "prompt_first_action_divergence": "0/7",
+    "prompt_level_gain": 0,
+    "escape_first_action_divergence": "7/7",
+    "escape_board_change_fraction": 0.9714285714285714,
+    "escape_level_gain": 0,
+    "push_authorized": false,
+    "dev_authorized": false,
+    "evidence": "research/ARC3_ADAPTIVE_GOAL_RESET_DECISION_20261031.md"
+  },
+  "arc3_resume_prune_component": {
+    "status": "component_validated_not_dev_ready",
+    "candidate": "kaggle_kernels/arc3_agi_boys_safe_arbiter_resume_prune",
+    "kernel": "intoxicatinglips/arc3-agi-boys-safe-arbiter-resume-prune",
+    "notebook_sha256": "63d87f08f7584b60fa754e28a54a4711ecc0e1c01a5fb3fd53cf9cad6f7e0fc7",
+    "control": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+    "single_change": {
+      "ARC3_PRUNE_CONTROL_CONTEXT": "1"
+    },
+    "slow_game_requests": 258,
+    "resume_control_messages": 1402,
+    "estimated_prompt_token_reduction": 0.09008796676524952,
+    "prompts_over_100k_before": 48,
+    "prompts_over_100k_after": 20,
+    "unexpected_noncontrol_loss_requests": 0,
+    "orphan_tool_messages_after": 0,
+    "push_authorized": false,
+    "dev_authorized": false,
+    "scoring_authorized": false,
+    "evidence": "research/ARC3_RESUME_PRUNE_COMPONENT_20261031.md"
+  },
+  "arc3_qwen_advisor_safe_gate": {
+    "status": "rejected_attribution_no_behavioral_divergence",
+    "candidate": "kaggle_kernels/arc3_qwen_advisor_safe_gate",
+    "kernel": "intoxicatinglips/arc3-qwen-advisor-safe-gate",
+    "notebook_sha256": "e7346cdf50799fdcd15c803fe0a00acac1abff52c3427b714d4550fc33961608",
+    "advisor_source_sha256": "48967c816c558f7d7338821a684fb0ef0eb48ceab36ac6a8946b4e12c092d577",
+    "prior_active_dev": {
+      "version": 7,
+      "mean_rhae": 77.183,
+      "control_mean_rhae": 65.144,
+      "paired_mean_delta": 12.038392655430641,
+      "wins_ties_losses": [
+        5,
+        4,
+        1
+      ],
+      "tu93_level_delta": -3
+    },
+    "safe_gate": {
+      "min_margin": 0.3,
+      "single_control_skip": true,
+      "evidence_vetoes": [
+        "noop",
+        "game_over"
+      ],
+      "game_scoped_cache": true,
+      "per_game_metrics": true
+    },
+    "behavioral_followthrough": {
+      "accepted_recommendations_in_next_batch": 6,
+      "kept_followed_actions_at_margin_0_3": 1,
+      "dangerous_followed_actions_blocked": 2
+    },
+    "behavioral_effect_audit": {
+      "comparable_accepted": 5,
+      "same_first_as_control": 5,
+      "followed_comparable": 4,
+      "followed_but_same_as_control": 4,
+      "causal_action_divergences": 0
+    },
+    "push_authorized": false,
+    "dev_authorized": false,
+    "scoring_authorized": false,
+    "evidence": "research/ARC3_H87_QWEN_SAFE_GATE_CANDIDATE_20261031.md"
+  },
+  "arc3_safe_arbiter_qwen_router": {
+    "status": "held_after_qwen_attribution_rejection",
+    "candidate": "kaggle_kernels/arc3_safe_arbiter_qwen_router",
+    "kernel": "intoxicatinglips/arc3-safe-arbiter-qwen-router",
+    "notebook_sha256": "67b09ca151d314330423cfa8fd8107d2db6d42ac85d904effab6685e930dad52",
+    "advisor_source_sha256": "48967c816c558f7d7338821a684fb0ef0eb48ceab36ac6a8946b4e12c092d577",
+    "routing": {
+      "tree_skip_margin": 0.25,
+      "qwen_min_margin": 0.3,
+      "single_control_skip": true,
+      "evidence_vetoes": [
+        "noop",
+        "game_over"
+      ]
+    },
+    "runtime_audit": "research/ARC3_SAFE_ARBITER_QWEN_ROUTER_RUNTIME.json",
+    "routing_overlap": "research/ARC3_QWEN_TREE_ROUTING_OVERLAP_20261031.json",
+    "behavioral_effect_audit": "research/ARC3_QWEN_BEHAVIORAL_EFFECT_20261031.json",
+    "push_authorized": false,
+    "dev_authorized": false,
+    "scoring_authorized": false,
+    "evidence": "research/ARC3_SAFE_ARBITER_QWEN_ROUTER_20261031.md"
+  }
+}

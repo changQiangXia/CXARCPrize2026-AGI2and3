@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-startup-vs-length-stub-safe-dev-1p",
+  "created_at_utc": "2026-10-28T22:02:00Z",
+  "created_at_utc_plus_8": "2026-10-29T06:02:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-startup-hardened",
+      "version": 1,
+      "notebook_sha256": "fb16f76667f120f566e6419095739a24156989d22e465e7f68fd41721a73e5e1",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-safe",
+      "version": 1,
+      "notebook_sha256": "6f18fa265630cea0d500a52f4877ceb8e1399609f30409530bc40c220fb4b3a4",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "ten active streams and one pass per arm",
+    "summary is disabled",
+    "adaptive module and controller absent",
+    "length-response retry classification is active",
+    "dead-reasoning stub activation is recorded",
+    "no existing full win becomes a non-win",
+    "completed levels and paired score are compared",
+    "no fatal startup, worker, timeout, OOM, or shared-scorecard regression"
+  ],
+  "kill_rule": "Reject if an incumbent full win is lost, completed levels decline without a compensating score gain, dead-stub activation corrupts retry behavior, or the run has any systemic failure.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "This process-only branch has no remote dev or score.",
+    "The observed length failures do not prove a hidden-score gain.",
+    "This plan does not authorize competition submission."
+  ]
+}

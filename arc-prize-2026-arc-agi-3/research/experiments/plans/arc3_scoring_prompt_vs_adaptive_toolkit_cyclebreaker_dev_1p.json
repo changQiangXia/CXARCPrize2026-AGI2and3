@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-adaptive-toolkit-cyclebreaker-dev-1p",
+  "created_at_utc": "2026-10-29T16:55:00Z",
+  "created_at_utc_plus_8": "2026-10-30T00:55:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-adaptive-toolkit-cyclebreaker",
+      "notebook_sha256": "4ce0b632a8e8b19d18910e662cea6d5688e92f0256c0f8469c6bfa64a5064139",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "level-1 completion coverage",
+    "environment actions per completed level",
+    "generated tokens per completed level",
+    "toolkit activation status",
+    "no-op guard refusals and accepted overrides",
+    "verified-executor mismatch stops"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, serving stack, scheduler, memory, vision, and harness patch",
+    "adaptive toolkit installation status is installed=true",
+    "all eight reusable tools are exposed in the Python sandbox",
+    "level-1 exact no-op guard is active and overridable",
+    "no incumbent full win becomes a non-win",
+    "no game loses two or more completed levels",
+    "no systemic startup, worker, timeout, OOM, or shared-scorecard failure"
+  ],
+  "kill_rule": "Reject if the toolkit is not installed, level-1 guard acceptance or override behavior is broken, an incumbent full win is lost, any game loses two levels, or the run has a systemic failure.",
+  "evidence": {
+    "public_source_scores": {
+      "v1": 30.58,
+      "v2": 31.21,
+      "v3": 28.09
+    },
+    "v2_v3_canonical_cell_sources_identical": true,
+    "multi_action_action_share": 0.9483240223463687,
+    "level1_repeated_noop": 1885,
+    "zero_score_runs_with_level1_repeated_noop": 94,
+    "zero_score_runs": 248,
+    "zero_score_level1_repeated_noop_rate": 0.04572407431809197,
+    "claim_boundary": "Historical public scores, source identity, action exposure, and exact replay only."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "The public 31.21 score is not reproduced locally.",
+    "The level-1 cycle breaker is not proven to improve hidden score.",
+    "This plan does not authorize competition submission."
+  ]
+}

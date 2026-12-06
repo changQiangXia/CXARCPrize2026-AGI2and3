@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T09:35:23Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_SCREEN_CONFIRM_SUPPORT_PANEL",
+  "status": "cancelled_after_pixel_rule_kill",
+  "terminal_note": {
+    "recorded_at": "2026-10-31T10:56:36Z",
+    "reason": "Seed X already solved tx4707ff7a5d_0, so its seed-Y recovery was not a net X-control gain. The only true X-control opportunity tx1dd56dfa9f_0 was missed by both simple and 3/4 supermajority. Keep this panel as a registered asset for a future lower-rank selector; do not run it for the killed pixel rule."
+  },
+  "revision": {
+    "recorded_at": "2026-10-31T09:42:49Z",
+    "reason": "Before any screen-confirm outcome exists, bind the source list exactly to the frozen mechanism recall condition, calibrate compute from the observed four-task run, and add a deterministic withheld-demonstration stress arm."
+  },
+  "hypothesis": "Within-run A+B three-of-four pixel supermajority can recover exact outputs on a held-out seed when task selection is performed only from an independent seed-X screen.",
+  "source_tasks": [
+    "7ed72f31",
+    "800d221b",
+    "80a900e0",
+    "8e5c0c38",
+    "8f3a5a89",
+    "b5ca7ac4",
+    "d35bdbdc",
+    "fc7cae8d"
+  ],
+  "source_selection": {
+    "rule": "Use every public evaluation task with at least one output that the incumbent misses while the union of the two archived NVARC seed top-2 pools contains the exact truth.",
+    "outputs": 8,
+    "claim_boundary": "This conditions the panel on known candidate recall. It is a mechanism-confirmation panel, not an unbiased leaderboard estimate."
+  },
+  "transform": {
+    "salt": "screen-confirm-support-v1",
+    "operations": [
+      "task-wide deterministic color permutation",
+      "transpose before rotation",
+      "zero to three counter-clockwise quarter turns",
+      "for tasks with at least three demonstrations, deterministically withhold one demonstration while retaining at least two"
+    ],
+    "claim_boundary": "The withheld-demonstration perturbation is a stress test that creates harder candidate-selection opportunities. It is not an unbiased estimate of the hidden-test distribution."
+  },
+  "stage_x": {
+    "seed": {
+      "train": 101,
+      "lora": 1042,
+      "eval": 1002
+    },
+    "budget_minutes": 120,
+    "selection": "For each output, require the seed-X A/B control to miss truth and the union of seed-X A/B KGMon top-2 candidates to contain truth. Select the task for seed-Y confirmation when at least one output qualifies.",
+    "task_cap": 4,
+    "cap_order": "transformed task ID ascending"
+  },
+  "stage_y": {
+    "seed": {
+      "train": 211,
+      "lora": 2042,
+      "eval": 2002
+    },
+    "budget_minutes": 90,
+    "tasks": "frozen output of stage-X selection; no task added after seed-Y starts"
+  },
+  "frozen_rule": {
+    "name": "three_of_four_pixel_supermajority",
+    "candidate_source": "seed-Y Pass A KGMon top-2 plus seed-Y Pass B KGMon top-2",
+    "replacement_target": "attempt_2 only",
+    "required_votes": 3,
+    "attempt1": "unchanged",
+    "known_astra_promotions": "unchanged"
+  },
+  "decision": {
+    "inconclusive": "Seed Y has no output with truth in its A/B top-2 pool while the seed-Y control misses truth.",
+    "advance": "At least one seed-Y recoverable output exists, the frozen rule gains at least one selected-task output, loses none, and the task-level paired bootstrap is not negative.",
+    "kill": "Seed-Y recoverable opportunities exist but the frozen rule gains nothing or loses an output.",
+    "claim_boundary": "Even an advance result only authorizes a larger independent panel. It does not authorize a dev request."
+  },
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "network": false
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

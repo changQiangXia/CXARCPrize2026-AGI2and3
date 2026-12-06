@@ -1,0 +1,13 @@
+{
+  "arm": "probe_guard_off",
+  "claim_boundary": "Local matched arm only. No complete-game result or score gain is implied.",
+  "created_at": "2026-10-25T14:27:57.976567+00:00",
+  "files": {
+    "metadata_sha256": "aded9ddfda49785a6ced92b24cb1bb43ab6820a4c18b4d93d85159e2bbfbcc36",
+    "notebook_sha256": "998f11ea9177212ca70709469ceca4c3a936a0ca7c0ef869ff9432d27fcee6d5",
+    "runtime_module_sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a"
+  },
+  "phase_guard": "0",
+  "retry": "0",
+  "schema_version": 1
+}

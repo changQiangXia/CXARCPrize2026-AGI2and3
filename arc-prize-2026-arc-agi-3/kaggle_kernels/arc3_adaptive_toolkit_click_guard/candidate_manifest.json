@@ -1,0 +1,81 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_click_guard",
+  "claim_boundary": "H84 completed remote dev and competition scoring but is online-rejected: public 22.47, below the best 30.23 baseline, and no same-panel local improvement over the memory-v3 startup control. The click guard had zero observed refusals.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-repeat-guard",
+    "notebook_sha256": "77691a8a2744d7374a5ebbcade0aea37c72ca68291d4d5da4db9650182c8dbba"
+  },
+  "created_at": "2026-10-29T17:13:15.212678+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_click_guard/kernel-metadata.json",
+      "sha256": "976f9abf33c2a2bda8558c711996efa32ada3434c902eaa010c5c5c9fdd4e888"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_click_guard/arc3_adaptive_toolkit_click_guard.ipynb",
+      "sha256": "4f0f63d39b6365de61ec36f253310e8645f76915cc454aaf98028f114c5ab8ee"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_click_guard/README.md",
+      "sha256": "938289a34783ac972a5e667f5443bdd7be608169c6ae0cbe43ed505ea5ecafb7"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-adaptive-toolkit-click-guard",
+  "kernel_title": "ARC3 Adaptive Toolkit Click Guard",
+  "online_result": {
+    "kernel_version": 1,
+    "public_score": 22.47,
+    "submission_ref": 57815385,
+    "same_panel_mean_rhae_delta_vs_startup_control": -2.35,
+    "same_panel_level_delta_vs_startup_control": -1,
+    "click_coordinate_guard_refusals_observed_in_dev": 0
+  },
+  "preserved": {
+    "adaptive_context_disabled": true,
+    "adaptive_planning_toolkit": true,
+    "dead_reasoning_stub": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "length_retry_patch": true,
+    "level1_noop_cyclebreaker": true,
+    "repeat_state_guard": true,
+    "scored_memory_byte_exact": true,
+    "scoring_and_pacing_prompt": true,
+    "startup_hardening": true,
+    "summary_disabled": true
+  },
+  "promotion_status": "online_rejected_as_finalist",
+  "schema_version": 1,
+  "single_treatment": {
+    "activation_cell": 24,
+    "clears_between_snippets": true,
+    "env": "ARC3_CLICK_COORDINATE_CAP",
+    "identity": "exact MOUSE(row,col)",
+    "local_exposure": {
+      "adaptive_actions_after_first_exceed": 2,
+      "adaptive_affected_games": 1,
+      "adaptive_groups_hit": 2,
+      "adaptive_mouse_actions": 928,
+      "startup_actions_after_first_exceed": 5,
+      "startup_affected_games": 1,
+      "startup_groups_hit": 1,
+      "startup_mouse_actions": 783
+    },
+    "name": "per_snippet_repeated_mouse_coordinate_guard",
+    "refusal": "before over-cap click executes",
+    "runtime_patch_sha256": "240027414f00ee8b1e3bd099a47c06e93b6661f5882955e3479b31be2eb16e6a",
+    "scope": "python_snippet",
+    "value": "10",
+    "wraps_verified_executor": true
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 654727
+  }
+}

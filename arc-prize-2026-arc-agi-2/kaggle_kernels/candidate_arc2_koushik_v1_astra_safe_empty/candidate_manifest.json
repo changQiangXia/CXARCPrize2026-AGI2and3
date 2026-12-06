@@ -1,0 +1,26 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_safe_empty",
+  "control": {
+    "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-astra-expert",
+    "notebook_sha256": "57561747776f4ab647b53a741a38fbaf7fbe18a9222012e05fdc925126272afd"
+  },
+  "created_at": "2026-10-31T22:42:00.866265+00:00",
+  "kernel_id": "intoxicatinglips/arc2-koushik-v1-astra-safe-empty",
+  "kernel_title": "ARC2 Koushik V1 Astra Safe Empty",
+  "schema_version": 1,
+  "single_treatment": {
+    "attempt_1_frozen": true,
+    "changed_cell_indices": [
+      10
+    ],
+    "model_ttt_decode_selection_unchanged": true,
+    "name": "strict_no_loss_sentinel_attempt2_fill",
+    "only_sentinel_attempt2_changes": true
+  }
+}

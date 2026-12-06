@@ -1,0 +1,53 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_length_nudge",
+  "claim_boundary": "One retry-classification fix. No remote dev or score exists for the length-nudge candidate.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+    "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+    "version": 1
+  },
+  "created_at": "2026-10-28T19:49:12.543368+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_length_nudge/kernel-metadata.json",
+      "sha256": "a977645a3a2fa65c62513bcf3b054bbc2cb4a65fd5f4f1baa39eba0ca76141c2"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_length_nudge/arc3_adaptive_floor_length_nudge.ipynb",
+      "sha256": "c66660ef590e14c1c7169b649fda511b1fd2fd4f45e4b53e636de2b39965706a"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_length_nudge/README.md",
+      "sha256": "4eddeb245f31b9dd5c0c7de095254c2a955bd19b1368c2d26036f8d7dc8563e3"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-length-nudge",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Length Nudge",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "adaptive_length_no_tool_calls": 5,
+    "adaptive_re86_length_no_tool_calls": 2,
+    "adaptive_total_output_limit_completion_tokens": 61440,
+    "after": "                truncated_tool_call = (\n                    str(result.finish_reason or \"\").strip() == \"length\"\n                )\n",
+    "before": "                truncated_tool_call = False\n",
+    "name": "truncated_reasoning_retry_nudge",
+    "per_response_completion_tokens": 12288,
+    "target": "ARC3-Inference/inference/agent/tool_agent.py"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 666168
+  }
+}

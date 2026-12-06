@@ -1,0 +1,66 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_length_stub_scoring_noop_guard",
+  "claim_boundary": "Single exact no-op guard switch on H71. Observational cycle rates are exposure evidence, not a score result.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+    "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8"
+  },
+  "created_at": "2026-10-29T16:44:18.297298+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_length_stub_scoring_noop_guard/kernel-metadata.json",
+      "sha256": "5f6a1561fda737c116e4cef52728af87f64972655d2156e67c0054c030728f5f"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_length_stub_scoring_noop_guard/arc3_length_stub_scoring_noop_guard.ipynb",
+      "sha256": "bc2a442060b6ff6a717bb8e767b0e5a14c14b8529702b59c6d76876eaba054b2"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_length_stub_scoring_noop_guard/README.md",
+      "sha256": "07f0baa8b65caa02c3afcccb004d94f29c7993f611ea9a8515632230b6b3258a"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-noop-guard",
+  "kernel_title": "ARC3 Memory V3 Length Stub Scoring Noop Guard",
+  "preserved": {
+    "adaptive_disabled": true,
+    "dead_reasoning_stub": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "length_retry_patch": true,
+    "scoring_and_pacing_prompt": true,
+    "summary_disabled": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "activation_cell": 22,
+    "env": "ARC3_NOOP_REPEAT_GUARD",
+    "guards_from_level": 2,
+    "local_exposure": {
+      "actionable_positive_rate": 0.012591,
+      "actionable_repeated_noop": 387,
+      "actionable_repeated_noop_rate": 0.005635,
+      "actionable_zero_rate": 0.0,
+      "actions": 68682,
+      "exact_noop_rate": 0.114368,
+      "positive_score_noop_rate": 0.060644,
+      "repeated_noop_state_action_rate": 0.03308,
+      "repeated_state_action_rate": 0.096823,
+      "zero_score_noop_rate": 0.157886
+    },
+    "name": "overridable_exact_noop_repeat_guard",
+    "override": "immediate re-issue executes once",
+    "state_identity_border": 0,
+    "value": "1"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 621245
+  }
+}

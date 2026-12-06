@@ -1,0 +1,68 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_structural_v23",
+  "construction_checks": {
+    "attempt1_guard_preserved": true,
+    "attempt2_only_preserved": true,
+    "d4_priority_preserved": true,
+    "dev_cases_cover_new_experts": true,
+    "new_experts_cell_present": true,
+    "new_experts_precede_bridge": true,
+    "no_task_id_dispatch_in_expert": true,
+    "structural_fail_open": true,
+    "structural_fallback_present": true
+  },
+  "control": {
+    "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-astra-expert",
+    "public_score": 33.89
+  },
+  "created_at": "2026-11-01T14:43:35.970972+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 776,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_structural_v23/kernel-metadata.json",
+      "sha256": "87a72f1e1181ed991659eb00602be15b465fa57783b385397d107935df616fed"
+    },
+    "notebook": {
+      "bytes": 73685,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_structural_v23/candidate_arc2_koushik_v1_astra_structural_v23.ipynb",
+      "sha256": "32ea679156e63fc29f222522d68dee2e8e31a19837005f565f8263a4e45da77c"
+    },
+    "readme": {
+      "bytes": 545,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_structural_v23/README.md",
+      "sha256": "0d679808b384f811ad515f1d7af908ae13747498d2b461b83751b0ef86464f16"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-v1-astra-structural-v23",
+  "kernel_title": "ARC2 Koushik V1 Astra Structural V23",
+  "schema_version": 1,
+  "treatment": {
+    "attempt_1_frozen": true,
+    "attempt_2_only": true,
+    "d4_priority_preserved": true,
+    "name": "verified_structural_v23_attempt2",
+    "public_evaluation": {
+      "activations": [
+        "b9e38dc0_0",
+        "db695cfb_0"
+      ],
+      "exact_gains": [
+        "b9e38dc0_0",
+        "db695cfb_0"
+      ],
+      "losses": [],
+      "outputs": 172,
+      "tasks": 120
+    },
+    "structural_fail_open": true,
+    "structural_source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_structural_v23_experts.py",
+    "structural_source_sha256": "c74e5b8cb88cfe026f2550bde3ba31a6878ff0d458b57e19249e4bc16911ace3",
+    "time_budget_seconds": 300
+  }
+}

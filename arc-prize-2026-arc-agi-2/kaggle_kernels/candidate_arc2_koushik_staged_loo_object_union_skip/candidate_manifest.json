@@ -1,0 +1,53 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_object_union_skip",
+  "construction_checks": {
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "dev_cases_cover_gain_preserve": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "low_lr_exact": true,
+    "parent_metadata_hash": true,
+    "parent_notebook_hash": true,
+    "rule_skip_preserved": true,
+    "staged_after_base_train": true
+  },
+  "created_at": "2026-11-01T20:59:39.542128+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 791,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_object_union_skip/kernel-metadata.json",
+      "sha256": "e1a29ce29fcfce11f9424d326a1a55c3ad1ed5b5976524870762b84052e5f6d2"
+    },
+    "notebook": {
+      "bytes": 927760,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_object_union_skip/candidate_arc2_koushik_staged_loo_object_union_skip.ipynb",
+      "sha256": "dd82856b94814098d5e26f8d495a6caa352c49c39d879d241b26071d35509a13"
+    },
+    "readme": {
+      "bytes": 349,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_staged_loo_object_union_skip/README.md",
+      "sha256": "9b304d7b51ff4ec184dd36319a777d179558226c657d6641b76574a79a5a05f7"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-staged-loo-object-union-skip",
+  "kernel_title": "ARC2 Koushik Staged LOO Object Union Skip",
+  "mechanism": {
+    "attempt1_frozen": true,
+    "base_ttt_steps": 128,
+    "loo_augment_per_holdout": 1,
+    "loo_learning_rate": 1e-05,
+    "loo_steps": 24
+  },
+  "parent": {
+    "metadata_sha256": "b01bb90f8b583d23bb8b91fc84b94d157ebe2401b1168b81deab75db7840564a",
+    "notebook_sha256": "98ae73539edd31367215d005e0b90501837bba8d62223a60b0149d9a8957345f",
+    "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_aggressive_object_union_skip"
+  },
+  "schema_version": 1
+}

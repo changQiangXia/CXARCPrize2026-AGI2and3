@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_NABIDNUR_HOLDOUT_SFT",
+  "registered_at_utc": "2026-11-01T01:06:47Z",
+  "status": "training_complete_pilot_passed_confirmation_running",
+  "hypothesis": "A completion-only global LoRA trained without the 240 scored-test-shaped public tasks improves task-balanced pass@2 on a fixed task-disjoint 24-task panel without losing an incumbent solved output.",
+  "why_this_panel": "The 240 public canonical tasks duplicate the scored-test challenge IDs and geometry, but are not hidden-test labels. Excluding all 240 from adapter training provides a genuinely task-disjoint confirmation set whose size and output-count distribution are much closer to the scored test than the 120 public-evaluation split.",
+  "training_data": {
+    "source": "research/public_refresh_20261101/nabidnur_data/sft/train_sft128.jsonl.gz",
+    "source_sha256": "d09b672dd94d0bfdd608dfc1f01e81c89da28b6c2386391d4224d1099802b352",
+    "subset": "research/arc2_nabidnur_sft_holdout240_d4/train_subset.jsonl",
+    "subset_sha256": "5c160459e8eeb840a85e2ae4a2e96d11afba66a6d779646a110528672402de94",
+    "heldout": "research/arc2_nabidnur_sft_holdout240_d4/heldout240.json",
+    "heldout_sha256": "547a0b5563e0d7ef6935f0e2ebd9dc07e23d9b80fb457d875357bddc3c5583ed",
+    "training_tasks": 760,
+    "heldout_tasks": 240,
+    "heldout_test_outputs": 259,
+    "rows": 6080,
+    "views": [
+      0,
+      16,
+      32,
+      48,
+      64,
+      80,
+      96,
+      112
+    ],
+    "view_reason": "one color-permutation slot for every D4 geometry, matching the eight geometric views used by per-task TTT",
+    "heldout_training_task_overlap": 0,
+    "evaluation_task_overlap": 0
+  },
+  "training": {
+    "start_checkpoint": "models/qwen3_4b_grids15_sft139",
+    "method": "completion-only LoRA",
+    "lora_rank": 256,
+    "lora_alpha": 32,
+    "learning_rate": 0.00003,
+    "max_steps": 2000,
+    "batch_size": 1,
+    "max_sequence_length": 8192,
+    "one_gpu_process": true,
+    "control_scope": "same 2,000 optimisation steps as the earlier rotation-only adapter; the treatment changes task-held-out data and D4 coverage rather than training compute"
+  },
+  "fixed_confirmation_panel": {
+    "manifest": "research/arc2_nabidnur_sft_confirmation24/panel_manifest.json",
+    "challenge_sha256": "a12125f80968a69156961c274ed4a49b67feb89ad924250744efeed62cf50d37",
+    "solution_sha256": "33288dbae331f91b785d441e46ca4dc561e396e7fca6955ea513acd415f14678",
+    "tasks": 24,
+    "test_outputs": 27,
+    "tasks_sha256_scope": "all 24 task IDs are frozen in the manifest before adapter training",
+    "selection_uses_answers": false,
+    "selection": "deterministic stratified sample by output count and scored-test input-area quartiles"
+  },
+  "arms": {
+    "control": "the unmodified grids15 checkpoint plus the same per-task TTT, DFS, selection and Astra as the treatment",
+    "treatment": "the same execution path initialized from the holdout-trained global LoRA",
+    "safe_merge": "control attempt_1 frozen; treatment contributes only a shape-compatible alternative attempt_2",
+    "confident_novelty_diversity": "when the control top-1 appears in at least 75% of its view files, replace control attempt_2 with the best treatment grid whose exact grid is absent from the entire control pool and whose shape matches either control attempt"
+  },
+  "diversity_arm_provenance": {
+    "pilot": "eight-task rotation-only adapter pilot",
+    "pilot_gain": "31f7f899_0",
+    "pilot_losses": [],
+    "pilot_changed_outputs": 5,
+    "status_before_confirmation": "exploratory_posthoc_rule",
+    "fixed_before_holdout_inference": true
+  },
+  "primary_metric": "task-balanced exact pass@2 on the fixed 24-task panel",
+  "mde": "one net-new exact output after the safe merge",
+  "promotion_gate": {
+    "minimum_panel_gain_outputs": 1,
+    "maximum_panel_loss_outputs": 0,
+    "attempt_1_frozen_in_safe_merge": true,
+    "no_control_or_treatment_timeouts": true,
+    "all_24_tasks_reach_terminal_inference": true,
+    "adapter_hash_recorded": true,
+    "promotion_arm": "safe_merge or confident_novelty_diversity"
+  },
+  "kill": "Reject the holdout adapter if the safe merge gains no exact output, loses any incumbent output, times out, or is missing any task or artifact.",
+  "external_action": "none; local training and local confirmation only"
+}

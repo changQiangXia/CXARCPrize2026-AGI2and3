@@ -1,0 +1,58 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_effect_table",
+  "claim_boundary": "Composite package and deterministic helper tests only. No remote dev or hidden-score evidence exists for H85.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-click-guard",
+    "notebook_sha256": "4f0f63d39b6365de61ec36f253310e8645f76915cc454aaf98028f114c5ab8ee"
+  },
+  "created_at": "2026-10-29T17:21:49.372582+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_effect_table/kernel-metadata.json",
+      "sha256": "f0932c24abe1198c9065f12bbe615efb47face036aeb58cdb56ee47f875e9e31"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_effect_table/arc3_adaptive_toolkit_effect_table.ipynb",
+      "sha256": "aa068fd83b590aa23a0474baf52f8bbf2de402b508ff677e3abee9cc8602b11a"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_effect_table/README.md",
+      "sha256": "1802b3b34214d91c53ae0178ba5f5979e072ff836533465a04c26fbe19eeb425"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-adaptive-toolkit-effect-table",
+  "kernel_title": "ARC3 Adaptive Toolkit Effect Table",
+  "preserved": {
+    "adaptive_planning_toolkit": true,
+    "click_coordinate_guard": true,
+    "dead_reasoning_stub": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "length_retry_patch": true,
+    "level1_noop_cyclebreaker": true,
+    "repeat_state_guard": true,
+    "scored_memory_byte_exact": true,
+    "scoring_and_pacing_prompt": true,
+    "startup_hardening": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "activation_cell": 24,
+    "helper": "effect_table",
+    "history_window": 96,
+    "name": "current_state_action_effect_table",
+    "read_only": true,
+    "runtime_source_sha256": "e2c717d1e4c5deb717d4ed286bc7116c2c2ce9efcc58f44291c7791559fbbe5f",
+    "tools_source_sha256": "f4d69c40a5986bb51af500a25e6491d6ea840ff3d49ebc0298069b4d22fea1fc"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 661055
+  }
+}

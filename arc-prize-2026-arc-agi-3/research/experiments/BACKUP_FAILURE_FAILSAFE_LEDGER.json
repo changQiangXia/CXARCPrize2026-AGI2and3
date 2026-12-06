@@ -1,0 +1,37 @@
+{
+  "experiment_id": "H49-backup-failure-failsafe",
+  "registered_at_utc": "2026-10-26T11:44:00Z",
+  "completed_at_utc": "2026-10-26T11:50:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "f32fdfa324802a5eaa9a307b11e73bd9365af05e9b66a68de1f37aace16dbfe7",
+  "control": "repair may rewrite source when backup creation fails",
+  "treatment": "no destructive repair or append without a successful backup",
+  "status": "locally_validated_remote_not_started",
+  "telemetry": [
+    "playbook_load_repair_blocked",
+    "playbook_save_suppressed",
+    "events_file_append_blocked"
+  ],
+  "local_validation": {
+    "base_python_tests_passed": 504,
+    "isolated_python_tests_passed": 504,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "a failed backup still permits overwrite",
+    "an event log is rewritten or appended after failed backup",
+    "a later save silently clears the blocked state",
+    "normal backup-success recovery regresses"
+  ],
+  "claim_boundary": "Deterministic data-preservation fix with local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H49_BACKUP_FAILURE_FAILSAFE.md",
+    "analysis": "research/ARC3_BACKUP_FAILURE_FAILSAFE_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

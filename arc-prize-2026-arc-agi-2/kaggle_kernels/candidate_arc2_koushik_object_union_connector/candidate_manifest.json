@@ -1,0 +1,74 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_stable_seed",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_connector",
+  "claim_boundary": "The expert is demonstration-exact and uniquely reconstructs both public held-out outputs, but hidden-family transfer remains to be tested.",
+  "construction_checks": {
+    "astra_present": true,
+    "attempt1_guard_present": true,
+    "code_pack_attempt2_only": true,
+    "code_pack_fail_open": true,
+    "code_pack_import_present_once": true,
+    "code_pack_module_present_once": true,
+    "connector_attempt1_guard": true,
+    "connector_attempt2_only": true,
+    "connector_fail_open": true,
+    "connector_import_present_once": true,
+    "connector_module_present_once": true,
+    "exact_rule_union_present": true,
+    "no_python_hash_seed": true,
+    "rule_skip_present": true,
+    "stable_seed_defined_once": true,
+    "stable_seed_used_once": true,
+    "structural_v23_present": true,
+    "zlib_import_present": true
+  },
+  "created_at": "2026-11-02T05:38:52.834923+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 773,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_connector/kernel-metadata.json",
+      "sha256": "554c5e4d34c32f15f676c6f3164ed4efbf6b48b9efeb535fa9f1dab11dc1f097"
+    },
+    "notebook": {
+      "bytes": 957622,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_connector/candidate_arc2_koushik_object_union_connector.ipynb",
+      "sha256": "1476caae236b15814c694180e8af9be8c008240983995c6dde0bd4090e86d977"
+    },
+    "readme": {
+      "bytes": 325,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_connector/README.md",
+      "sha256": "78c3a34876b6cc5104293e8fb08af492128ba3d4568950312dbc95024ef91435"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-object-union-connector",
+  "kernel_title": "ARC2 Koushik Object Union Connector",
+  "schema_version": 1,
+  "treatment": {
+    "attempt_1_changed": false,
+    "code_pack_expert_source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_code_pack_expert.py",
+    "expert_source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_connector_assembly_expert.py",
+    "name": "sparse_exact_experts_attempt2_override",
+    "public_evaluation_evidence": {
+      "baseline_replay_after_percent": 29.02777777777778,
+      "baseline_replay_before_percent": 28.194444444444446,
+      "code_pack_delta_points": 0.41666666666666674,
+      "code_pack_exact_outputs": 1,
+      "code_pack_trigger_tasks": 1,
+      "code_pack_wrong_outputs": 0,
+      "combined_delta_points": 1.25,
+      "combined_replay_after_percent": 29.444444444444446,
+      "combined_replay_before_percent": 28.194444444444446,
+      "delta_points": 0.8333333333333335,
+      "exact_outputs": 2,
+      "trigger_tasks": 1,
+      "wrong_outputs": 0
+    },
+    "replaces_unique_attempt_2": true,
+    "training_corpus_trigger_tasks": 0
+  }
+}

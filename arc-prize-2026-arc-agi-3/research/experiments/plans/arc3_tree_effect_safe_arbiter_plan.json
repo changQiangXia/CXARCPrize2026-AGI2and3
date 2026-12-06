@@ -1,0 +1,42 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "eligible_game_macro_action_accuracy",
+    "baseline_cv": 0.7993677546294923,
+    "created_at": "2026-10-31 03:36:01"
+  },
+  "hypotheses": [
+    {
+      "id": "H112_margin025_top1_safe_arbiter",
+      "claim": "After the tiered prompt, replace a single primitive action with the safe tree top-1 only when tree margin is at least 0.25 or the requested action repeats the prior confirmed no-op; require at least +5pp eligible game-macro improvement with no game-level regressions.",
+      "mde": 0.05,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-10-31 03:36:04",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 0.9212454212454213,
+          "fold_deltas": [
+            0.0,
+            0.0,
+            0.0,
+            0.6,
+            0.16666666666666663,
+            0.0,
+            0.2222222222222222,
+            0.0,
+            0.5,
+            0.0,
+            0.03669724770642202,
+            0.05882352941176472,
+            0.0
+          ],
+          "cost_hours": 0.6,
+          "notes": "Zero-generation matched audit on 180 production-eligible states. Primary batch=1: +12.19pp game macro, 6W/7T/0L, bootstrap [0.02581,0.23958]. Batch=4: +10.72pp, 6/7/0. Independent lower-accuracy checkpoint: +58.24pp, 11/2/0. Thresholds 0.25/0.30/0.35 all retain zero losses and six primary wins.",
+          "recorded_at": "2026-10-31 03:37:24"
+        }
+      ]
+    }
+  ]
+}

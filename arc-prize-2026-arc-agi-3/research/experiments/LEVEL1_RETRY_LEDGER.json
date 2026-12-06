@@ -1,0 +1,83 @@
+{
+  "experiment_id": "H18-level1-retry",
+  "registered_at_utc": "2026-10-24T20:42:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_memory_level1_retry",
+  "candidate_notebook_sha256": "3949d6926bf61d377f7133120923a13c180627479c49c708d2a6b592ac0fa77d",
+  "retry_module_sha256": "5d69f5178fa13789677409375c39db95eb48dbce24a2e7d7b5f78dd8d8c88999",
+  "control": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_LEVEL1_RETRY=0",
+  "treatment": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_LEVEL1_RETRY=1",
+  "status": "local_ready_remote_not_started",
+  "policy": {
+    "scope": "level_1_only",
+    "first_attempt_actions": 140,
+    "forced_action": "RESET",
+    "max_retries_per_game": 1
+  },
+  "local_evidence": {
+    "full_suite_passed": 198,
+    "tests_failed": 0,
+    "static_readiness": true,
+    "static_checks": 95,
+    "retry_proxy_budget_140": {
+      "games": 25,
+      "passes_per_game": 20,
+      "single_attempt_expected_coverage": 12.4,
+      "two_attempt_expected_coverage": 15.355,
+      "coverage_gain": 2.955,
+      "relative_gain": 0.238,
+      "game_bootstrap_lower_gain": 0.0848,
+      "single_level_score_proxy": 35.442,
+      "reset_level_score_proxy": 35.834058305598475,
+      "level_score_proxy_gain": 0.39175506965092427,
+      "score_proxy_game_wins": 20,
+      "score_proxy_game_losses": 0,
+      "score_proxy_game_ties": 5,
+      "late_level1_successes_at_risk": 4
+    },
+    "reset_semantics": {
+      "games": 25,
+      "exact_initial_frame": 25,
+      "same_level_after_reset": 25,
+      "errors": 0,
+      "games_without_visible_restore": []
+    },
+    "third_attempt_rejected": {
+      "two_attempt_level_score_proxy": 35.792,
+      "three_attempt_level_score_proxy": 35.859,
+      "score_proxy_delta": 0.067,
+      "reason": "marginal terminal score gain for another RESET and extra action cost"
+    },
+    "nested_threshold_selection": {
+      "selected_threshold_counts": {
+        "140": 24,
+        "120": 1
+      },
+      "heldout_mean_score_delta": 0.3827461946029156,
+      "heldout_wins": 19,
+      "heldout_losses": 1,
+      "heldout_ties": 5
+    }
+  },
+  "claim_boundary": "Independent-pass proxy; a same-context RESET is not an independent attempt. The coverage proxy excludes reset cost, while the separate score proxy includes RESET and second-attempt actions.",
+  "promotion_gate": {
+    "passes_per_arm": 4,
+    "minimum_mean_rhae_delta": 1.0,
+    "minimum_completed_level_delta": 2,
+    "level1_coverage_must_improve": true,
+    "reset_acceptance_at_least": 0.95,
+    "confidence_gate": "game-cluster paired bootstrap lower bound > 0"
+  },
+  "kill_rule": "Reject on RESET contract failure, repeated retry blocks, level-1 regression, reset-induced loss of otherwise successful levels, one-game dependence, timeout/artifact regression, or no completion gain after four passes.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H18_LEVEL1_RETRY.md",
+    "plan": "research/experiments/plans/level1_retry_memory_ab_4p.json",
+    "dev_request": "research/DEV_REQUEST_LEVEL1_RETRY.md",
+    "readiness": "research/ARC3_LEVEL1_RETRY_CANDIDATE_READINESS.json",
+    "retry_audit": "research/ARC3_LEVEL1_RETRY_AUDIT.json",
+    "reset_semantics_audit": "research/ARC3_RESET_SEMANTICS_AUDIT.json"
+  }
+}

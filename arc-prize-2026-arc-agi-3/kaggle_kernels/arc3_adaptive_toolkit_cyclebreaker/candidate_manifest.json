@@ -1,0 +1,69 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_cyclebreaker",
+  "claim_boundary": "Composite package and local counterfactual exposure only. No remote dev or score exists for H82.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-composite",
+    "notebook_sha256": "8f6dd5a5c8daf70b80cec5bb53851f9d306c341b3b018b2ebb16e0876b97c438"
+  },
+  "created_at": "2026-10-29T16:55:33.473909+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_cyclebreaker/kernel-metadata.json",
+      "sha256": "7c978923cdafc05f1591d57a6b68e406776300470db2704032527c2870530038"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_cyclebreaker/arc3_adaptive_toolkit_cyclebreaker.ipynb",
+      "sha256": "4ce0b632a8e8b19d18910e662cea6d5688e92f0256c0f8469c6bfa64a5064139"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_cyclebreaker/README.md",
+      "sha256": "fec142bf1c4cf5e1e0d0be8e10e6c96ba24d452c44c8682cb8def002d103df99"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-adaptive-toolkit-cyclebreaker",
+  "kernel_title": "ARC3 Adaptive Toolkit Cyclebreaker",
+  "preserved": {
+    "adaptive_context_disabled": true,
+    "adaptive_planning_toolkit": true,
+    "dead_reasoning_stub": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "length_retry_patch": true,
+    "scored_memory_byte_exact": true,
+    "scoring_and_pacing_prompt": true,
+    "startup_hardening": true,
+    "summary_disabled": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "activation_cell": 24,
+    "env": "ARC3_NOOP_REPEAT_GUARD",
+    "guards_from_level": 1,
+    "guards_from_level_env": "ARC3_GUARDS_FROM_LEVEL",
+    "identity_border": 0,
+    "local_exposure": {
+      "history_actions": 68682,
+      "history_runs": 500,
+      "level1_repeated_noop": 1885,
+      "level1_repeated_noop_rate": 0.027445,
+      "runs_with_level1_repeated_noop": 107,
+      "zero_score_level1_repeated_noop": 1735,
+      "zero_score_level1_repeated_noop_rate": 0.045724,
+      "zero_score_runs": 248,
+      "zero_score_runs_with_level1_repeated_noop": 94
+    },
+    "name": "level1_exact_noop_cycle_breaker",
+    "override": "immediate re-issue executes once",
+    "value": "1"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 650379
+  }
+}

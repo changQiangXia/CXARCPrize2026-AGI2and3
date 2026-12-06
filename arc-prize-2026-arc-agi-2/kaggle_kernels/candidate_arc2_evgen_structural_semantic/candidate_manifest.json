@@ -1,0 +1,265 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "kaggle_kernels/candidate_arc2_evgen_structural_sparse",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_structural_semantic",
+  "construction_checks": {
+    "adapter_hedge_retained": true,
+    "all_cells_have_ids": true,
+    "all_stages_fail_open": true,
+    "attempt1_guard": true,
+    "attempt1_still_kgmon_top1": true,
+    "attempt2_distinctness_repair": true,
+    "attempt2_only": true,
+    "base_source_hash_exact": true,
+    "both_experts_imported": true,
+    "code_pack_module_present_once": true,
+    "connector_module_present_once": true,
+    "consensus3_stacked": true,
+    "consensus_attempt1_kgmon": true,
+    "consensus_attempt1_pinned": true,
+    "consensus_finalizer_import": true,
+    "consensus_pooled_selection": true,
+    "consensus_selector_present": true,
+    "embedded_finalizer_compiles": true,
+    "horizontal_before_astra": true,
+    "horizontal_expert_once": true,
+    "horizontal_precedence_present": true,
+    "no_competition_submit_call": true,
+    "no_pixel_guard_module": true,
+    "opportunistic_rule_hedge_present": true,
+    "pass_a_rule_skip_present": true,
+    "per_expert_fail_open": true,
+    "rule_attempt1_guard": true,
+    "rule_fail_open": true,
+    "rule_overlay_present_once": true,
+    "rule_payload_present_once": true,
+    "rule_precompute_present_once": true,
+    "second_pass_store_wired": true,
+    "second_pass_tag_supported": true,
+    "second_pass_unchanged": true,
+    "semantic_attempt1_guard": true,
+    "sparse_experts_stage_before_commit": true,
+    "starter_rule_skip_present": true,
+    "structural_selector_present": true,
+    "structural_selector_present_once": true,
+    "structural_tie_diagnostics": true
+  },
+  "created_at": "2026-11-02T16:04:12.810803+00:00",
+  "evidence": {
+    "audit": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/ARC2_STRUCTURAL_SEMANTIC_20261102.json",
+    "audit_checks": {
+      "all_attempt1_unchanged": true,
+      "all_outputs_valid": true,
+      "all_panels_zero_loss": true,
+      "public_bootstrap_lower_positive": true,
+      "public_positive": true,
+      "public_zero_loss": true,
+      "semantic_transfer": true
+    },
+    "existing_panel_replays": {
+      "checks": {
+        "ab2_attempt1_unchanged": true,
+        "ab2_both_tasks_solved": true,
+        "ab2_zero_loss": true,
+        "sparse_attempt1_unchanged": true,
+        "sparse_gain_present": true,
+        "sparse_zero_loss": true
+      },
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/ARC2_EVGEN_STRUCTURAL_SEMANTIC_PANEL_REPLAYS_20261102.json"
+    },
+    "independent_panel_scores": {
+      "local_ttt": {
+        "astra": 3.0,
+        "final": 3.0,
+        "final_percentage": 100.0,
+        "pixel_guard": 2.0,
+        "semantic": 3.0,
+        "structural": 2.0
+      },
+      "rank_fusion_stress": {
+        "astra": 3.6666666666666665,
+        "final": 3.6666666666666665,
+        "final_percentage": 45.83333333333333,
+        "pixel_guard": 2.6666666666666665,
+        "semantic": 3.6666666666666665,
+        "structural": 2.6666666666666665
+      },
+      "stress_seed1": {
+        "astra": 2.0,
+        "final": 2.0,
+        "final_percentage": 50.0,
+        "pixel_guard": 1.0,
+        "semantic": 2.0,
+        "structural": 1.0
+      },
+      "stress_seed2": {
+        "astra": 2.0,
+        "final": 2.0,
+        "final_percentage": 50.0,
+        "pixel_guard": 1.0,
+        "semantic": 2.0,
+        "structural": 1.0
+      },
+      "stress_seed3": {
+        "astra": 1.0,
+        "final": 1.0,
+        "final_percentage": 25.0,
+        "pixel_guard": 0.0,
+        "semantic": 1.0,
+        "structural": 0.0
+      },
+      "targeted_two_seed": {
+        "astra": 4.0,
+        "final": 4.0,
+        "final_percentage": 100.0,
+        "pixel_guard": 4.0,
+        "semantic": 4.0,
+        "structural": 4.0
+      },
+      "transformed_support": {
+        "astra": 1.0,
+        "final": 1.0,
+        "final_percentage": 33.333333333333336,
+        "pixel_guard": 1.0,
+        "semantic": 1.0,
+        "structural": 1.0
+      }
+    },
+    "matched_evgen_ab_smoke": "research/ARC2_EVGEN_CROSS_EXPERTS_KEY3_REPLAY_20261102.json",
+    "public_120": {
+      "astra": {
+        "gained": [
+          "0934a4d8_0"
+        ],
+        "promoted": [
+          "0934a4d8_0"
+        ],
+        "status": "ok"
+      },
+      "checks": {
+        "all_grids_valid": true,
+        "attempt1_unchanged": true,
+        "no_final_loss_vs_structural": true,
+        "output_count_exact": true
+      },
+      "final": {
+        "bootstrap_vs_structural": {
+          "bootstrap_95_ci_points": [
+            0.4166666666666667,
+            6.25
+          ],
+          "bootstrap_iterations": 20000,
+          "delta_points": 2.9166666666666665,
+          "probability_delta_positive": 0.98255,
+          "tasks_gained": 4,
+          "tasks_lost": 0
+        },
+        "changed_vs_structural": [
+          "0934a4d8_0",
+          "b5ca7ac4_0",
+          "cbebaa4b_0",
+          "cbebaa4b_1",
+          "f560132c_1"
+        ],
+        "gained_vs_structural": [
+          "0934a4d8_0",
+          "b5ca7ac4_0",
+          "cbebaa4b_0",
+          "cbebaa4b_1",
+          "f560132c_1"
+        ],
+        "lost_vs_structural": []
+      },
+      "ok": true,
+      "outputs": 172,
+      "pixel_guard": {
+        "changed": [],
+        "gained": [],
+        "lost": [],
+        "source_counts": {}
+      },
+      "samples": 4548,
+      "scores": {
+        "astra": 36.833333333333336,
+        "final": 38.333333333333336,
+        "final_percentage": 31.944444444444446,
+        "pixel_guard": 34.833333333333336,
+        "semantic": 35.833333333333336,
+        "structural": 34.833333333333336
+      },
+      "selector_source_counts": {
+        "consensus3_stacked": 4,
+        "probmul_disagreement": 14,
+        "single_candidate": 10,
+        "structural_max_agreement": 136
+      },
+      "semantic": {
+        "abstain_reasons": {
+          "No framed objects": 107,
+          "Unexplained non-background pixels": 12
+        },
+        "gained": [
+          "b5ca7ac4_0"
+        ],
+        "promoted": [
+          "b5ca7ac4_0"
+        ],
+        "status": "ok:1"
+      },
+      "sparse": {
+        "promoted": {
+          "code_pack": [
+            "f560132c_1"
+          ],
+          "connector": [
+            "cbebaa4b_0",
+            "cbebaa4b_1"
+          ]
+        },
+        "status": "ok"
+      },
+      "tasks": 120
+    }
+  },
+  "files": {
+    "horizontal_expert": {
+      "bytes": 12149,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_horizontal_motion_expert.py",
+      "sha256": "2207e75691454a3b08bce4f35d64bf02463643c84710bf81e2f8fece0badb3ae"
+    },
+    "metadata": {
+      "bytes": 797,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_structural_semantic/kernel-metadata.json",
+      "sha256": "735156156ae5a1bf60e9dcb428b185faadb4bd2dc4cf590edc1cefcaaab9a302"
+    },
+    "notebook": {
+      "bytes": 306918,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_structural_semantic/source.ipynb",
+      "sha256": "0e6b5213098b219862dabada493d8648d1a296bb5b8c2486817d05af6ab861a8"
+    },
+    "readme": {
+      "bytes": 396,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_structural_semantic/README.md",
+      "sha256": "5106ca5c5a2d59ca7f6a6af1779044011eb231be1d51c5b9f733f785c0b1006a"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-evgen-structural-semantic",
+  "kernel_title": "ARC2 Evgen Structural Semantic",
+  "schema_version": 1,
+  "treatment": {
+    "all_overlays_fail_open": true,
+    "astra": "attempt-2-only, fail-open",
+    "attempt_1": "pass-A KGMon top-1, frozen",
+    "attempt_2": "structural selector; no synthetic pixel guard",
+    "base": "exact scored Evgen V21 dual-pass",
+    "code_pack_attempt2_only": true,
+    "connector_attempt2_only": true,
+    "exact_rule_overlay": true,
+    "exact_rule_prefilter": true,
+    "semantic": "task-ID-blind demonstration-complete horizontal framed-object expert"
+  }
+}

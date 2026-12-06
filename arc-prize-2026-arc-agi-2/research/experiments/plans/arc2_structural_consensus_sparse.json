@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_STRUCTURAL_CONSENSUS_SPARSE",
+  "recorded_at_utc": "2026-11-02T12:10:00Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "status": "local_candidate_built_independent_nonregression_passed_ab_c7_recovered",
+  "evidence_class": "retrospective_public_selection_plus_prospective_independent_panel_replay",
+  "hypothesis": "Choosing attempt 2 by cross-pass structural distinctness and a strict three-of-four metric consensus can recover exact candidates missed by the existing consensus gate without replacing attempt 1 or losing known exact outputs.",
+  "control": {
+    "candidate": "kaggle_kernels/candidate_arc2_evgen_consensus_sparse",
+    "selector": "KGMon top-1, probmul second on disagreement, KGMon second on agreement"
+  },
+  "treatment": {
+    "candidate": "kaggle_kernels/candidate_arc2_evgen_structural_sparse",
+    "attempt_1": "pass-A KGMon top-1, frozen",
+    "agreement_rule": "choose the more structurally distinct KGMon/probmul runner-up",
+    "disagreement_rule": "first distinct probmul candidate",
+    "stacked_rule": "third candidate requires at least 3/4 top-two appearances, top-two support in both independent passes, at least one rank-one appearance, same attempt-2 shape, and distinctness",
+    "experts": [
+      "exact-rule attempt-2 overlay",
+      "connector assembly",
+      "2x2 code-pack packing"
+    ],
+    "all_overlays_fail_open": true
+  },
+  "public_pool": {
+    "tasks": 120,
+    "outputs": 164,
+    "kgmon_units": 31.833333333333332,
+    "existing_consensus_units": 32.833333333333336,
+    "structural_units": 33.833333333333336,
+    "stacked_units": 34.833333333333336,
+    "new_outputs_vs_existing_consensus": [
+      "800d221b_0",
+      "c7f57c3e_0"
+    ],
+    "lost_outputs_vs_existing_consensus": [],
+    "changed_attempt2_outputs_vs_existing_consensus": 12,
+    "task_bootstrap_vs_kgmon": {
+      "delta_units": 2.5,
+      "bootstrap_95_ci": [
+        0.0,
+        5.833333333333333
+      ],
+      "probability_positive": 0.95365
+    }
+  },
+  "independent_panels": {
+    "panel_count": 7,
+    "net_gains": [],
+    "known_losses": [],
+    "changed_outputs": 2,
+    "decision": "pass_nonregression_fail_positive_replication"
+  },
+  "sparse_experts": {
+    "delta_task_units": 1.5,
+    "gained_outputs": [
+      "cbebaa4b_0",
+      "cbebaa4b_1",
+      "f560132c_1"
+    ],
+    "known_losses": []
+  },
+  "gpu_smoke": {
+    "tasks": [
+      "c7f57c3e",
+      "cbebaa4b",
+      "f560132c"
+    ],
+    "runtime_seconds": 821.49,
+    "workers": 1,
+    "c7_truth_in_first_pass_pool": false,
+    "second_pass_generated": false,
+    "control_task_units": 0.0,
+    "final_task_units": 1.5,
+    "exact_promotions": [
+      "cbebaa4b_0",
+      "cbebaa4b_1",
+      "f560132c_1"
+    ],
+    "attempt1_changes": [],
+    "no_changed_wrong_outputs": true
+  },
+  "matched_ab_smoke": {
+    "tasks": [
+      "c7f57c3e",
+      "800d221b"
+    ],
+    "pass_a_seconds": 931.9047210216522,
+    "pass_b_seconds": 885.5677239894867,
+    "pass_a_shards": 16,
+    "pass_b_shards": 14,
+    "c7_truth_in_pass_a": false,
+    "c7_truth_rank_in_pass_b": {
+      "kgmon": 1,
+      "full_probmul": 1,
+      "augmentation_nll": 1
+    },
+    "800d_truth_rank_in_pass_a": {
+      "kgmon": 2,
+      "full_probmul": 2,
+      "augmentation_nll": 2
+    },
+    "control_task_units": 2.0,
+    "final_task_units": 2.0,
+    "changed_outputs": [],
+    "attempt1_changes": [],
+    "artifact": "research/ARC2_EVGEN_STRUCTURAL_SMOKE_AB2_20261102.json"
+  },
+  "promotion_gate": {
+    "attempt1_changes_max": 0,
+    "known_losses_max": 0,
+    "invalid_grids_max": 0,
+    "remote_dev_required_before_scoring": true
+  },
+  "claim_boundary": "The public pool gain is selection-optimistic and comes from a frozen local candidate pool. Independent panels prove nonregression only. End-to-end GPU pool parity and hidden transfer remain unproven.",
+  "authorization": {
+    "kernel_push": false,
+    "remote_dev": false,
+    "competition_scoring": false
+  }
+}

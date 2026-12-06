@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-route-recovery-rich-preaction-features",
+  "created_at_utc": "2026-10-31T05:45:00Z",
+  "status": "rejected_ties_repeat_last",
+  "hypothesis": "Pre-action object, symmetry, HUD, and recent observed-effect features can rank short-horizon route-recoverable control actions and beat repeat-last by at least five absolute percentage points under game-disjoint evaluation.",
+  "parent_experiment": "arc3-short-horizon-route-recovery",
+  "reuse": "The fixed 67-group, 307-candidate, 12-game leakage-free dataset is reused without relabeling.",
+  "feature_boundary": "Current and prior frames, prior actions/effects, candidate action, score and level only. No candidate post-execution state and no route-next feature.",
+  "split": {
+    "strategy": "same game-disjoint five folds as the parent experiment",
+    "seed": 20261031
+  },
+  "models": [
+    "ExtraTrees on base plus object/symmetry/HUD/recent-effect features",
+    "No-action-one-hot ablation"
+  ],
+  "primary_metric": "OOF top-1 recovery-hit",
+  "comparisons": {
+    "mandatory_baseline": "repeat-last",
+    "random_hit_reported": true,
+    "route_next_oracle_reported": true
+  },
+  "mde_absolute_vs_repeat_last": 0.05,
+  "kill_rules": [
+    "top-1 minus repeat-last is below 0.05",
+    "game-cluster bootstrap lower bound versus repeat-last is at or below zero",
+    "fewer than 7 games improve versus repeat-last",
+    "no-action-one-hot ablation falls below repeat-last",
+    "any post-candidate execution feature enters the feature matrix"
+  ],
+  "cost_ceiling_minutes": 10,
+  "authorization": {
+    "training_adapter": false,
+    "candidate_integration": false,
+    "kaggle_push": false,
+    "remote_dev": false,
+    "scoring": false
+  },
+  "outcome": {
+    "rich_feature_top1": 0.5074626865671642,
+    "repeat_last_top1": 0.5074626865671642,
+    "game_win_tie_loss_vs_repeat_last": {
+      "win": 0,
+      "tie": 12,
+      "loss": 0
+    },
+    "game_cluster_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "reason": "The richer pre-action model collapses to repeat-last and provides no ranking gain."
+  }
+}

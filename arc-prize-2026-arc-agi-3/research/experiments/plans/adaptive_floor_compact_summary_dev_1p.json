@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-compact-summary-dev-1p",
+  "created_at_utc": "2026-10-28T20:25:00Z",
+  "created_utc": "2026-10-29T04:25:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-semantic-replacement",
+      "version": 1,
+      "notebook_sha256": "cd49f7231af26aece2735dcb0f089795fbc8bcc4ecd6d75b66d71542c008edcf",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-compact-summary",
+      "version": 1,
+      "notebook_sha256": "fe3edd8afaab98d79f9e578d801441c0929c395b2de2b5f5ca8f5e1f96a54f3d",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "output_auditor": "src/audit_arc3_semantic_compaction_pair.py",
+  "output_auditor_args": [
+    "--require-replacement",
+    "--require-structured-summary"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "compact prefix applies exactly once to summary requests",
+    "history replacement is observable",
+    "structured summary fields are present",
+    "summary text stays compact without repetition",
+    "completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "actions and wall-clock per completed level do not materially regress",
+    "no fatal startup, worker, timeout, or OOM regression"
+  ],
+  "kill_rule": "Reject if summaries are repetitive or inflated, required fields are absent, a win or completed level is lost, or summary compaction starves actions.",
+  "non_claims": [
+    "Qwen3-1.7B is a surrogate, not the production model.",
+    "The four controlled histories are not full ARC3 games.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

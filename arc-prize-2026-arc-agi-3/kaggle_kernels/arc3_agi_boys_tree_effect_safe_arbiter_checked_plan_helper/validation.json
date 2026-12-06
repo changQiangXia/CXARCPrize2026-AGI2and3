@@ -1,0 +1,118 @@
+{
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan_helper",
+  "changed_cells": [
+    0,
+    40,
+    41
+  ],
+  "checks": {
+    "activation_compiles": true,
+    "base_hash_exact": true,
+    "candidate_matches_builder": true,
+    "cell_count_preserved": true,
+    "combined_real_toolagent_runtime": true,
+    "competition_attached": true,
+    "gpu_enabled": true,
+    "helper_definition_present": true,
+    "helper_executes_verified_plan": true,
+    "helper_installer_present": true,
+    "helper_source_hash_exact": true,
+    "internet_disabled": true,
+    "kernel_id_exact": true,
+    "kernel_title_exact": true,
+    "metadata_matches_builder": true,
+    "module_compiles": true,
+    "module_matches_builder": true,
+    "no_submission_call": true,
+    "notebook_under_1mb": true,
+    "only_three_cells_changed": true,
+    "private_kernel": true,
+    "retained_restore_kept": true,
+    "retained_restore_no_rejections": true,
+    "safe_arbiter_preserved": true,
+    "sandbox_checked_plan_verified": true,
+    "sandbox_executed_one_action": true,
+    "sandbox_no_error": true,
+    "step_verification_hint_inherited": true,
+    "tree_dataset_attached": true
+  },
+  "combined_runtime_audit": {
+    "action_override_active": true,
+    "checked_plan_guidance_present": true,
+    "checked_plan_installed": true,
+    "checked_plan_survives_novel_prompt": true,
+    "dynamic_prior_present": true,
+    "helper_in_retained_sources": true,
+    "high_confidence_fallback_is_left": true,
+    "novel_clears_fallback": true,
+    "novel_restores_dynamic_prior": true,
+    "replacement_count_exact": true,
+    "safe_arbiter_installed": true,
+    "safe_errors_zero": true,
+    "tree_advisor_installed": true
+  },
+  "failed": [],
+  "helper_contract": {
+    "calls": [
+      [
+        "UP"
+      ]
+    ],
+    "kept": [
+      "checked_plan"
+    ],
+    "rejected": [],
+    "status": "verified"
+  },
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-checked-plan-helper",
+  "metadata_sha256": "1891de9d3f207c835e33ac5585675687d452301d31aa0bb46cf935cf992899b9",
+  "module_sha256": "9a69ea2f656a934bb71f394029cf999230e64d4f26b54694750c04d1a03e7c82",
+  "notebook_sha256": "7234c7514cb4445a311ed29dbbda46f3f9150933693d1c43e7a3f807b02eedb1",
+  "ok": true,
+  "sandbox_contract": {
+    "host_calls": [
+      {
+        "actions": [
+          {
+            "action": "UP"
+          }
+        ],
+        "stale_after": null
+      }
+    ],
+    "sandbox": {
+      "action_results": [
+        {
+          "executed": true,
+          "executed_count": 1,
+          "gameplay_changed": true
+        }
+      ],
+      "error": "",
+      "keepable_functions": [
+        {
+          "name": "checked_plan",
+          "source": "def checked_plan(actions, expectations, observe, max_steps=64):\n    \"\"\"Execute one action at a time and stop when predictions stop matching.\"\"\"\n    actions, expectations = list(actions), list(expectations)\n    if not actions or len(actions) != len(expectations) or len(actions) > max_steps:\n        raise ValueError(\"one nonempty expectation per action is required; plan is bounded\")\n    journal = []\n    for act, expected in zip(actions, expectations):\n        if not isinstance(expected, dict) or not expected:\n            raise ValueError(\"each expectation must be a nonempty dict\")\n        result = action([act]) or {}\n        if not isinstance(result, dict):\n            raise TypeError(\"action() must return a dict\")\n        if result.get(\"executed\") is False:\n            return {\"status\": \"refused\", \"journal\": journal, \"result\": result}\n        terminal = next(\n            (\n                name\n                for name in (\"game_over\", \"level_completed\", \"done\", \"run_complete\")\n                if result.get(name)\n            ),\n            None,\n        )\n        if terminal:\n            journal.append({\"action\": act, \"terminal\": terminal})\n            return {\"status\": terminal, \"journal\": journal}\n        actual = observe()\n        if not isinstance(actual, dict):\n            raise TypeError(\"observe() must return a dict\")\n        mismatch = {\n            key: {\n                \"expected\": value,\n                \"actual\": actual.get(key),\n                \"missing\": key not in actual,\n            }\n            for key, value in expected.items()\n            if key not in actual or actual[key] != value\n        }\n        journal.append(\n            {\n                \"action\": act,\n                \"expected\": expected,\n                \"actual\": actual,\n                \"mismatch\": mismatch,\n            }\n        )\n        if mismatch:\n            return {\"status\": \"prediction_mismatch\", \"journal\": journal}\n    return {\"status\": \"verified\", \"journal\": journal}"
+        }
+      ],
+      "result": {
+        "journal": [
+          {
+            "action": "UP",
+            "actual": {
+              "x": 1
+            },
+            "expected": {
+              "x": 1
+            },
+            "mismatch": {}
+          }
+        ],
+        "status": "verified"
+      },
+      "retention_rejected": [],
+      "stdout": ""
+    }
+  },
+  "schema_version": 1
+}

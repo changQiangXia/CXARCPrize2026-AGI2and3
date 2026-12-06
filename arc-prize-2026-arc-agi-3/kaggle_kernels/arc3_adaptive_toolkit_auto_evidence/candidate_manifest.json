@@ -1,0 +1,61 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_auto_evidence",
+  "claim_boundary": "Composite package and host prompt-rendering tests only. No remote dev or hidden-score evidence exists for H86.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-effect-table",
+    "notebook_sha256": "aa068fd83b590aa23a0474baf52f8bbf2de402b508ff677e3abee9cc8602b11a"
+  },
+  "created_at": "2026-10-29T17:25:37.628853+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_auto_evidence/kernel-metadata.json",
+      "sha256": "7a23b763825aae0736b1c6eee2d4f6e15d22bae99fcc12a42865ee7629bdc0fa"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_auto_evidence/arc3_adaptive_toolkit_auto_evidence.ipynb",
+      "sha256": "7f3dfd49d9ee75b8923d65322dd6fbc367e0d46e6010ffaedfe482c1a64c4014"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_auto_evidence/README.md",
+      "sha256": "3753e02d510940afa67ac8dfa827d0469ca5d027b75ad7269e5774b1332ed9be"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-adaptive-toolkit-auto-evidence",
+  "kernel_title": "ARC3 Adaptive Toolkit Auto Evidence",
+  "preserved": {
+    "adaptive_planning_toolkit": true,
+    "click_coordinate_guard": true,
+    "dead_reasoning_stub": true,
+    "effect_table_helper": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "length_retry_patch": true,
+    "level1_noop_cyclebreaker": true,
+    "repeat_state_guard": true,
+    "scored_memory_byte_exact": true,
+    "scoring_and_pacing_prompt": true,
+    "startup_hardening": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "activation_cell": 24,
+    "history_window": 96,
+    "max_observed_actions": 5,
+    "max_untried_actions": 8,
+    "name": "automatic_repeated_state_action_evidence",
+    "read_only": true,
+    "runtime_source_sha256": "3e2bd4e59dbda3d528188fc1a0afab5f9c996cc9af625a8ac95f4c1a8da4a9b4",
+    "tools_source_sha256": "f4d69c40a5986bb51af500a25e6491d6ea840ff3d49ebc0298069b4d22fea1fc",
+    "trigger": "exact_visible_state_repeat_same_level"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 666939
+  }
+}

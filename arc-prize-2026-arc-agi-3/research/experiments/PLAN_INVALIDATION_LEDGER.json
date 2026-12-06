@@ -1,0 +1,48 @@
+{
+  "experiment_id": "H40-plan-invalidation",
+  "registered_at_utc": "2026-10-26T10:12:00Z",
+  "completed_at_utc": "2026-10-26T10:20:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "a54791aed2113fa12a3c78759e8e4d20e43236849e5cca3d93933a1fb7ba43ad",
+  "control": "plan persists across level and RESET boundaries",
+  "treatment": "level/RESET plan invalidation with one-shot re-plan notice",
+  "status": "locally_validated_remote_not_started",
+  "contract": {
+    "level_change_clears_plan": true,
+    "reset_clears_plan": true,
+    "previous_plan_retained_for_audit": true,
+    "one_shot_delta_notice": true,
+    "next_plan_becomes_current": true
+  },
+  "telemetry": [
+    "playbook_plan_demotions",
+    "playbook_plan_clear_notices"
+  ],
+  "local_validation": {
+    "base_python_tests_passed": 500,
+    "isolated_python_tests_passed": 500,
+    "static_validation_passed": true,
+    "candidate_control_differing_cells": [
+      0,
+      30
+    ]
+  },
+  "kill_criteria": [
+    "a level-local plan survives a level change or RESET",
+    "plan invalidation emits more than one notice per boundary",
+    "a fresh plan is cleared without a new boundary",
+    "stable facts are affected by plan invalidation",
+    "no completed-level directional gain after matched passes"
+  ],
+  "claim_boundary": "Deterministic state-scope fix and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H40_PLAN_INVALIDATION.md",
+    "analysis": "research/ARC3_PLAN_INVALIDATION_ENHANCEMENT_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

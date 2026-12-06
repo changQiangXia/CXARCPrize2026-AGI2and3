@@ -1,0 +1,281 @@
+{
+  "arms": {
+    "combined_stack": {
+      "metadata_sha256": "ab10d7d850f2c92244a5bd0471cba3e695814b807400035fbc685d0b1364a36b",
+      "notebook": "combined_stack.ipynb",
+      "notebook_sha256": "405d98d90ae1dcb56838d49c0a70be347527034fbff861321df7b648745710f6",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/combined_stack",
+      "role": "Current P0 treatment: probe and fixed RESET exposure plus the action-8 fork and one-shot 140-action retry.",
+      "slug": "arc3-minimal-arm-fork-retry-stack",
+      "switches": {
+        "ARC3_HP_ACTION_EFFECTS": "0",
+        "ARC3_HP_CARRY_CHECKPOINT": "1",
+        "ARC3_HP_CONTEXT_DRAIN": "0",
+        "ARC3_HP_CYCLE_TRIGGER": "0",
+        "ARC3_HP_EARLY_FORK": "1",
+        "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+        "ARC3_HP_EARLY_FORK_RETRY": "1",
+        "ARC3_HP_EVIDENCE": "0",
+        "ARC3_HP_LEVEL1_RETRY": "1",
+        "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+        "ARC3_HP_MAX_CARRY_CHARS": "250",
+        "ARC3_HP_MAX_PER_LEVEL": "2",
+        "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+        "ARC3_HP_NEW_LEVEL": "0",
+        "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+        "ARC3_HP_PROBE_FEEDBACK": "1",
+        "ARC3_HP_REPEAT_ACTIONS": "0",
+        "ARC3_HP_REPEAT_GUARD": "0",
+        "ARC3_HYPOTHESIS_PROBE": "1",
+        "EXPOSE_RESET": "1"
+      },
+      "title": "ARC3 Minimal Arm: Fork and Retry Stack"
+    },
+    "fork_only": {
+      "metadata_sha256": "493bf92c005a922d4c3db91d087fa3512c9ea61da327a992bbffb8e912bbc298",
+      "notebook": "fork_only.ipynb",
+      "notebook_sha256": "bafb8991d08c19819f42cf8b5bd39a0bcac5a6e79ef2d3d5e901e2c2f6d692fb",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/fork_only",
+      "role": "Probe and fixed RESET exposure are enabled; only the action-8 early fork is active.",
+      "slug": "arc3-minimal-arm-fork-only",
+      "switches": {
+        "ARC3_HP_ACTION_EFFECTS": "0",
+        "ARC3_HP_CARRY_CHECKPOINT": "1",
+        "ARC3_HP_CONTEXT_DRAIN": "0",
+        "ARC3_HP_CYCLE_TRIGGER": "0",
+        "ARC3_HP_EARLY_FORK": "1",
+        "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+        "ARC3_HP_EARLY_FORK_RETRY": "1",
+        "ARC3_HP_EVIDENCE": "0",
+        "ARC3_HP_LEVEL1_RETRY": "0",
+        "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+        "ARC3_HP_MAX_CARRY_CHARS": "250",
+        "ARC3_HP_MAX_PER_LEVEL": "2",
+        "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+        "ARC3_HP_NEW_LEVEL": "0",
+        "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+        "ARC3_HP_PROBE_FEEDBACK": "1",
+        "ARC3_HP_REPEAT_ACTIONS": "0",
+        "ARC3_HP_REPEAT_GUARD": "0",
+        "ARC3_HYPOTHESIS_PROBE": "1",
+        "EXPOSE_RESET": "1"
+      },
+      "title": "ARC3 Minimal Arm: Early Fork Only"
+    },
+    "memory_control": {
+      "metadata_sha256": "fd666b7b78ed159c7270a7c7ad01ef994ba650255986708208f138a34ada2e2e",
+      "notebook": "memory_control.ipynb",
+      "notebook_sha256": "4e7492ab336477f2ac5424892827a788a0223bf497a0bcb594dc0258976c9a6b",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/memory_control",
+      "role": "Exact scored-memory control. The H14 wrapper and RESET exposure are both disabled.",
+      "slug": "arc3-minimal-arm-memory-control",
+      "switches": {
+        "ARC3_HP_ACTION_EFFECTS": "0",
+        "ARC3_HP_CARRY_CHECKPOINT": "1",
+        "ARC3_HP_CONTEXT_DRAIN": "0",
+        "ARC3_HP_CYCLE_TRIGGER": "0",
+        "ARC3_HP_EARLY_FORK": "0",
+        "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+        "ARC3_HP_EARLY_FORK_RETRY": "1",
+        "ARC3_HP_EVIDENCE": "0",
+        "ARC3_HP_LEVEL1_RETRY": "0",
+        "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+        "ARC3_HP_MAX_CARRY_CHARS": "250",
+        "ARC3_HP_MAX_PER_LEVEL": "2",
+        "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+        "ARC3_HP_NEW_LEVEL": "0",
+        "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+        "ARC3_HP_PROBE_FEEDBACK": "1",
+        "ARC3_HP_REPEAT_ACTIONS": "0",
+        "ARC3_HP_REPEAT_GUARD": "0",
+        "ARC3_HYPOTHESIS_PROBE": "0",
+        "EXPOSE_RESET": "0"
+      },
+      "title": "ARC3 Minimal Arm: Exact Memory Control"
+    },
+    "probe_reset_control": {
+      "metadata_sha256": "7719aa97f6ab746382c56af6fbbc85727d83fa9ead55e50c152d3b5013b89d57",
+      "notebook": "probe_reset_control.ipynb",
+      "notebook_sha256": "17323938259b5584f7b66551937bbf17d3ca09d4fa08af77cbb3fd4ed6cb151b",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/probe_reset_control",
+      "role": "H14 wrapper and RESET exposure control with fork and retry disabled.",
+      "slug": "arc3-minimal-arm-probe-reset-control",
+      "switches": {
+        "ARC3_HP_ACTION_EFFECTS": "0",
+        "ARC3_HP_CARRY_CHECKPOINT": "1",
+        "ARC3_HP_CONTEXT_DRAIN": "0",
+        "ARC3_HP_CYCLE_TRIGGER": "0",
+        "ARC3_HP_EARLY_FORK": "0",
+        "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+        "ARC3_HP_EARLY_FORK_RETRY": "1",
+        "ARC3_HP_EVIDENCE": "0",
+        "ARC3_HP_LEVEL1_RETRY": "0",
+        "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+        "ARC3_HP_MAX_CARRY_CHARS": "250",
+        "ARC3_HP_MAX_PER_LEVEL": "2",
+        "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+        "ARC3_HP_NEW_LEVEL": "0",
+        "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+        "ARC3_HP_PROBE_FEEDBACK": "1",
+        "ARC3_HP_REPEAT_ACTIONS": "0",
+        "ARC3_HP_REPEAT_GUARD": "0",
+        "ARC3_HYPOTHESIS_PROBE": "1",
+        "EXPOSE_RESET": "1"
+      },
+      "title": "ARC3 Minimal Arm: Probe and RESET Exposure Control"
+    },
+    "retry_only": {
+      "metadata_sha256": "a95e85df7fb12de60cc03309e4968e8c084b1304ee9a76949710e4a4e060c42f",
+      "notebook": "retry_only.ipynb",
+      "notebook_sha256": "15627c0c03ed75a0566b13f9fcd2ab76c5b24c30edda471d3c32259ad9179f92",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/retry_only",
+      "role": "Probe and fixed RESET exposure are enabled; only the one-shot 140-action level-1 retry is active.",
+      "slug": "arc3-minimal-arm-retry-only",
+      "switches": {
+        "ARC3_HP_ACTION_EFFECTS": "0",
+        "ARC3_HP_CARRY_CHECKPOINT": "1",
+        "ARC3_HP_CONTEXT_DRAIN": "0",
+        "ARC3_HP_CYCLE_TRIGGER": "0",
+        "ARC3_HP_EARLY_FORK": "0",
+        "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+        "ARC3_HP_EARLY_FORK_RETRY": "1",
+        "ARC3_HP_EVIDENCE": "0",
+        "ARC3_HP_LEVEL1_RETRY": "1",
+        "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+        "ARC3_HP_MAX_CARRY_CHARS": "250",
+        "ARC3_HP_MAX_PER_LEVEL": "2",
+        "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+        "ARC3_HP_NEW_LEVEL": "0",
+        "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+        "ARC3_HP_PROBE_FEEDBACK": "1",
+        "ARC3_HP_REPEAT_ACTIONS": "0",
+        "ARC3_HP_REPEAT_GUARD": "0",
+        "ARC3_HYPOTHESIS_PROBE": "1",
+        "EXPOSE_RESET": "1"
+      },
+      "title": "ARC3 Minimal Arm: Level-1 Retry Only"
+    }
+  },
+  "base_artifacts": {
+    "manifest_sha256": "75c6b335a666ef8625d50dbc2e8aeb70c051cfa1ab7a107e0962b68a8676ba4e",
+    "metadata_sha256": "4fa022b68ce0a5179ce8a82b27b363a5e0f8c536716378dea6e49f531fdddbe2",
+    "notebook_sha256": "481e574803f60ab9d8487ce50079279007da0b3c9a26eb064c211c31dab1960a",
+    "probe_module_sha256": "eb7a4aa86832426d21314c99a4f518eae9428a8fa3611e17ccd283f8bc00885f"
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_minimal",
+  "claim_boundary": "Local matched-arm packaging only. Remote execution requires explicit approval. No current arm has a matched remote score.",
+  "created_at": "2026-10-25T16:17:28.537608+00:00",
+  "output_dir": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms",
+  "promotion_gate": {
+    "completed_level_support_delta": 2,
+    "completed_levels_cannot_bypass_score_gate": true,
+    "max_game_loss_levels": 1,
+    "mean_rhea_delta": 1.0,
+    "requires_no_level1_coverage_regression": true,
+    "requires_no_timeout_or_artifact_regression": true,
+    "requires_positive_cluster_bootstrap_lower": true,
+    "requires_reset_contract": true,
+    "score_gate_required": true
+  },
+  "schema_version": 1,
+  "shared_switches": {
+    "ARC3_HP_ACTION_EFFECTS": "0",
+    "ARC3_HP_CARRY_CHECKPOINT": "1",
+    "ARC3_HP_CONTEXT_DRAIN": "0",
+    "ARC3_HP_CYCLE_TRIGGER": "0",
+    "ARC3_HP_EARLY_FORK": "1",
+    "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+    "ARC3_HP_EARLY_FORK_RETRY": "1",
+    "ARC3_HP_EVIDENCE": "0",
+    "ARC3_HP_LEVEL1_RETRY": "1",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+    "ARC3_HP_MAX_CARRY_CHARS": "250",
+    "ARC3_HP_MAX_PER_LEVEL": "2",
+    "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+    "ARC3_HP_NEW_LEVEL": "0",
+    "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+    "ARC3_HP_PROBE_FEEDBACK": "1",
+    "ARC3_HP_REPEAT_ACTIONS": "0",
+    "ARC3_HP_REPEAT_GUARD": "0",
+    "ARC3_HYPOTHESIS_PROBE": "1",
+    "EXPOSE_RESET": "1"
+  },
+  "stages": {
+    "stage1": {
+      "arms": [
+        "memory_control",
+        "probe_reset_control",
+        "retry_only"
+      ],
+      "comparisons": [
+        [
+          "memory_control",
+          "probe_reset_control"
+        ],
+        [
+          "probe_reset_control",
+          "retry_only"
+        ],
+        [
+          "memory_control",
+          "retry_only"
+        ]
+      ],
+      "purpose": "Three-arm screening against exact memory and probe/RESET exposure."
+    },
+    "stage2": {
+      "arms": [
+        "probe_reset_control",
+        "fork_only",
+        "retry_only",
+        "combined_stack"
+      ],
+      "comparisons": [
+        [
+          "probe_reset_control",
+          "fork_only"
+        ],
+        [
+          "probe_reset_control",
+          "retry_only"
+        ],
+        [
+          "probe_reset_control",
+          "combined_stack"
+        ],
+        [
+          "fork_only",
+          "combined_stack"
+        ],
+        [
+          "retry_only",
+          "combined_stack"
+        ]
+      ],
+      "fixed": {
+        "ARC3_HYPOTHESIS_PROBE": "1",
+        "EXPOSE_RESET": "1"
+      },
+      "purpose": "Fork/retry 2x2 with probe and RESET exposure fixed on."
+    },
+    "stage3": {
+      "arms": [
+        "probe_reset_control",
+        "retry_only",
+        "combined_stack"
+      ],
+      "comparisons": [
+        [
+          "probe_reset_control",
+          "retry_only"
+        ],
+        [
+          "retry_only",
+          "combined_stack"
+        ]
+      ],
+      "purpose": "Eight-pass serious-finalist confirmation after Stage 2.",
+      "target_passes_per_arm": 8
+    }
+  }
+}

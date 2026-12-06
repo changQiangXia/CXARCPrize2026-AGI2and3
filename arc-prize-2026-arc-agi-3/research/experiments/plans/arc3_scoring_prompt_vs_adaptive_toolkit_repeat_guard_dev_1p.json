@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-adaptive-toolkit-repeat-guard-dev-1p",
+  "created_at_utc": "2026-10-29T17:03:00Z",
+  "created_at_utc_plus_8": "2026-10-30T01:03:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-adaptive-toolkit-repeat-guard",
+      "notebook_sha256": "77691a8a2744d7374a5ebbcade0aea37c72ca68291d4d5da4db9650182c8dbba",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "level-1 completion coverage",
+    "environment actions per completed level",
+    "generated tokens per completed level",
+    "toolkit activation status",
+    "level-1 no-op guard refusals and overrides",
+    "repeat-state guard stops",
+    "verified-executor mismatch stops"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, serving stack, scheduler, memory, vision, and harness patch",
+    "adaptive toolkit reports installed=true",
+    "all eight reusable tools are exposed",
+    "level-1 exact no-op guard is active and overridable",
+    "per-snippet repeat-state guard is active and clears between snippets",
+    "no incumbent full win becomes a non-win",
+    "no game loses two or more completed levels",
+    "no systemic startup, worker, timeout, OOM, or shared-scorecard failure"
+  ],
+  "kill_rule": "Reject if the toolkit is not installed, either loop guard breaks its stated contract, an incumbent full win is lost, any game loses two levels, or a systemic runtime failure occurs.",
+  "evidence": {
+    "public_source_scores": {
+      "v1": 30.58,
+      "v2": 31.21,
+      "v3": 28.09
+    },
+    "v2_v3_canonical_cell_sources_identical": true,
+    "level1_repeated_noop": 1885,
+    "zero_score_runs_with_level1_repeated_noop": 94,
+    "repeat_state_startup_actions": 2317,
+    "repeat_state_startup_groups": 395,
+    "repeat_state_startup_occurrences": 54,
+    "repeat_state_startup_first_repeat_groups": 5,
+    "repeat_state_startup_actions_after_first_repeat": 146,
+    "repeat_state_startup_affected_games": 2,
+    "repeat_state_adaptive_occurrences": 0,
+    "claim_boundary": "Historical public scores, exact replay, and within-analysis-step loop exposure only."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "The 146-action tail is an upper bound because one analysis step may contain more than one Python snippet.",
+    "The repeat-state guard is not proven to improve hidden score.",
+    "This plan does not authorize competition submission."
+  ]
+}

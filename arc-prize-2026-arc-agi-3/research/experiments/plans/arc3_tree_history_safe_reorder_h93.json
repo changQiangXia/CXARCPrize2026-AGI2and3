@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T13:32:07Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "experiment_id": "H93_history_safe_reorder",
+  "status": "rejected",
+  "parent_experiment": "H92_history_ablations",
+  "purpose": "Test whether history features can safely reorder the fixed v4 top-two set.",
+  "control": {
+    "model": "arc3_counterfactual_direction_effect_trees_v4.json",
+    "top2": "frozen"
+  },
+  "treatment": {
+    "candidate_set": "byte-for-byte the v4 top-two set",
+    "reorder_rule": "If the history model top-one is in the v4 top-two set, place it first; otherwise retain v4 order.",
+    "variants": [
+      "run_only",
+      "full_regularized"
+    ],
+    "seeds": [
+      20261030,
+      20261031,
+      20261032,
+      20261033,
+      20261034
+    ]
+  },
+  "primary_metric": "mean official-public game-disjoint OOF top-one gain over v4 across five seeds",
+  "mde_absolute": 0.005,
+  "guardrails": [
+    "top-two set and recall are unchanged by construction",
+    "mean no-op top-one must not fall below v4",
+    "mean dense Skyfall top-one must not fall below v4",
+    "mean dense Skyfall top-two must equal v4",
+    "at least two no-op-bearing game folds must have positive mean gain",
+    "gains must not be confined to a single game"
+  ],
+  "kill_rule": "Reject a variant if the five-seed mean gain is below 0.005, either holdout mean regresses, gains occur in fewer than two no-op-bearing folds, or all gains come from one game.",
+  "remote_action_authorized": false,
+  "result": {
+    "recorded_at": "2026-10-30T13:35:09Z",
+    "decision": "reject",
+    "reason": "Both five-seed variants preserved top-two but failed the registered fold-stability requirement."
+  }
+}

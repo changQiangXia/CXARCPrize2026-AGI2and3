@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-startup-hardening-single-arm",
+  "created_at_utc": "2026-10-27T16:26:19Z",
+  "updated_at_utc": "2026-10-27T16:34:59Z",
+  "status": "scoring_failed_low_19_63",
+  "approval_record": "research/ARC3_SCORING_HARDENING_DEV_APPROVAL_20261027.json",
+  "hypothesis": "Competition-only gateway, game-list, start RESET, warmup, and keep-alive hardening removes the systemic startup failure class that produced submission 57676764 at 0.00 without changing the model policy.",
+  "kernel": {
+    "id": "intoxicatinglips/arc3-agi-boys-cache-safe-playbook",
+    "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+    "next_version": 14,
+    "notebook_bytes": 670095,
+    "notebook_sha256": "3ae94c18d8e68bd0db9eaa45678ba694b63dfa5ae33201b4f30bbd325250a67c"
+  },
+  "profile": "agi_cache",
+  "ARC3_NOOP_REPEAT_GUARD": 0,
+  "passes": 1,
+  "panel": "dev_default_10",
+  "panel_games": [
+    "lp85",
+    "sb26",
+    "tr87",
+    "ft09",
+    "tu93",
+    "re86",
+    "ar25",
+    "r11l",
+    "sc25",
+    "vc33"
+  ],
+  "runtime": {
+    "accelerator": "NvidiaRtxPro6000",
+    "internet": false,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:57e612b484cf3df5026ee4dcc3cb176974b22b2bc0937fb1e16132a8be4cb13c",
+    "training": false
+  },
+  "changes_from_v13": [
+    "live gateway readiness wait increased from 600 to 3600 seconds",
+    "live competition game-list creation retried up to five times",
+    "every Arcade.make start RESET retried up to four times",
+    "warmup RESET retried up to three times",
+    "warmup game RESET repeated every 540 seconds while model health is not ready",
+    "analyzer startup grace increased from 3300 to 9000 seconds",
+    "late gateway arrival capped so games do not extend beyond the normal scoring end",
+    "model policy, evidence loop, scheduler, and no-op guard settings unchanged"
+  ],
+  "hard_acceptance": [
+    "kernel reaches COMPLETE",
+    "exact RTX PRO 6000 admission",
+    "38 target shards and 2 draft shards",
+    "server ready and positive generated tokens",
+    "all ten games produce clean records",
+    "KA and GW startup hardening install successfully",
+    "no trim-refresh exception",
+    "all evidence telemetry parses",
+    "no competition scoring submission is made by the dev launcher"
+  ],
+  "kill_criteria": [
+    "KA solver edits do not match exactly once",
+    "GW retries are absent from the executed log",
+    "server not ready or games remain at warmup-only",
+    "any trim-refresh exception",
+    "any dev run creates a competition scoring submission",
+    "model policy or profile changes beyond scoring startup robustness"
+  ],
+  "prior_scoring_result": {
+    "submission_ref": 57676764,
+    "public_score": 0.0,
+    "status": "COMPLETE_ZERO"
+  },
+  "authorization": {
+    "approved_at_utc": "2026-10-27T16:34:43Z",
+    "approval_text": "推",
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "scoring_submission": {
+    "approval_text": "提交",
+    "submitted_at_utc": "2026-10-27T18:10:01Z",
+    "submission_ref": 57709835,
+    "kernel_version": 14,
+    "output_file": "submission.parquet",
+    "status": "COMPLETE_LOW_SCORE",
+    "public_score": 19.63,
+    "observed_by": "user",
+    "analysis": "research/ARC3_SCORING_57709835_LOW_SCORE_ANALYSIS_20261027.md",
+    "local_score_polling": false
+  },
+  "local_verification": {
+    "verified_at_utc": "2026-10-27T16:28:50Z",
+    "focused_tests_passed": 20,
+    "base_python_tests_passed": 513,
+    "base_python_tests_total": 513,
+    "kaggle_python_tests_passed": 513,
+    "kaggle_python_tests_total": 513,
+    "ka_edits_match_once": true,
+    "generated_startup_code_compiles": true,
+    "candidate_validator_passed": true,
+    "launcher_dry_run_passed": true,
+    "unauthorized_execute_failed_closed": true
+  },
+  "result": {
+    "kernel_status": "COMPLETE",
+    "hard_checks_passed": true,
+    "activation_passed": false,
+    "run_dir": "remote_outputs/arc3_scoring_startup_v14_success",
+    "validation_report": "research/ARC3_SCORING_STARTUP_V14_REPORT.json",
+    "ka_installed": true,
+    "gw_installed": true,
+    "server_ready_seconds": 2451.234,
+    "dev_server_gate_seconds": 2454.157,
+    "mean_score": 72.26,
+    "completed_levels": 61,
+    "fully_completed_games": 5,
+    "actions": 2314,
+    "context_trims": 41,
+    "retrieval_turns": 0,
+    "competition_submissions": 0
+  },
+  "remote_status": {
+    "pushed_version": 14,
+    "pushed_at_utc": "2026-10-27T16:34:59Z",
+    "launch_status": "COMPLETE_SUCCESS",
+    "competition_submissions": 0
+  },
+  "claim_boundary": "The dev panel can validate generated code, solver patches, telemetry, and absence of model-policy regressions. It cannot exercise Kaggle's live competition scorecard; a later scoring run still requires explicit user approval."
+}

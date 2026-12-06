@@ -1,0 +1,19 @@
+{
+  "id": "intoxicatinglips/rtx-device-diagnostic",
+  "title": "RTX Device Diagnostic",
+  "code_file": "rtx_device_diagnostic.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaRtxPro6000"
+}

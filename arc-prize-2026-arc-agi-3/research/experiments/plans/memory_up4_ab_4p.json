@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-10-23T18:30:07.721326+00:00",
+  "experiment": {
+    "candidate": "kaggle_kernels/candidate_duck_memory_up4",
+    "candidate_sha256": "ad7afed3b9ed328640eee77e240d83dfff20d56baec73e8ed91bba89c033b84b",
+    "control": "ARC3_MULTIMODAL_UPSCALE=10",
+    "treatment": "ARC3_MULTIMODAL_UPSCALE=4",
+    "primary_metric": "mean RHAE over the paired stable_screen panel",
+    "mde": ">= +1.0 mean RHAE or >= +2 completed levels",
+    "token_gate": "prompt image tokens and tokens/action must fall without lowering completion",
+    "reliability_gate": "zero zero-first-action games and zero timeout/artifact regressions",
+    "kill_rule": "reject if image misreads reduce completion, hard-tail regresses, or token savings do not exceed run variance",
+    "claim": "Reducing the visual upscale from 10x to 4x lowers image-token cost enough to fund more useful actions without materially degrading grid recognition.",
+    "evidence": "Completed memory dev: 5118000 image tokens / 37990006 prompt tokens = 13.47% at 10x. Public VISTA evidence reports 4x/8x near-8x quality with roughly 75% fewer image tokens; not yet validated for Qwen Flash-Next."
+  },
+  "panel": "stable_screen",
+  "plan_id": "memory-up4-ab-4p",
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "target_passes": 4,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  }
+}

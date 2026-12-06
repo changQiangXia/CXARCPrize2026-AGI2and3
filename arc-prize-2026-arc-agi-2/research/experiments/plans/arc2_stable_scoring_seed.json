@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_STABLE_SCORING_SEED",
+  "created_at": "2026-11-01T06:05:00+08:00",
+  "status": "queued_after_current_local_panel",
+  "hypothesis": "Koushik v1 currently seeds per-candidate augmentation scoring with Python's process-randomized hash. A CRC32-derived seed should make candidate scoring reproducible without changing the model, TTT, candidate pool, Astra expert, or attempt ordering.",
+  "single_variable": {
+    "old": "aug_dataset.augment(seed=hash(bk) % 1024**2)",
+    "new": "aug_dataset.augment(seed=stable_seed(bk))",
+    "stable_seed": "(zlib.crc32(key.encode('utf-8')) + offset) % 1024**2",
+    "changed_cells": [
+      4
+    ]
+  },
+  "matched_panel": {
+    "tasks": [
+      "0934a4d8",
+      "36a08778",
+      "981571dc",
+      "aa4ec2a5"
+    ],
+    "workers": 4,
+    "same_model": true,
+    "same_ttt": true,
+    "same_astra": true
+  },
+  "promotion_gate": {
+    "same_or_higher_exact_task_units": true,
+    "zero_output_losses": true,
+    "attempt1_unchanged": true,
+    "same_submission_schema": true
+  },
+  "cpu_proxy": {
+    "candidate_pool": "kaggle_kernels/candidate_arc2_koushik_v1_astra_expert/local_work/inference_outputs",
+    "outputs": 5,
+    "top1_changed_under_first_vs_last_score_half": 1,
+    "changed_output": "36a08778_1",
+    "interpretation": "The ranking has observable augmentation-score sensitivity; this is only a proxy for changed augmentation content and does not establish exact-score gain."
+  },
+  "kill_criteria": [
+    "any output loss against the frozen Koushik+Astra control",
+    "a changed model, TTT configuration, Astra module or selector",
+    "malformed submission or timeout"
+  ],
+  "authorization": {
+    "run_local_only": true,
+    "kernel_push": false,
+    "dev": false,
+    "scoring": false
+  }
+}

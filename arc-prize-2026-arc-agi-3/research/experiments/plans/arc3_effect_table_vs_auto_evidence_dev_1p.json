@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-effect-table-vs-auto-evidence-dev-1p",
+  "created_at_utc": "2026-10-29T17:26:00Z",
+  "created_at_utc_plus_8": "2026-10-30T01:26:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-adaptive-toolkit-effect-table",
+      "notebook_sha256": "aa068fd83b590aa23a0474baf52f8bbf2de402b508ff677e3abee9cc8602b11a",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-adaptive-toolkit-auto-evidence",
+      "notebook_sha256": "7f3dfd49d9ee75b8923d65322dd6fbc367e0d46e6010ffaedfe482c1a64c4014",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "level-1 completion coverage",
+    "automatic evidence injection count",
+    "exact repeated-state hit rate",
+    "prompt characters per injected turn",
+    "environment actions per completed level",
+    "generated tokens per completed level",
+    "loop-guard stops"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, serving stack, scheduler, memory, vision, and base harness",
+    "automatic evidence appears only on exact visible-state repeats",
+    "novel states receive no evidence line",
+    "evidence lists exact observed effects and untried valid actions",
+    "automatic evidence never selects or executes an action",
+    "all H85 helpers and H84 guards remain active",
+    "no incumbent full win becomes a non-win",
+    "no game loses two or more completed levels",
+    "no systemic startup, worker, timeout, OOM, or scorecard failure"
+  ],
+  "kill_rule": "Reject if automatic evidence appears on novel states, reports incorrect effects or untried actions, changes action execution outside model choice, loses an incumbent full win, loses two levels in any game, or causes a systemic runtime failure.",
+  "evidence": {
+    "trigger": "exact_visible_state_repeat_same_level",
+    "history_window": 96,
+    "read_only": true,
+    "repeat_state_exposure_rate": 0.1619,
+    "zero_score_repeated_state_actions": 4482,
+    "synthetic_runtime_checks": 7,
+    "claim_boundary": "Host prompt-rendering behavior and recorded repeated-state exposure only."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "Automatic evidence is not a policy and does not select an action.",
+    "This is a Stage-0 mechanism ablation, not a hidden-score estimate.",
+    "This plan does not authorize competition submission."
+  ]
+}

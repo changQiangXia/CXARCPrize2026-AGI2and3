@@ -1,0 +1,25 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "changed_cells": [
+    4,
+    9
+  ],
+  "control": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/arc2_woguoat_triple_pass_exact",
+  "control_sha256": "97b69e53f6642f8f045380f40180773618c879b05dee7f4932822d06efcba3fb",
+  "patch_audit": {
+    "changed_cells": [
+      4,
+      9
+    ],
+    "decoder_helpers_installed": true,
+    "single_selection_change": true
+  },
+  "public_control_score": 31.94,
+  "schema_version": 1,
+  "treatment": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/arc2_woguoat_triple_pass_rank_fused",
+  "treatment_sha256": "eac3637e6b3a443a959411e2eadcfe62b6c20c5272e1f3660c723379d9d71e20"
+}

@@ -1,0 +1,89 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base": {
+    "candidate": "arc3_agi_boys_tree_system_prior",
+    "notebook_sha256": "af3c6ed6a1c7bd500e78d29f7db64a55a0739f345a82739439d29de9a163a251",
+    "public_lineage": "romantamrazov/the-agi-boys-i-am-better v83",
+    "public_score": 35.35
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_prior",
+  "created_at": "2026-10-30T19:12:43.925054+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 946,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_prior/kernel-metadata.json",
+      "sha256": "3064335bf203a4d00846abba9884ade992200406eb2f3271ae16858d9255e901"
+    },
+    "notebook": {
+      "bytes": 705620,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_prior/arc3_agi_boys_tree_effect_prior.ipynb",
+      "sha256": "7bc557d26d5f880b05a80c2f34cd972fc5c96ffdc057ad55c7074196d4b59c41"
+    },
+    "readme": {
+      "bytes": 459,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_prior/README.md",
+      "sha256": "c3d756986eea7d0074a07a0617b3bfc716f1f353a8bb8231df65c75461a40583"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-prior",
+  "kernel_title": "ARC3 AGI Boys Tree Effect Prior",
+  "promotion_status": "local_candidate_pending_dev",
+  "schema_version": 1,
+  "single_treatment": {
+    "changed_cells": [
+      40,
+      41
+    ],
+    "crosscheck_evidence": "research/ARC3_TREE_PROMPT_SHORT_MARGIN_ADVISOR_QWEN_20261031.json",
+    "crosscheck_proxy_game_losses": 0,
+    "crosscheck_proxy_game_macro_delta": 0.11126401630988789,
+    "crosscheck_proxy_game_ties": 3,
+    "crosscheck_proxy_game_wins": 3,
+    "evidence": "research/ARC3_TREE_PROMPT_TIERED_QWEN_20261031.json",
+    "expanded_noop_batch4_bootstrap_95": [
+      0.18005959382106168,
+      0.4892054464693427
+    ],
+    "expanded_noop_batch4_delta": 0.3272476998326972,
+    "expanded_noop_crosscheck_delta": 0.13264422212074667,
+    "expanded_noop_crosscheck_evidence": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_ADVISOR_QWEN_20261031.json",
+    "expanded_noop_crosscheck_losses": 1,
+    "expanded_noop_crosscheck_ties": 5,
+    "expanded_noop_crosscheck_wins": 7,
+    "expanded_noop_proxy_batch_size": 1,
+    "expanded_noop_proxy_bootstrap_95": [
+      0.20804661549399814,
+      0.5047574454387729
+    ],
+    "expanded_noop_proxy_evidence": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_NOOP_BATCH1_QWEN_20261031.json",
+    "expanded_noop_proxy_game_losses": 0,
+    "expanded_noop_proxy_game_macro_delta": 0.35103033921166676,
+    "expanded_noop_proxy_game_ties": 3,
+    "expanded_noop_proxy_game_wins": 10,
+    "expanded_noop_proxy_games": 13,
+    "expanded_noop_proxy_states": 191,
+    "fail_open": true,
+    "min_margin": 0.04,
+    "module_sha256": "5df55dfb812de181fa5056255773ba06b6469ca144cbbdad6c2441f5a05fca27",
+    "name": "tiered_effect_system_prior",
+    "new_proxy_bootstrap_95": [
+      0.0,
+      0.6039755351681957
+    ],
+    "new_proxy_game_losses": 0,
+    "new_proxy_game_macro_delta": 0.2706422018348623,
+    "new_proxy_game_ties": 4,
+    "new_proxy_game_wins": 2,
+    "old_proxy_game_macro_delta": 0.025993883792048922,
+    "prefer_non_space_second": true,
+    "prompt_channel": "system",
+    "read_only": true,
+    "skip_mouse_repeat": true,
+    "strong_short_margin": 0.2,
+    "top_k": 2
+  }
+}

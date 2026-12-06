@@ -1,0 +1,27 @@
+{
+  "id": "intoxicatinglips/arc3-asset-mount-probe",
+  "title": "ARC3 Asset Mount Probe",
+  "code_file": "asset_mount_probe.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253",
+    "dfranzen/taaf-kaggle-source-bundle-copy"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "arc-prize-2026-arc-agi-3"
+  ],
+  "model_sources": [
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1"
+  ],
+  "machine_shape": "NvidiaTeslaT4"
+}

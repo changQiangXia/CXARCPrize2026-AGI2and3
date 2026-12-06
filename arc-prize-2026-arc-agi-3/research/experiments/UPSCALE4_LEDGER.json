@@ -1,0 +1,34 @@
+{
+  "experiment_id": "H13-visual-upscale4",
+  "registered_at_utc": "2026-10-23T18:30:07Z",
+  "candidate": "kaggle_kernels/candidate_duck_memory_up4",
+  "candidate_notebook_sha256": "ad7afed3b9ed328640eee77e240d83dfff20d56baec73e8ed91bba89c033b84b",
+  "control": "ARC3_MULTIMODAL_UPSCALE=10",
+  "treatment": "ARC3_MULTIMODAL_UPSCALE=4",
+  "status": "local_ready_remote_not_started",
+  "supporting_measurement": {
+    "source_run": "memory_candidate_dev_v3_retry",
+    "prompt_tokens": 37990006,
+    "image_tokens": 5118000,
+    "image_share": 0.1347196417921012
+  },
+  "promotion_gate": {
+    "panel": "stable_screen",
+    "passes_per_variant": 4,
+    "minimum_mean_rhae_delta": 1.0,
+    "minimum_completed_level_delta": 2,
+    "zero_first_action_regressions": 0,
+    "timeout_regressions": 0
+  },
+  "kill_rule": "Reject if lower upscale does not reduce image tokens, completion regresses, hard-tail regresses, or reliability artifacts fail.",
+  "remote_status": {
+    "kernel": "not_pushed",
+    "dev_runs": 0,
+    "competition_submissions": 0
+  },
+  "artifacts": {
+    "plan": "research/experiments/plans/memory_up4_ab_4p.json",
+    "experiment_card": "research/experiments/H13_VISUAL_UPSCALE4.md",
+    "readiness": "research/ARC3_UP4_CANDIDATE_READINESS.json"
+  }
+}

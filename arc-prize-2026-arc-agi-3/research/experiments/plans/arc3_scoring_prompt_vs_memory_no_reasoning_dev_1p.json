@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-memory-no-reasoning-dev-1p",
+  "created_at_utc": "2026-10-29T02:58:00Z",
+  "created_at_utc_plus_8": "2026-10-29T10:58:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-memory-no-reasoning",
+      "notebook_sha256": "517ef0129d21b5208f3778e86899fd11a4b410540a1c81e7507a2fbc47d35a7d",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "actions",
+    "completion tokens",
+    "context trims",
+    "wall clock"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, scheduler, vision, harness patch, scoring prompt, length retry, and dead-reasoning stub",
+    "only ARC3_SLM_REASONING_CHARS differs",
+    "treatment retains solved-level rules, action counts, and action traces",
+    "treatment omits prior winning reasoning tails",
+    "completed levels and full wins are compared",
+    "actions, tokens, context trims, and wall clock are compared",
+    "no fatal startup, worker, timeout, OOM, or shared-scorecard failure"
+  ],
+  "kill_rule": "Reject reasoning-off memory if it loses an incumbent full win or two or more completed levels, increases actions/tokens, or produces a zero-crossing score interval without a completed-level gain.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "Local token savings and action-trace transfer are mechanism evidence only.",
+    "No remote dev or score exists for this pair.",
+    "This plan does not authorize competition submission."
+  ]
+}

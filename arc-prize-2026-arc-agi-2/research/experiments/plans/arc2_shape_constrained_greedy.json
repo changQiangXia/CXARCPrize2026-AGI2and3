@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_SHAPE_CONSTRAINED_GREEDY",
+  "created_at": "2026-11-01T06:00:00+08:00",
+  "status": "killed_before_gpu_by_control_shape_audit",
+  "hypothesis": "For tasks whose demonstrations all preserve input shape, forcing the output token grammar to the test-input shape can turn a missing-shape failure into a candidate that the ordinary decoder cannot represent.",
+  "matched_control": {
+    "path": "research/ARC2_FALLBACK_GREEDY_TTT_AUDIT_20261031.json",
+    "tasks": [
+      "13e47133",
+      "271d71e2",
+      "446ef5d2",
+      "6e4f6532"
+    ],
+    "exact_matches": 0,
+    "same_ttt_model": true,
+    "same_ttt_seed": 42,
+    "same_train_aug_seed": 1,
+    "same_eval_aug_seed": 2
+  },
+  "promotion_gate": {
+    "at_least_one_exact_output_on_control_misses": true,
+    "zero_control_exact_output_losses": true,
+    "all_generated_grids_have_expected_shape": true,
+    "no_timeout": true
+  },
+  "kill_criteria": [
+    "no exact output outside the prior greedy control",
+    "any malformed or wrong-shape grid",
+    "any run timeout",
+    "a different model checkpoint, TTT seed or augmentation seed from the control"
+  ],
+  "authorization": {
+    "uses_local_gpu": true,
+    "may_run_only_after_current_gpu_job_finishes": true,
+    "kernel_push": false,
+    "dev": false,
+    "scoring": false
+  },
+  "kill_evidence": "The prior same-configuration TTT greedy control already produced the expected test-input shape for all seven affected outputs; its zero-exact result is a content failure, not a missing-shape failure. Shape-constrained decoding would not add candidate coverage."
+}

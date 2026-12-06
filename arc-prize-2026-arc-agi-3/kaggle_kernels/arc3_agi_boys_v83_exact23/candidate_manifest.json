@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T07:50:00Z",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-v83-exact23",
+  "kernel_title": "ARC3 AGI Boys v83 Exact23",
+  "role": "exact_public_control",
+  "upstream": {
+    "kernel": "romantamrazov/the-agi-boys-i-am-better",
+    "version": 83,
+    "historical_public_score": 35.35,
+    "source_sha256": "8221f1e64ad7d4c8b3ecbbcbd83f68c9469707246484b0bbcaa5254da809905e",
+    "canonical_cell_source_sha256": "fd2aacbce9d12da74fc884fbf52f49a1b982aa22980226222b46fa2af3b9ef49"
+  },
+  "sanitization": {
+    "cell_count": 23,
+    "cell_source_exact": true,
+    "outputs_removed": true,
+    "execution_counts_cleared": true,
+    "papermill_metadata_removed": true,
+    "business_logic_changed": false
+  },
+  "promotion_status": "held_exact_public_reproducibility_control",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "files": {
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23/arc3_agi_boys_v83_exact23.ipynb",
+      "sha256": "b9d357bbda90da8190d4bb778b352db0d40334b816ffcd0f2a1de561775c78a9"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23/kernel-metadata.json",
+      "sha256": "65b4c0055c064cad73fd2acb8ab27c87455c02840ad4c4556d06e4bb5f6c7011"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_v83_exact23/README.md",
+      "sha256": "f1f8de59e5fb1423a441d8973d16c3493acde5aa1bbb5acfee111d8163550f2d"
+    }
+  },
+  "claim_boundary": "Exact source reproduction control only. The historical score was one stochastic run; cold-start failure and hidden-score variance remain material."
+}

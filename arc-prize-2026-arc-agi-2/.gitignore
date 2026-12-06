@@ -1,0 +1,24 @@
+# Local secrets
+.env
+
+# Kaggle credentials are a home-directory folder whose contents and format
+# change between client releases. Ignore the folder, and anything credential-
+# shaped that gets dropped into the project, rather than naming files.
+.kaggle/
+**/*credential*
+**/*token*
+**/*.pem
+
+# Kaggle competition inputs and generated artifacts
+input/
+models/
+oof/
+submissions/
+logs/
+remote_outputs/
+kaggle_datasets/
+
+# Python and notebook noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

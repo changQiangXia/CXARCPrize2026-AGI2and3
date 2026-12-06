@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_ADAPTER_CONFIDENT_NOVELTY_EVAL16",
+  "registered_at_utc": "2026-11-01T01:27:00Z",
+  "status": "passed",
+  "treatment_started_at_utc": "2026-11-01T01:33:45Z",
+  "hypothesis": "On 16 task-disjoint public-evaluation tasks, a confident-slot adapter novelty selector gains at least one exact output with zero control solved-output losses and freezes control attempt 1.",
+  "control": {
+    "candidate_pool": "kaggle_kernels/candidate_nvarc_adaptive/local_work/full_eval_passA",
+    "submission": "research/submission_local_astra.json",
+    "telemetry": "kaggle_kernels/candidate_nvarc_adaptive/local_work/telemetry.jsonl",
+    "remote_action": false
+  },
+  "treatment": {
+    "adapter": "models/arc2_nabidnur_sft4000_steps2000_rank256",
+    "adapter_sha256": "e975ff4847fba125b210546ea9090d4466fabab22828dc108eb37b49ac3b8546",
+    "same_per_task_ttt": true,
+    "same_dfs": true,
+    "same_kgmon_selection": true
+  },
+  "fixed_panel": {
+    "manifest": "research/arc2_nabidnur_sft_confirmation16_eval/panel_manifest.json",
+    "tasks": 16,
+    "test_outputs": 18,
+    "challenge_sha256": "5bb7dcfc564958a435fda7067241d441f45fcd8a58ef3284f5b3c60d6506b192",
+    "solution_sha256": "53c0417fb35f19cfb42b2c0f09766481dff5717d33e1d0b25287b4e43f485522",
+    "pilot_task_overlap": 0,
+    "selection_uses_answers": false,
+    "selection": "deterministic test-matched weighted sample without replacement within single-output and multi-output strata"
+  },
+  "selector": {
+    "attempt_1": "frozen control attempt_1",
+    "attempt_2": "best adapter grid absent from the entire control candidate pool when control top-1 appears in at least 75% of view files",
+    "shape_guard": "adapter alternative must match the shape of control attempt_1 or attempt_2",
+    "distinctness_guard": true
+  },
+  "pilot_evidence": {
+    "eight_task_panel": "passed",
+    "control_score": 22.916666666666664,
+    "adapter_score": 35.41666666666667,
+    "gain": "31f7f899_0",
+    "losses": [],
+    "changed_outputs": 1,
+    "role": "mechanism discovery only"
+  },
+  "result": {
+    "control_score": 31.25,
+    "control_solved": 5,
+    "adapter_full_score": 31.25,
+    "adapter_full_gained": [
+      "800d221b_0",
+      "8f3a5a89_0"
+    ],
+    "adapter_full_lost": [
+      "6e453dd6_0",
+      "eee78d87_0"
+    ],
+    "confident_novelty_score": 37.5,
+    "confident_novelty_solved": 6,
+    "confident_novelty_gained": [
+      "8f3a5a89_0"
+    ],
+    "confident_novelty_lost": [],
+    "changed_outputs": 1,
+    "control_top1_support": 15,
+    "control_views": 16,
+    "decision": "promote_adapter_confirmation"
+  },
+  "promotion_gate": {
+    "minimum_exact_gain": 1,
+    "maximum_exact_loss": 0,
+    "attempt_1_unchanged": true,
+    "all_16_tasks_terminal": true,
+    "no_timeouts": true,
+    "valid_schema": true
+  },
+  "kill": "Reject the selector if it gains no exact output, loses any control solved output, changes attempt_1, times out, or misses a task.",
+  "external_action": "none"
+}

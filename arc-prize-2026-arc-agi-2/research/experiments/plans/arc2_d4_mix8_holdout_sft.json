@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_D4_MIX8_HOLDOUT_SFT",
+  "registered_at_utc": "2026-11-01T06:20:00Z",
+  "status": "pilot_rejected_no_promotion",
+  "hypothesis": "Keeping the same 760/240 task-disjoint split and eight D4 views per task, but independently drawing one of sixteen colour-permutation slots for each task and geometry, improves colour invariance and adds exact candidates beyond the fixed perm0 adapter.",
+  "mechanism": "The source corpus contains sixteen colour permutations for each D4 geometry. Mixing slots across tasks changes colour tokens without changing the underlying ARC program or spending extra inference views.",
+  "dataset": {
+    "path": "/root/arc2_artifacts/datasets/arc2_nabidnur_holdout760_d4_mix8/train.jsonl",
+    "sha256": "7f7d5d24a4ef0174e92218f6b25d6732adbce43396cc492454a5ae12fa402a59",
+    "bytes": 8367059,
+    "builder": "src/build_arc2_holdout_mixed_colour_subset.py",
+    "expected_rows": 6080,
+    "expected_tasks": 760,
+    "geometries": 8,
+    "permutation_slots": 16,
+    "selection": "sha256(task_id|geometry) modulo sixteen; answers never used",
+    "evaluation_task_overlap_max": 0,
+    "heldout_task_overlap_max": 0
+  },
+  "training": {
+    "start_checkpoint": "models/qwen3_4b_grids15_sft139",
+    "method": "completion-only LoRA",
+    "lora_rank": 256,
+    "lora_alpha": 32,
+    "learning_rate": 0.00003,
+    "max_steps": 2000,
+    "batch_size": 1,
+    "max_sequence_length": 8192,
+    "seed": 42,
+    "output": "/root/arc2_artifacts/models/arc2_nabidnur_holdout760_d4_mix8_steps2000_rank256",
+    "one_gpu_process": true
+  },
+  "training_result": {
+    "adapter_sha256": "047c880e32415d48ff718573b68a81a1af2288072f5c0cf2009c063d94e48b43",
+    "elapsed_seconds": 1040.406223773956,
+    "training_loss": 0.04715637384355068,
+    "adapter_bytes": 1057197744,
+    "adapter_tensor_count": 506,
+    "gpu_peak_memory_mb": 12142
+  },
+  "pilot_result": {
+    "control_score_percent": 22.916666666666664,
+    "raw_treatment_score_percent": 16.666666666666664,
+    "raw_losses": ["8e5c0c38_1"],
+    "strict_delta_points": 0.0,
+    "strict_gains": [],
+    "strict_losses": [],
+    "decision": "reject_before_24_or_32_task_confirmation"
+  },
+  "screen": {
+    "panel": "research/arc2_nabidnur_sft_confirmation24/panel_manifest.json",
+    "comparison": "same control and frozen base A+B pool; attempt_1 unchanged; adapter candidate may only fill attempt_2",
+    "primary_metric": "task-balanced exact pass@2",
+    "mde_outputs": 1,
+    "kill": [
+      "no exact gain outside the incumbent and fixed perm0 adapter",
+      "any incumbent exact output lost",
+      "any attempt_1 change",
+      "any missing task or timeout",
+      "adapter artifact signature or manifest mismatch"
+    ]
+  },
+  "confirmation": {
+    "panel": "research/arc2_adapter_tail_public16/panel_manifest.json",
+    "requirement": "at least one independent net-new exact output, zero known losses, all tasks terminal",
+    "external_action": "none"
+  },
+  "expected_value": {
+    "main_gain": "candidate generation rather than another selector threshold",
+    "cost": "one 2,000-step LoRA run plus one serial panel inference",
+    "risk": "mixed colour slots may make the adapter underfit; kill is strict and based on exact outputs"
+  }
+}

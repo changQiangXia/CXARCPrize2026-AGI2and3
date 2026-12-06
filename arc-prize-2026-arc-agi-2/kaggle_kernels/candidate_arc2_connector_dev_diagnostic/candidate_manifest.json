@@ -1,0 +1,36 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_connector_dev_diagnostic",
+  "claim_boundary": "This package changes only the non-rerun debug task list to make the connector expert observable in a short dev run.",
+  "construction_checks": {
+    "connector_attempt1_guard": true,
+    "default_dev_tasks_removed_from_starter": true,
+    "diagnostic_task_exact": true,
+    "production_connector_module_present": true
+  },
+  "created_at": "2026-11-02T05:08:49.252963+00:00",
+  "debug_tasks": [
+    "cbebaa4b"
+  ],
+  "diagnostic_only": true,
+  "files": {
+    "metadata": {
+      "bytes": 755,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_connector_dev_diagnostic/kernel-metadata.json",
+      "sha256": "5c98fd6d48ebb267a2a7b5999352f81dfe7284baa7244f8c2538c09d227f937b"
+    },
+    "notebook": {
+      "bytes": 941121,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_connector_dev_diagnostic/candidate_arc2_connector_dev_diagnostic.ipynb",
+      "sha256": "5d2edf25ea79e309c00adc441844448e1410d5b49cbc2f1fba542dc4ad956841"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-connector-dev-diagnostic",
+  "kernel_title": "ARC2 Connector Dev Diagnostic",
+  "production_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_connector",
+  "schema_version": 1
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T13:31:57Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_WOGUOAT_PIXEL_STRESS_SEED2",
+  "status": "kill_seed2_no_replication",
+  "hypothesis": "The hierarchical pixel guard plus Pass-A rank-2 fallback retains its stress-panel gain under a second pair of A/B TTT seeds.",
+  "input": {
+    "panel": "research/woguoat_pixel_stress_panel",
+    "source_tasks": [
+      "3dc255db",
+      "b5ca7ac4",
+      "7ed72f31",
+      "80a900e0"
+    ],
+    "transform_salt": "woguoat-pixel-confirm-v1"
+  },
+  "seeds": {
+    "A": {
+      "train": 101,
+      "lora": 1042,
+      "eval": 1002
+    },
+    "B": {
+      "train": 211,
+      "lora": 2042,
+      "eval": 2002
+    }
+  },
+  "control": "Global pooled score_kgmon selection.",
+  "treatment": "Hierarchical 10/12 then 3/4 pixel guard, followed by A/B top-1-agreement Pass-A rank-2 fallback when the guard duplicates an incumbent.",
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "budget_minutes": 90,
+    "network": false
+  },
+  "decision": {
+    "advance": "At least one exact gain and zero losses.",
+    "inconclusive": "No recoverable oracle exists in this seed's candidate pool.",
+    "kill": "Any loss, or a recoverable oracle with zero gains.",
+    "claim_boundary": "Local seed-robustness evidence only. It does not authorize dev."
+  },
+  "result": {
+    "recorded_at": "2026-10-31T14:16:51Z",
+    "control_score": 25.0,
+    "pixel_score": 25.0,
+    "recoverable": [
+      "tx17fafab979_0"
+    ],
+    "truth_rank_pass_a": 5,
+    "truth_rank_pass_b": null,
+    "gained": [],
+    "lost": [],
+    "decision": "kill_seed2_no_replication",
+    "reason": "The rank-2 fallback cannot reach a truth that exists only at Pass-A rank 5."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

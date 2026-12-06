@@ -1,0 +1,43 @@
+{
+  "arm": "routing_supervisor",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/epistemic_factorial/routing_supervisor",
+  "claim_boundary": "Local matched arms only. Signal audits and static readiness do not establish a hidden-score improvement.",
+  "created_at": "2026-10-25T06:33:36.696217+00:00",
+  "files": {
+    "click_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_click_effect_extratrees_v1.json",
+      "sha256": "bd39ca3b6ec8867dfec2f13bdcc395bab22f00e44a5f5b70d6d533b2eb7d9ea9"
+    },
+    "effect_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_counterfactual_effect_logistic_v1.json",
+      "sha256": "10d749cab9e82fafd27fc1720270d5c5ebb1e9da55c39f0532870acaab305040"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/epistemic_factorial/routing_supervisor/kernel-metadata.json",
+      "sha256": "d9c8ed140f1aab32c3d5053ce94ef8334b084fe59b501f149ff54166d77c9462"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/epistemic_factorial/routing_supervisor/candidate_duck_epistemic_arm_routing_supervisor.ipynb",
+      "sha256": "48d519a3d0f44d5f05576ffc2a57d85127389a9f8aee2154baeceb10ed4de041"
+    }
+  },
+  "matched_factors": {
+    "epistemic_bundle": "hierarchical_lookup+supervisor+world_model_verifier",
+    "frontier_evidence_runtime_stack": true,
+    "model_and_serving": "frozen"
+  },
+  "no_remote_dev_or_submission": true,
+  "source_full_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier_epistemic",
+  "switches": {
+    "ARC3_EPISTEMIC_CANDIDATES": "0",
+    "ARC3_EPISTEMIC_CLICK_MODEL": "0",
+    "ARC3_EPISTEMIC_CONTROLLER": "1",
+    "ARC3_EPISTEMIC_EFFECT_MODEL": "0",
+    "ARC3_EPISTEMIC_GOALS": "0",
+    "ARC3_EPISTEMIC_ROLES": "0",
+    "ARC3_EPISTEMIC_ROUTING": "1",
+    "ARC3_EPISTEMIC_SUPERVISOR": "1",
+    "ARC3_EPISTEMIC_WORLD_MODEL": "1"
+  },
+  "title": "Routing Supervisor"
+}

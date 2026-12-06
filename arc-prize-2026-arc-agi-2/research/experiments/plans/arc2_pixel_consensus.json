@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T08:44:28Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_PIXEL_CONSENSUS",
+  "status": "held_requires_independent_panel",
+  "hypothesis": "Complementary candidate generators make different small errors; pixelwise majority across their top-two outputs can reconstruct a correct grid without selecting any one low-ranked candidate directly.",
+  "mechanism": "Keep attempt 1 fixed. Use KGMon top two from each independent candidate source, retain candidates matching incumbent attempt 2 shape, take an unweighted pixelwise majority, and use the incumbent color on ties.",
+  "primary_rule": {
+    "top_k_per_source": 2,
+    "include_attempt2_in_majority": false,
+    "weighted": false
+  },
+  "supermajority_control": {
+    "required_votes": 3,
+    "source_count": 4,
+    "full_seed_public_delta": 2.5,
+    "full_seed_public_bootstrap": [
+      0.4166666666666667,
+      5.416666666666667
+    ],
+    "adaptive_ab_public_delta": 2.083333333333332,
+    "adaptive_ab_public_bootstrap": [
+      0.0,
+      5.0
+    ],
+    "status": "held_requires_transformed_panel"
+  },
+  "inputs": [
+    "current Astra-protected local submission",
+    "two independent NVARC public seed candidate archives",
+    "local adaptive Pass A and conditional Pass B candidates",
+    "public evaluation solutions for offline scoring only"
+  ],
+  "mde_points": 2.5,
+  "required_gates": {
+    "public": [
+      "canonical rule gains at least three outputs",
+      "no control output is lost",
+      "bootstrap lower confidence bound is above zero"
+    ],
+    "deployability": [
+      "the same rule is positive on adaptive Pass A plus conditional Pass B",
+      "a two-full-pass implementation fits the hidden rerun budget or a budgeted approximation is established"
+    ],
+    "transfer": [
+      "transformed panel contains at least one recoverable oracle",
+      "canonical rule gains on that panel without loss"
+    ]
+  },
+  "decision": {
+    "advance": "All public, deployability, and transformed-panel gates pass.",
+    "hold": "Public evidence is positive but an independent or budget gate is missing.",
+    "kill": "Canonical rule loses on a panel with recoverable oracle, or the deployable A+B approximation does not remain positive.",
+    "claim_boundary": "Pixel consensus was observed on public candidates before this confirmation plan; no hidden-score or dev authorization."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "control_notebook_sha256": "d009f9f4b23677521e784c92264f177b35e490d2fc3313975f61190291dbef57",
+  "created_at": "2026-10-30T11:20:47.664194+00:00",
+  "expert_modules": [
+    "arc2_d4_tools.py",
+    "candidate_solver.py",
+    "astra_bridge.py"
+  ],
+  "expert_notebook": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/kernels/evgendvorkin-boyko-nvarc/arc-2-2026-4-4-local-boyko-nvarc.ipynb",
+  "files": {
+    "metadata": {
+      "bytes": 751,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_astra_expert/kernel-metadata.json",
+      "sha256": "617abdd790a645b2a8bbbc1fd5f0ca64c2d1f735b2f94e3f499a9725773f9c2b"
+    },
+    "notebook": {
+      "bytes": 102917,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_astra_expert/candidate_arc2_astra_expert.ipynb",
+      "sha256": "258dfe56466fd9f6aa833cba8c5734fce6ee3a74a7568dc6e7bc8f44ca8fffdd"
+    },
+    "readme": {
+      "bytes": 422,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_astra_expert/README.md",
+      "sha256": "96322b1d512b70c062de12a3da22b8a1b0c9873901c96aac526eb39b5a0cf69e"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-nvarc-astra-expert-candidate",
+  "local_audit": "research/ARC2_ASTRA_LOCAL_AUDIT.json",
+  "local_delta_points": 0.8333333333333321,
+  "local_lost_outputs": [],
+  "schema_version": 1
+}

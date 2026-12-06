@@ -1,0 +1,55 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_summary_current_safe",
+  "claim_boundary": "De-adapted rescue candidate only. No remote dev or score exists.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-handoff-current",
+    "notebook_sha256": "d660e4d8f51252f57a550005ad42e3f945c7859398bc7ffc13737f49b9c23116"
+  },
+  "created_at": "2026-10-28T21:51:55.159979+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_summary_current_safe/kernel-metadata.json",
+      "sha256": "f5337fe2cddc788ad671379253d61e296fa492360d5edeb9e4544280bb45e07f"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_summary_current_safe/arc3_summary_current_safe.ipynb",
+      "sha256": "0586936636b1690765947aa885bd2417ad1c3466b74f90b96e89822699019709"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_summary_current_safe/README.md",
+      "sha256": "8aab0aa1f90e11454ac3a5179e33ad6a8212016a9636b5fc163b996e4673b39f"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-summary-current-safe",
+  "kernel_title": "ARC3 Memory V3 Summary Current Safe",
+  "preserved": {
+    "current_normalizer": true,
+    "dead_reasoning_stub": true,
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "handoff_summary_prompt": true,
+    "length_nudge": true,
+    "solved_memory_exact": true,
+    "startup_hardening": true,
+    "summary_boundaries": true,
+    "summary_replacement": true
+  },
+  "schema_version": 1,
+  "single_safety_change": {
+    "env": {
+      "ARC3_ADAPTIVE_CONTEXT_BUDGET": "0"
+    },
+    "name": "disable_adaptive_context_image_drain",
+    "reason": "The adaptive-floor package scored 0.00 online despite a six-win ten-game matched dev run."
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 677510
+  }
+}

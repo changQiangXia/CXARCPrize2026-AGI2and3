@@ -1,0 +1,50 @@
+{
+  "experiment_id": "H39-prompt-budget",
+  "registered_at_utc": "2026-10-26T09:58:00Z",
+  "completed_at_utc": "2026-10-26T10:05:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "d74cd0f80d765cc0c84c484cdaf033916e20d7143c4d9320a541973c34272a4e",
+  "control": "fact-first blind truncation under the fixed playbook budget",
+  "treatment": "plan-first bounded assembly with explicit fact drops and capped evidence refs",
+  "status": "locally_validated_remote_not_started",
+  "reproducer": {
+    "verified_facts": 6,
+    "max_prompt_chars": 900,
+    "old_plan_present": false,
+    "new_plan_present": true,
+    "new_footer_present": true,
+    "new_length_within_limit": true
+  },
+  "local_validation": {
+    "base_python_tests_passed": 500,
+    "isolated_python_tests_passed": 500,
+    "static_validation_passed": true,
+    "candidate_control_differing_cells": [
+      0,
+      30
+    ]
+  },
+  "telemetry": [
+    "playbook_fact_prompt_lines_rendered",
+    "playbook_fact_prompt_lines_dropped",
+    "playbook_fact_prompt_evidence_refs_omitted"
+  ],
+  "kill_criteria": [
+    "plan remains absent from a rendered playbook",
+    "footer preservation fails",
+    "rendered playbook exceeds the configured cap",
+    "durable or supported facts are dropped before lower-priority facts",
+    "prompt drops rise without a completed-level directional gain"
+  ],
+  "claim_boundary": "Deterministic prompt-integrity fix and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H39_PROMPT_BUDGET.md",
+    "analysis": "research/ARC3_PROMPT_BUDGET_ENHANCEMENT_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

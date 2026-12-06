@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-h57-public25-eval-1p",
+  "created_at_utc": "2026-10-28T19:40:00Z",
+  "created_utc": "2026-10-28T19:40:00Z",
+  "status": "evaluation_only_waiting_for_authorization",
+  "panel": "public_full",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-v1-public25-eval",
+      "version": 1,
+      "notebook_sha256": "b29d75af43e84a87001473b35fdbaed704acb120bfe3c755f7047a6eb4bb97ba",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-h57-public25-eval",
+      "version": 1,
+      "notebook_sha256": "cce8f2d9d7f1e452842cbba436b5bbd3fc2e6903af5cf95bde2aa0b4524796bf",
+      "run_dir": null
+    }
+  },
+  "evaluation_only": true,
+  "competition_submission_allowed": false,
+  "primary_metric": "paired mean official per-game score over public_full",
+  "mde": 1.0,
+  "expected_runtime_per_arm": "approximately 2.2 hours at 10 streams and 45 minutes per game",
+  "required_checks": [
+    "both notebooks admit exactly 25 public games",
+    "both arms use exactly 10 outer streams",
+    "both arms use one pass and 45 minutes per game",
+    "H57 source patch applies exactly once in treatment",
+    "output-limit zero-tool responses decrease",
+    "completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "no fatal startup, worker, timeout, or OOM regression",
+    "neither kernel is submitted to competition scoring"
+  ],
+  "kill_rule": "Reject evaluation of H57 if it loses public_full levels or wins, does not reduce repeated output-limit failures, or only changes score within the public noise band.",
+  "non_claims": [
+    "This is a one-pass public evaluation, not a hidden-score estimate.",
+    "Both kernels are evaluation-only and must never be submitted.",
+    "This plan does not authorize pushes or remote runs."
+  ]
+}

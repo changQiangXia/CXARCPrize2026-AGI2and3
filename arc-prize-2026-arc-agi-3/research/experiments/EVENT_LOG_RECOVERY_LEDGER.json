@@ -1,0 +1,39 @@
+{
+  "experiment_id": "H45-event-log-recovery",
+  "registered_at_utc": "2026-10-26T11:04:00Z",
+  "completed_at_utc": "2026-10-26T11:10:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "d609755264ffd62abf1efaf2424ce077c8ce92c19542bcbd6a0525b7fccacf5b",
+  "control": "every JSONL line is parsed without recovery",
+  "treatment": "backup and retain contiguous index-consistent event prefix",
+  "status": "locally_validated_remote_not_started",
+  "contract": {
+    "backup_before_repair": true,
+    "prefix_only_recovery": true,
+    "atomic_clean_rewrite": true,
+    "next_append_id_continuous": true
+  },
+  "local_validation": {
+    "base_python_tests_passed": 503,
+    "isolated_python_tests_passed": 503,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "a malformed line can still abort event loading",
+    "a non-prefix event survives while an earlier line is discarded",
+    "recovered evidence IDs duplicate or skip after the next append",
+    "recovery deletes the original log instead of retaining a backup",
+    "the evidence store changes under a happy-path load"
+  ],
+  "claim_boundary": "Deterministic event-log recovery fix and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H45_EVENT_LOG_RECOVERY.md",
+    "analysis": "research/ARC3_EVENT_LOG_RECOVERY_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

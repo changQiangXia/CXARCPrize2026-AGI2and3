@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-scoring-prompt-dev-1p",
+  "created_at_utc": "2026-10-28T19:23:00Z",
+  "created_utc": "2026-10-28T19:23:00Z",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+      "version": 1,
+      "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-scoring-prompt",
+      "version": 1,
+      "notebook_sha256": "7d18e97d490173ba2f22661980d251a26302aea8944a2b16374ff01aff032ac9",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "prompt status appears exactly once",
+    "completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "no fatal startup, worker, timeout, or OOM regression",
+    "no material no-tool-call or truncation increase",
+    "token-per-action inflation is not material",
+    "circuit breaker remains untriggered"
+  ],
+  "kill_rule": "Reject if the prompt loses a win, lowers completed levels, raises fatal or no-tool-call failures, materially increases tokens per action, or produces only a sub-noise score change.",
+  "non_claims": [
+    "The source result used a different model and one hidden run.",
+    "One matched dev pass cannot establish a prompt-level effect below harness noise.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

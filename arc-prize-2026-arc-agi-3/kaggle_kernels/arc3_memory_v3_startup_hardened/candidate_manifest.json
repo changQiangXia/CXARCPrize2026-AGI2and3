@@ -1,0 +1,78 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base": {
+    "franzen_source_sha256": "0c1680f6ea68fd4fa8ec6d92f6588be82a58f58cc1e0e94cb612aead74af5e6c",
+    "harness_patch_sha256": "07fd859e7ce7ad8ac8a2f8f726d862660c1be1abc97560a63b5985703ddf7f4f",
+    "kernel": "intoxicatinglips/arc3-franzen-memory-candidate",
+    "memory_module_sha256": "836d93c5f14fdfbbf24590068a0c4e1c40ae83e3f9b00d7869d64d006ccf9ba7",
+    "notebook_sha256": "7aec70b7e32ba81d1cd69c85f3facad8ab158676b79fe1e034f487aa4b7f0faf",
+    "public_score": 30.23,
+    "submission_ref": "57567132",
+    "version": 3
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_startup_hardened",
+  "change_contract": {
+    "allowed_original_cells_changed": [
+      5,
+      7,
+      14,
+      18,
+      23
+    ],
+    "disallowed_cells_changed": [],
+    "gameplay_policy_exact": true,
+    "original_cells_changed": [
+      5,
+      7,
+      14,
+      18,
+      23
+    ],
+    "policy_spans": [
+      "scheduler_env",
+      "setup_env"
+    ],
+    "solved_memory_exact": true,
+    "title_cell_added": true
+  },
+  "claim_boundary": "Original memory-v3 gameplay policy plus startup hardening only. No remote run or score exists for this exact hardened artifact.",
+  "created_at": "2026-10-28T17:02:47.584860+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_startup_hardened/kernel-metadata.json",
+      "sha256": "542e32b5f4c3a03b72e1bfb421142000dbb9e06ca63b7f732cb8dbc6f288b95e"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_startup_hardened/arc3_memory_v3_startup_hardened.ipynb",
+      "sha256": "fb16f76667f120f566e6419095739a24156989d22e465e7f68fd41721a73e5e1"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_startup_hardened/README.md",
+      "sha256": "cc6a62547bf94818dc890c1b9b0a670a284cf9a07330df2e0c8497771cf1e4a4"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-startup-hardened",
+  "kernel_title": "ARC3 Memory V3 Startup Hardened",
+  "schema_version": 1,
+  "startup_hardening": {
+    "analyzer_initial_grace_seconds": 3300,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:57e612b484cf3df5026ee4dcc3cb176974b22b2bc0937fb1e16132a8be4cb13c",
+    "game_list_attempts": 5,
+    "gateway_wait_seconds": 3600,
+    "keepalive_reset_seconds": 540,
+    "model_precache": "delay=0, threads=12, single start",
+    "server_startup_timeout_seconds": 3300,
+    "start_reset_attempts": 4,
+    "startup_preflight": true,
+    "warmup_reset_attempts": 3
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 615307
+  }
+}

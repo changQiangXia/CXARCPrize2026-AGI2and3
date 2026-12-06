@@ -1,0 +1,55 @@
+{
+  "created_utc": "2026-10-25T10:43:00Z",
+  "plan_id": "memory-attribution-4p",
+  "schema_version": 1,
+  "status": "local_ready_remote_not_started",
+  "shared": {
+    "panel": "stable_screen",
+    "target_passes_per_arm": 4,
+    "matrix": "kaggle_kernels/arc3_memory_attribution_arms",
+    "readiness": "research/ARC3_MEMORY_ATTRIBUTION_READINESS.json",
+    "experiment_card": "research/experiments/MEMORY_ATTRIBUTION_ARMS.md",
+    "stage0_gate": "src/arc3_memory_attribution_stage0_gate.py",
+    "result_gate": "src/arc3_memory_attribution_gate.py"
+  },
+  "execution_protocol": {
+    "stage0_passes_per_arm": 1,
+    "stage0_score_gate": false,
+    "stage1_total_passes_per_arm_if_stage0_passes": 4,
+    "reuse_stage0_pass": true
+  },
+  "arms": {
+    "control": {
+      "kernel_id": "intoxicatinglips/arc3-memory-attribution-off",
+      "memory": "0"
+    },
+    "memory_on": {
+      "kernel_id": "intoxicatinglips/arc3-memory-attribution-on",
+      "memory": "1"
+    }
+  },
+  "promotion_gate": {
+    "primary_score_margin": 1.0,
+    "positive_game_cluster_bootstrap_lower": true,
+    "no_level1_coverage_regression": true,
+    "no_game_loses_two_levels": true,
+    "control_memory_disabled": true,
+    "treatment_memory_enabled": true,
+    "treatment_level_records_min": 1,
+    "no_timeout_schema_or_artifact_regression": true
+  },
+  "stage0_opportunity": {
+    "source": "public Qwen3.6 Tufa 25x20 benchmark",
+    "lp85_level1_passes": "20/20",
+    "sb26_level1_passes": "20/20",
+    "stable_screen_probability_at_least_one_level1": 1.0
+  },
+  "local_validation": {
+    "per_arm_checks": "14/14",
+    "matrix_checks": "16/16",
+    "base_python_tests": "378/378",
+    "kaggle_python_tests": "378/378",
+    "remote_status": "not_started"
+  },
+  "claim_boundary": "Local preregistration only. No kernel push, remote dev, polling, submission, or score claim."
+}

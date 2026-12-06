@@ -1,0 +1,114 @@
+{
+  "created_utc": "2026-10-25T10:02:00Z",
+  "revised_utc": "2026-10-25T10:46:00Z",
+  "plan_id": "phase-guard-factorial-4p",
+  "schema_version": 1,
+  "status": "local_ready_remote_not_started",
+  "shared": {
+    "panel": "stable_screen",
+    "target_passes_per_arm": 4,
+    "matrix": "kaggle_kernels/arc3_phase_guard_arms",
+    "readiness": "research/ARC3_PHASE_GUARD_ARMS_READINESS.json",
+    "human_replay_audit": "research/ARC3_GT_REPLAY_AUDIT_20261025.md",
+    "human_context3_audit": "research/ARC3_GT_PHASE_GUARD_AUDIT_20261025.md",
+    "exact_hint_counterfactual": "research/ARC3_PHASE_HINT_COUNTERFACTUAL.json",
+    "result_gate": "src/arc3_phase_guard_gate.py"
+  },
+  "fixed": {
+    "ARC3_HYPOTHESIS_PROBE": "1",
+    "EXPOSE_RESET": "1",
+    "ARC3_HP_EARLY_FORK": "0",
+    "ARC3_PHASE_FAILURE_HINTS": "0",
+    "ARC3_IMMEDIATE_REPEAT_LATCH": "0",
+    "ARC3_FIRST_ACTION_GUARD": "0",
+    "ARC3_PHASE_FAILURE_HISTORY": "3",
+    "ARC3_PHASE_FAILURE_MAX_KEYS": "128"
+  },
+  "diagnostic_alternative": {
+    "key": "action_phase_4",
+    "status": "packaged_as_separate_diagnostic",
+    "candidate": "kaggle_kernels/arc3_phase_mod4_diagnostic",
+    "plan": "research/experiments/plans/phase_mod4_diagnostic_4p.json",
+    "readiness": "research/ARC3_PHASE_MOD4_DIAGNOSTIC_READINESS.json",
+    "model_failure_groups": 143,
+    "model_potential_actions": 394,
+    "model_later_success_conflicts": 1,
+    "human_failure_groups": 24,
+    "human_potential_actions": 25,
+    "human_later_success_conflicts": 0,
+    "paired_delta_vs_context3": {
+      "model_mean_rate_delta": 0.025931024684414918,
+      "model_rate_delta_lower": 0.010836698143873082,
+      "model_wins_ties_losses": "12/10/3",
+      "human_mean_rate_delta": 0.0007527170567816071,
+      "human_rate_delta_lower": 0.00014098071609017432,
+      "human_wins_ties_losses": "6/18/1"
+    },
+    "reason": "Higher cross-source coverage, but one sk48 phase-timed success requires a separate diagnostic before replacing context 3."
+  },
+  "arms": {
+    "probe_guard_off": {
+      "retry": "0",
+      "phase_guard": "0"
+    },
+    "probe_guard_on": {
+      "retry": "0",
+      "phase_guard": "1"
+    },
+    "retry_guard_off": {
+      "retry": "1",
+      "phase_guard": "0"
+    },
+    "retry_guard_on": {
+      "retry": "1",
+      "phase_guard": "1"
+    }
+  },
+  "comparisons": [
+    {
+      "control": "probe_guard_off",
+      "treatment": "probe_guard_on",
+      "question": "What is the isolated phase guard effect?"
+    },
+    {
+      "control": "retry_guard_off",
+      "treatment": "retry_guard_on",
+      "question": "Does phase guard add value after retry?"
+    },
+    {
+      "control": "probe_guard_off",
+      "treatment": "retry_guard_off",
+      "question": "Does retry reproduce its prior effect in the guard-control arm?"
+    },
+    {
+      "control": "probe_guard_on",
+      "treatment": "retry_guard_on",
+      "question": "Does retry remain useful after adding guard?"
+    }
+  ],
+  "promotion_gate": {
+    "primary_score_margin": 1.0,
+    "score_gate_required": true,
+    "completed_levels_are_supporting_only": true,
+    "no_game_loses_two_levels": true,
+    "no_level1_coverage_regression": true,
+    "positive_game_cluster_bootstrap_lower": true,
+    "phase_hints_must_remain_zero": true,
+    "phase_keys_bounded_to_128": true,
+    "retry_reset_acceptance_min": 0.95,
+    "immediate_repeat_latch_must_remain_zero": true,
+    "first_action_guard_must_remain_zero": true
+  },
+  "recovery_hint_precheck": {
+    "status": "rejected_as_default",
+    "checkpoints": 62,
+    "random_legal_effect_rate": 0.7723118279569893,
+    "inverse_direction_effect_rate": 0.7727272727272727,
+    "inverse_direction_minus_random_lower": -0.2777777777777778,
+    "other_direction_effect_rate": 0.7543859649122807,
+    "interact_switch_effect_rate": 0.5555555555555556,
+    "policies_beating_random": []
+  },
+  "kill_rule": "Reject if hints or unrelated guards activate, keys exceed 128, a successful override is repeatedly blocked, gain depends on one game/pass, level-1 coverage regresses, or score/artifact/timeout gates fail.",
+  "claim_boundary": "Local preregistration only. No kernel push, remote dev, submission, polling, or training."
+}

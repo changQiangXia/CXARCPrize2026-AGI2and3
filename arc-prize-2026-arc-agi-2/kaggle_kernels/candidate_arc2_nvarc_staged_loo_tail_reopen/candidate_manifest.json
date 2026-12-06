@@ -1,0 +1,61 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_rule_union",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_tail_reopen",
+  "claim_boundary": "Scheduler variant only; local tail and remote runtime evidence are required before promotion.",
+  "construction_checks": {
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "control_notebook_present": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "rule_modules_present": true,
+    "rule_overlay_attempt1_guard": true,
+    "rule_overlay_fails_open": true,
+    "rule_overlay_preserved": true,
+    "rule_union_imported_after_selection": true,
+    "scheduler_present": true,
+    "solver_enables_staged_defaults": true,
+    "stable_seed_present": true,
+    "staged_after_base_train": true,
+    "staged_condition_unconditional": true,
+    "starter_enables_staged_defaults": true,
+    "tail_default_enabled": true,
+    "tail_reopen_condition_exact": true
+  },
+  "created_at": "2026-11-02T00:38:16.043387+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 767,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_tail_reopen/kernel-metadata.json",
+      "sha256": "e12dd7edb9e7bc49476296e729940c8815b681cf6d77a860d01d051298cd139a"
+    },
+    "notebook": {
+      "bytes": 989134,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_tail_reopen/candidate_arc2_nvarc_staged_loo_tail_reopen.ipynb",
+      "sha256": "8de5b864f4a8778cedd9f29c9641446e06a90c8fd114b1fa6320b734ae567ab1"
+    },
+    "readme": {
+      "bytes": 294,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_tail_reopen/README.md",
+      "sha256": "a25f821c93b982d0adefc626d6df6487b0e473644f772e096ffb00fdf8be4df2"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-nvarc-staged-loo-tail-reopen",
+  "kernel_title": "ARC2 NVARC Staged LOO Tail Reopen",
+  "schema_version": 1,
+  "single_treatment": {
+    "name": "reopen_tails_for_high_multiplicity_outputs",
+    "rule_union": true,
+    "settled_requires": {
+      "c1": ">= 3*c2+2",
+      "n_unique": "<= 3"
+    },
+    "stable_seed": true,
+    "staged_loo": true
+  }
+}

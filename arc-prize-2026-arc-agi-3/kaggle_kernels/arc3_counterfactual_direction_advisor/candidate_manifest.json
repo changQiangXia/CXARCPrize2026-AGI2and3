@@ -1,0 +1,48 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_counterfactual_direction_advisor",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-click-guard",
+    "notebook_sha256": "4f0f63d39b6365de61ec36f253310e8645f76915cc454aaf98028f114c5ab8ee"
+  },
+  "created_at": "2026-10-30T10:43:38.075626+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 963,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_counterfactual_direction_advisor/kernel-metadata.json",
+      "sha256": "57e4cfd286aa027b045740108d849657ecfa46b52f41cbdad5734b5dc6c2d935"
+    },
+    "notebook": {
+      "bytes": 682529,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_counterfactual_direction_advisor/arc3_counterfactual_direction_advisor.ipynb",
+      "sha256": "4d9daa54233159010c9eaaf39b37d076f7952f00d452ea625da9681c881ba9f5"
+    },
+    "readme": {
+      "bytes": 514,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_counterfactual_direction_advisor/README.md",
+      "sha256": "0f5772758beca8f1d4b1a6043594b86e482561ba526db17f25a21c76a8941122"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-counterfactual-direction-advisor",
+  "kernel_title": "ARC3 Counterfactual Direction Advisor",
+  "schema_version": 1,
+  "single_treatment": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "fail_open": true,
+    "max_calls_per_game": 6,
+    "max_calls_per_level": 2,
+    "min_interval_seconds": 12.0,
+    "min_margin": 0.01,
+    "model_dataset": "intoxicatinglips/arc3-qwen-counterfactual-direction-v2",
+    "module_sha256": "e9ffd562f0519f50396484280dca62203aafb209f6a93048b040436ac8bbccf0",
+    "name": "counterfactual_top2_direction_advisor",
+    "read_only": true,
+    "top_k": 2,
+    "trigger": "observed_noop_or_visible_state_repeat"
+  }
+}

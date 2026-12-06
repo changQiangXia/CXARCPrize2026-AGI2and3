@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T09:59:30Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_SUPPORT_VERIFIER_RERANKER",
+  "status": "rejected_public_oof",
+  "hypothesis": "A low-capacity task-disjoint verifier over source candidates and deterministic pixel-synthesis candidates can select exact lower-rank repairs more reliably than fixed top-two 3/4 pixel supermajority.",
+  "motivation": {
+    "attempt1_wrong_outputs": 134,
+    "attempt1_wrong_with_ab_top4_oracle": 18,
+    "both_attempts_wrong_with_ab_top4_oracle": 11,
+    "frozen_top2_3of4_net_new_hits": 3,
+    "remaining_net_new_targets": 8
+  },
+  "candidate_universe": {
+    "source_candidates": "Pass A and Pass B KGMon top-6, deduplicated by exact grid",
+    "synthesized_candidates": [
+      "unweighted top-2 pixel majority",
+      "weighted top-4 pixel consensus",
+      "two-of-two pixel majority",
+      "three-of-four pixel supermajority",
+      "five-of-eight pixel supermajority"
+    ],
+    "incumbent_candidates": [
+      "attempt_1",
+      "attempt_2"
+    ],
+    "change_target": "attempt_2 only; attempt_1 remains fixed"
+  },
+  "features": [
+    "source ranks and reciprocal ranks",
+    "source score margins",
+    "exact-grid source coverage",
+    "top-1 and top-2 vote counts",
+    "pixel agreement with each source top-k",
+    "changed-pixel ratio from attempt_2",
+    "pixel distance from attempt_1",
+    "shape equality and normalized area",
+    "colour-histogram distance",
+    "connected-component count and compactness of the change mask",
+    "synthesis rule identity",
+    "incumbent-attempt identity flags"
+  ],
+  "validation": {
+    "model": "shallow HistGradientBoostingClassifier or L2 logistic baseline",
+    "folds": "ten independent salted task-disjoint five-fold partitions",
+    "selection": "pre-registered fixed probability threshold 0.5; threshold sensitivity may be reported diagnostically but cannot select the final arm",
+    "primary_mde_points": 2.5,
+    "required": [
+      "mean delta at least 2.5 points",
+      "every partition positive",
+      "zero known output losses on the oracle-bearing attempt-2-correct controls",
+      "replacement precision at least 10 percent",
+      "at least three net-new outputs retained",
+      "non-negative task bootstrap lower bound"
+    ]
+  },
+  "decision": {
+    "advance": "Only a fixed frozen selector that clears every validation gate may enter the separate screen-confirm stress panel.",
+    "kill": "Reject if gain depends on post-hoc threshold/top-k choice, if weak-tail losses appear, or if exact replacement precision remains below 10 percent.",
+    "claim_boundary": "This is a lower-rank selector experiment, not a dev request. Public task-disjoint OOF alone cannot authorize dev."
+  },
+  "compute": {
+    "gpu": false,
+    "training": "small CPU verifier only",
+    "parallel_training": false,
+    "network": false
+  },
+  "static_smoke": {
+    "recorded_at": "2026-10-31T10:02:00Z",
+    "candidate_rows": 989,
+    "positive_rows": 22,
+    "feature_count": 28,
+    "all_features_finite": true,
+    "univariate_feature_auc": {
+      "reciprocal_rank_b": 0.719,
+      "fraction_support_ge2": 0.710,
+      "score_delta_b": 0.693,
+      "rule_majority_top2": 0.675,
+      "rule_supermajority_top2": 0.672,
+      "exact_source_coverage": 0.654
+    },
+    "training_fits_started": true
+  },
+  "result": {
+    "recorded_at": "2026-10-31T11:04:00Z",
+    "repetitions": 10,
+    "mean_delta_points": 0.86111111111111,
+    "min_delta_points": 0.8333333333333321,
+    "max_delta_points": 1.1111111111111107,
+    "max_output_losses": 0,
+    "mean_replacement_precision": 0.21,
+    "min_gained_outputs": 1,
+    "decision": "rejected_public_oof",
+    "reason": "Positive and well localized, but below the pre-registered +2.5 MDE and three-net-new gate."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

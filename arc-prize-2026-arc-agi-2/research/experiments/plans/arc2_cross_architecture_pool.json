@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T08:10:50Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_CROSS_ARCHITECTURE_POOL",
+  "status": "held_no_dev_request",
+  "hypothesis": "Independent NVARC candidate passes contain correct outputs absent from the current Koushik-lineage two-attempt submission, and answer-free agreement across independent seed pools can promote a small subset without displacing an Astra-correct attempt.",
+  "mechanism": "Preserve attempt 1 and the current attempt 2 by default. Replace attempt 2 only when a candidate is absent from both incumbent attempts and is corroborated by an explicitly frozen cross-pool rule. Compare strict top-1 agreement, directional support, symmetric support, and top-2 consensus.",
+  "inputs": [
+    "research/submission_local_astra.json",
+    "kaggle_kernels/candidate_nvarc_adaptive/local_work/full_eval_passA",
+    "research/vendor/nvarc-harness/runs/s0/cands_seed0.tar",
+    "research/vendor/nvarc-harness/runs/s1/cands_seed1.tar",
+    "public 120-task evaluation solutions for offline scoring only"
+  ],
+  "compute": {
+    "gpu": false,
+    "training": false,
+    "kaggle_network": false,
+    "seconds_budget": 120
+  },
+  "mde_points": 2.5,
+  "required_gates": {
+    "coverage": [
+      "all 120 tasks and 172 outputs remain present",
+      "every selected output has exactly two valid attempts"
+    ],
+    "safety": [
+      "known Astra promotion 0934a4d8_0 is never overwritten",
+      "no candidate duplicates either incumbent attempt",
+      "task-bootstrap lower bound is above zero"
+    ],
+    "evidence": [
+      "the same directional support rule is net positive in both directions",
+      "at least one preference-free rule improves by the pre-registered 2.5-point MDE",
+      "changed-output precision is high enough to distinguish a selector from broad churn"
+    ]
+  },
+  "decision": {
+    "candidate": "No candidate is eligible for dev unless every required gate passes. The strictest no-loss rule remains the fallback control.",
+    "kill": "Reject as finalist if the headline relies on a tuned confidence threshold, if the bootstrap interval includes zero, or if most changed outputs are known errors.",
+    "claim_boundary": "Retrospective public-evaluation audit after exploratory inspection of cross-pool complementarity. Hidden-test transfer remains unproven."
+  },
+  "result": {
+    "recorded_at": "2026-10-31T08:10:50Z",
+    "base_score": 27.777777777777775,
+    "cross_pool_oracle_score": 41.666666666666664,
+    "cross_pool_oracle_gain_outputs": 23,
+    "strict_top1_agreement": {
+      "score": 28.194444444444443,
+      "delta_points": 0.41666666666666785,
+      "changed_outputs": 7,
+      "gained": [
+        "7ed72f31_0"
+      ],
+      "lost": []
+    },
+    "broad_symmetric_support": {
+      "score": 29.027777777777775,
+      "delta_points": 1.25,
+      "changed_outputs": 29,
+      "gained": [
+        "7ed72f31_0",
+        "800d221b_0"
+      ],
+      "lost": []
+    },
+    "best_no_loss_full_panel_rule": {
+      "name": "dual_top3_consensus_secondary_top2",
+      "score": 29.861111111111107,
+      "delta_points": 2.083333333333332,
+      "changed_outputs": 17,
+      "correct_replacements": 3,
+      "gained": [
+        "7ed72f31_0",
+        "800d221b_0",
+        "b5ca7ac4_0"
+      ],
+      "lost": [],
+      "bootstrap_95_ci_points": [
+        0.0,
+        5.0
+      ]
+    },
+    "nested_top_k_score": 29.027777777777775,
+    "nested_top_k_delta_points": 1.25,
+    "gates": {
+      "mde_points_reached": false,
+      "bootstrap_lower_bound_above_zero": false,
+      "task_disjoint_confirmation_passed": false
+    },
+    "artifact": "research/ARC2_CROSS_ARCHITECTURE_POOL_20261031.json"
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

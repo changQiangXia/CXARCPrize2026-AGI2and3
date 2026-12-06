@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_RESEED_ZERO_CANDIDATE_7",
+  "registered_at_utc": "2026-11-02T02:35:00Z",
+  "registered_at_utc_plus_8": "2026-11-02T10:35:00+08:00",
+  "claim": "A third independent TTT seed with wider search and twice the evaluation views produces at least one exact output on tasks for which both frozen NVARC seed pools have zero candidates.",
+  "panel_tasks": [
+    "271d71e2",
+    "446ef5d2",
+    "4e34c42c",
+    "5dbc8537",
+    "6e4f6532",
+    "cbebaa4b",
+    "f560132c"
+  ],
+  "panel_outputs": 12,
+  "selection_without_answers": "Intersection of outputs with zero candidate shards in both independent full-public NVARC seed pools.",
+  "treatment": {
+    "lora_seed": 911,
+    "train_aug_seed": 53,
+    "eval_aug_seed": 71,
+    "score_seed_offset": 23,
+    "n_train_aug": 8,
+    "n_eval_aug": 2,
+    "min_prob": 0.15,
+    "dfs_window_seconds_per_batch": 540,
+    "task_cap_seconds": 950,
+    "workers": 1
+  },
+  "control_boundary": "Both seed-0 and seed-1 full-public pools have zero candidates on every panel task, so any newly generated exact output is net-new and cannot displace an existing selected answer.",
+  "decision_rule": "Promote only if at least one output on at least one task is exact after labels are opened, every completed task has a valid terminal record, and no pre-existing candidate is required to be removed.",
+  "kill": "Reject if no exact output is generated, if the run exceeds 2.2 wall-clock hours, or if all selected tasks time out before producing candidates.",
+  "mde_task_count": 1,
+  "min_fold_wins": 1,
+  "cost_budget_hours": 2.2,
+  "frozen": true,
+  "remote_authorization": false
+}

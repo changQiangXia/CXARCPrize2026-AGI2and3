@@ -1,0 +1,62 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_diversity_astra",
+  "construction_checks": {
+    "adapter_bundle_digest_pinned": true,
+    "adapter_bundle_predecompressed_once": true,
+    "adapter_pass_matches_observed_a_seeds": true,
+    "adapter_platform_expansion_fallback": true,
+    "astra_attempt2_only": true,
+    "attempt1_pinned": true,
+    "base_global_weights_present": true,
+    "base_tail_preserved": true,
+    "cell_count_15": true,
+    "dev_panel_exercises_diversity": true,
+    "dev_setup_syntax_and_env_order": true,
+    "fail_open_adapter_load": true,
+    "pass_c_adapter_selected": true,
+    "residual_uncertainty_not_settled": true,
+    "selector_module_present": true
+  },
+  "control": {
+    "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/arc2_woguoat_triple_pass_exact/source.ipynb",
+    "public_score": 31.94,
+    "sha256": "97b69e53f6642f8f045380f40180773618c879b05dee7f4932822d06efcba3fb"
+  },
+  "created_at": "2026-11-02T11:23:29.366184+00:00",
+  "evidence": {
+    "eight_task_adapter_score": 35.41666666666667,
+    "eight_task_control_score": 22.916666666666664,
+    "eight_task_gained": [
+      "31f7f899_0"
+    ],
+    "eight_task_lost": [],
+    "independent_confirmation": "research/ARC2_ADAPTER_CONFIDENT_NOVELTY_EVAL16_20261101.json"
+  },
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_diversity_astra/kernel-metadata.json",
+      "sha256": "3c8ff2116d5b09b07704e17d8dc8d9cdb377d1e08ba9ef01d9bc1a5bc04b8cf8"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_adapter_diversity_astra/source.ipynb",
+      "sha256": "51835bf74436331babadfb8bf1840cb564ed14f17d0563985c25ed711c585dae"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-adapter-diversity-astra",
+  "kernel_title": "ARC2 Adapter Diversity Astra",
+  "schema_version": 1,
+  "treatment": {
+    "adapter_confident_contested_tail": true,
+    "adapter_dataset": "intoxicatinglips/arc2-nabidnur-sft-rot4-r256",
+    "astra_fail_open_attempt2_only": true,
+    "attempt1_frozen": true,
+    "base_main_pass": true,
+    "base_uncertain_tail_pass": true,
+    "confident_novelty_attempt2": true
+  }
+}

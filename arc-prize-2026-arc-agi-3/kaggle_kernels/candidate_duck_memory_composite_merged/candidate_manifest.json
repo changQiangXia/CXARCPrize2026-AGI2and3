@@ -1,0 +1,102 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "candidate_duck_memory_composite_nonregressive",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_composite_merged",
+  "claim_boundary": "Local merged candidate only. It has no matched run or score. No Kaggle action is authorized by this manifest.",
+  "created_at": "2026-10-25T14:50:47.813346+00:00",
+  "default_profile": "merged",
+  "difference_contract": {
+    "allowed_differences": [
+      "default ARC3_COMPOSITE_PROFILE literal: safe -> merged",
+      "title and identity text"
+    ],
+    "differing_cell_indices": [
+      0,
+      29
+    ],
+    "runtime_cells_identical": true,
+    "source_cells_compared": 44
+  },
+  "disabled": [
+    "learned effect model",
+    "learned click model",
+    "recovery hints"
+  ],
+  "fail_open": [
+    "optional activation failure continues on memory-v3 path",
+    "unexpected optional hook exception restores memory-v3 methods",
+    "runtime status persistence failure is telemetry-only"
+  ],
+  "files": {
+    "full_gate_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/composite_merged_nonregression_8p.json",
+      "sha256": "9efcd9ea02f7111aff5e9035f38d8205211c75c3fb478240a0bdb82582609320"
+    },
+    "merge_attribution_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/composite_merge_attribution_8p.json",
+      "sha256": "f654057352164f243d4eae42dc3391f855c9c61054862d86c0460b527c0059fc"
+    },
+    "merged_notebook_source_sha256": "bdc380015f21eb7d553f2383f389b4970524483444322916dfad304246377a58",
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_composite_merged/kernel-metadata.json",
+      "sha256": "4ed35840cd300d79766636c42894480958929d792bd331ac1e0087fb41a0c5cd"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_composite_merged/candidate_duck_memory_composite_merged.ipynb",
+      "sha256": "1c7a01612955104e732004fab461f8e1c492250d95d5baa7c80d495bc1296a55"
+    },
+    "safe_notebook_source_sha256": "183ea28812e26e2f0fd5a504d8ab8547b0ed8fe4d32567330a66cc3d3b5ced5b",
+    "stage0_gate": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_nonregressive_stage0_gate.py",
+      "sha256": "e647ae5d680c12349bd9a7f46ffa58b4bfc16d054766451a6c8ecfe2e5e7cdb4"
+    },
+    "stage0_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/composite_merged_stage0.json",
+      "sha256": "4fcf1c54b4986e5f013eb7fcd0601e8597a8c17dbd559a105461f5cedc488d02"
+    },
+    "v3_control_readiness": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_NONREGRESSIVE_V3_CONTROL_READINESS.json",
+      "sha256": "e3987e867c1bba3a39a3d967529cb834e280f88bd020ffca6d8663b09b40e3bb"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-nonregressive-memory-composite-merged",
+  "kernel_title": "ARC3 Nonregressive Memory Composite Merged",
+  "merge_sources": [
+    "candidate_duck_memory_composite_nonregressive:safe",
+    "candidate_duck_memory_composite_top3_phase_goal_epistemic_lean"
+  ],
+  "merged_aggressive_layers": [
+    "level-1 early fork",
+    "prediction-checked queues",
+    "deterministic epistemic tools",
+    "advisory goal-predicate verifier"
+  ],
+  "noninferiority_protocol": {
+    "control_kernel": "intoxicatinglips/arc3-nonregressive-v3-control",
+    "full_gate_plan": "research/experiments/plans/composite_merged_nonregression_8p.json",
+    "merge_attribution_plan": "research/experiments/plans/composite_merge_attribution_8p.json",
+    "noninferiority_evaluated": false,
+    "noninferiority_passed": null,
+    "stage0_gate": "src/arc3_nonregressive_stage0_gate.py",
+    "stage0_plan": "research/experiments/plans/composite_merged_stage0.json",
+    "status": "ready_waiting_for_authorization"
+  },
+  "retained_safe_controls": [
+    "success-UCB top3 with frequency-mass gate",
+    "staged one-shot retry at 120 with 170 fallback",
+    "Beta-Bernoulli phase failure guard",
+    "optional-tool risk control",
+    "episodic evidence",
+    "reversible runtime postprocess"
+  ],
+  "schema_version": 1,
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 620669
+  }
+}

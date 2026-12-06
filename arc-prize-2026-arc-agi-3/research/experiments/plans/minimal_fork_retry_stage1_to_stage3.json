@@ -1,0 +1,229 @@
+{
+  "created_utc": "2026-10-25T09:07:15Z",
+  "remote_authorization_required": true,
+  "schema_version": 1,
+  "plan_id": "minimal-fork-retry-stage1-to-stage3",
+  "revised_utc": "2026-10-25T10:07:30Z",
+  "status": "local_ready_remote_not_started",
+  "shared": {
+    "base_public_score": 30.23,
+    "candidate": "kaggle_kernels/candidate_duck_memory_fork_retry_minimal",
+    "matrix": "kaggle_kernels/arc3_minimal_fork_retry_arms",
+    "matrix_readiness": "research/ARC3_MINIMAL_FORK_RETRY_ARMS_READINESS.json",
+    "power_audit": "research/ARC3_MATCHED_ARM_POWER_AUDIT_20261025.md",
+    "early_fork_audit": "research/ARC3_EARLY_FORK_OPERATOR_AUDIT.md",
+    "state_alignment_audit": "research/ARC3_STATE_ALIGNMENT_AUDIT_20261025.md",
+    "exact_conditional_retry_audit": "research/ARC3_EXACT_CONDITIONAL_RETRY_AUDIT_20261025.md",
+    "result_gate": "src/arc3_minimal_arm_gate.py",
+    "human_replay_audit": "research/ARC3_GT_REPLAY_AUDIT_20261025.md",
+    "gt_action_effect_audit": "research/ARC3_GT_ACTION_EFFECT_AUDIT_20261025.md",
+    "panel": "stable_screen",
+    "target_passes_per_arm": 4,
+    "primary_metric": "paired mean RHAE",
+    "secondary_metrics": [
+      "net completed levels",
+      "level-1 coverage",
+      "actions and generated tokens per completed level",
+      "fork trigger count and action acceptance",
+      "early-fork contradiction retry count",
+      "level-1 retry trigger count",
+      "RESET acceptance",
+      "post-reset level-1 completion",
+      "successful levels incorrectly reset",
+      "timeout, schema, first-action, scheduler, and artifact status"
+    ],
+    "fixed_surfaces": {
+      "model": true,
+      "serving_stack": true,
+      "games_and_order": true,
+      "passes": true,
+      "scheduler": true,
+      "solved_level_memory": true,
+      "time_budget": true,
+      "fork_actions": 8,
+      "retry_actions": 140
+    }
+  },
+  "stages": {
+    "stage1": {
+      "arms": [
+        "memory_control",
+        "probe_reset_control",
+        "retry_only"
+      ],
+      "comparisons": [
+        {
+          "control": "memory_control",
+          "treatment": "probe_reset_control",
+          "question": "What do the H14 wrapper and RESET exposure change?"
+        },
+        {
+          "control": "probe_reset_control",
+          "treatment": "retry_only",
+          "question": "What does the reachable level-1 retry incrementally add?"
+        },
+        {
+          "control": "memory_control",
+          "treatment": "retry_only",
+          "question": "What is the retry-first candidate effect versus the scored memory base?"
+        }
+      ],
+      "advance_rule": "Advance only if retry_only beats probe_reset_control by at least the configured +1.0 promotion margin with a positive game-cluster bootstrap lower bound, without failing a safety gate.",
+      "promotion_margin": {
+        "mean_rhae_delta_min": 1.0,
+        "score_gate_required": true,
+        "completed_level_support_delta_min": 2,
+        "completed_levels_cannot_bypass_score_gate": true,
+        "not_an_80pct_power_mde": true,
+        "estimated_same_code_false_positive_stable_screen_4p": 0.0242,
+        "estimated_power_at_true_plus_1_stable_screen_4p": 0.481,
+        "estimated_power_at_true_plus_2_stable_screen_4p": 0.8362,
+        "estimated_level_gate_false_positive_stable_screen_4p": 0.0456,
+        "estimated_score_or_level_false_positive_stable_screen_4p": 0.0578
+      },
+      "early_fork_precheck": {
+        "status": "screening_hypothesis_not_promoted",
+        "level1_exact_checkpoint_mcnemar_p": 0.0625,
+        "level1_exact_game_sign_test_p": 0.0625,
+        "pass0_completion_risk_difference": -0.1111111111111111,
+        "pass0_completion_fisher_exact_p": 0.9999999999999999,
+        "pass0_score_delta_bootstrap_crosses_zero": true,
+        "state_alignment_replay_valid": true,
+        "success_failure_divergence_within_8_rate": 0.9829931972789115,
+        "failure_later_tries_winning_action_type_rate": 0.9974489795918368,
+        "exact_state_winner_action_unanimous_macro_rate": 0.10297619047619047,
+        "exact_state_failure_action_also_winning_macro_rate": 0.6380357142857143,
+        "context4_pair_winner_action_unanimous_macro_rate": 0.3887230959937036,
+        "context4_pair_failure_action_also_winning_macro_rate": 0.4301361573475544,
+        "context4_repeat_contexts": 906,
+        "strict_state_preference_pairs": 68,
+        "strict_context4_preference_pairs": 104,
+        "strict_context4_preference_games": 10,
+        "permission_to_start_preference_finetuning": false,
+        "permission_to_add_more_early_forks": false
+      },
+      "retry_precheck": {
+        "status": "unconditional_140_retained",
+        "exact_replay_runs": 500,
+        "triggerable_runs": 131,
+        "score_proxy_delta": 0.15696346160793173,
+        "score_proxy_lower": 0.07327451632003067,
+        "late_success_exposures": 4,
+        "conditional_gates_beating_unconditional": [],
+        "conditional_gates_reducing_late_risk_with_positive_lower": [],
+        "conditional_gate_enabled": false
+      },
+      "human_replay_precheck": {
+        "dataset": "Kaggle GT Replays v1 fallback",
+        "license": "CC BY 4.0",
+        "independent_replay_count": false,
+        "sessions": 25,
+        "attempts": 150,
+        "resets": 125,
+        "zero_level_resets": 32,
+        "zero_level_resets_before_140": 31,
+        "zero_level_reset_action_median": 20.0,
+        "zero_level_reset_action_p90": 67.1,
+        "supports_universal_140_threshold": false,
+        "use_for_policy_training": false,
+        "noop_hud_opportunities": 992,
+        "exact_repeat_rate": 0.1935483870967742,
+        "exact_repeat_next_effective_rate": 0.07291666666666667,
+        "changed_exact_next_effective_rate": 0.69,
+        "supports_immediate_repeat_behavioral_signal": true,
+        "validates_context3_phase_guard": false,
+        "context3_human_failure_groups": 4,
+        "context3_human_potential_redundant_actions": 6,
+        "context3_human_conflict_rate": 0.0,
+        "context3_human_potential_action_rate": 0.0004089700770226978
+      },
+      "action_effect_precheck": {
+        "status": "rejected_as_ranker",
+        "roc_auc": 0.5039324642574298,
+        "average_precision": 0.013816610710182062,
+        "prevalence_average_precision": 0.008996728462377318,
+        "positive_rows": 132,
+        "top1_positive_hits": 1,
+        "use_as_progress_ranker": false
+      }
+    },
+    "stage2": {
+      "fixed": {
+        "ARC3_HYPOTHESIS_PROBE": "1",
+        "EXPOSE_RESET": "1"
+      },
+      "arms": [
+        "probe_reset_control",
+        "fork_only",
+        "retry_only",
+        "combined_stack"
+      ],
+      "comparisons": [
+        {
+          "control": "probe_reset_control",
+          "treatment": "fork_only",
+          "question": "What is the isolated early-fork effect?"
+        },
+        {
+          "control": "probe_reset_control",
+          "treatment": "retry_only",
+          "question": "What is the isolated level-1 retry effect?"
+        },
+        {
+          "control": "probe_reset_control",
+          "treatment": "combined_stack",
+          "question": "What is the combined effect?"
+        },
+        {
+          "control": "fork_only",
+          "treatment": "combined_stack",
+          "question": "Does retry add anything after fork?"
+        },
+        {
+          "control": "retry_only",
+          "treatment": "combined_stack",
+          "question": "Does fork add anything after retry?"
+        }
+      ],
+      "execution_rule": "Run only after Stage 1 survives. Do not change model, games, passes, scheduler, memory, or time budget between Stage 1 and Stage 2."
+    },
+    "stage3": {
+      "status": "conditional_after_stage2",
+      "target_passes_per_arm": 8,
+      "arms": [
+        "probe_reset_control",
+        "retry_only",
+        "combined_stack"
+      ],
+      "finalist_rule": "If retry_only passes Stage 2, compare it with combined_stack at eight passes. Select combined_stack only if it has a positive paired score delta against retry_only and clears the same safety gates; otherwise retain retry_only.",
+      "comparisons": [
+        {
+          "control": "probe_reset_control",
+          "treatment": "retry_only",
+          "question": "Does the retry-first finalist survive eight-pass confirmation?"
+        },
+        {
+          "control": "retry_only",
+          "treatment": "combined_stack",
+          "question": "Does the fork add a positive score delta after retry?"
+        }
+      ],
+      "execution_rule": "Run only after Stage 2 produces a serious finalist. Do not change panel, model, serving, scheduler, memory, or time budget. Use the same fixed stable_screen panel."
+    }
+  },
+  "promotion_gate": {
+    "mean_rhae_delta_min": 1.0,
+    "score_gate_required": true,
+    "completed_level_support_delta_min": 2,
+    "completed_levels_cannot_bypass_score_gate": true,
+    "max_levels_lost_by_one_game": 1,
+    "requires_no_level1_coverage_regression": true,
+    "requires_positive_game_cluster_bootstrap_lower": true,
+    "requires_no_timeout_or_artifact_regression": true,
+    "requires_retry_acceptance_min": 0.95,
+    "requires_no_successful_level_reset": true
+  },
+  "near_miss_policy": "A near miss does not authorize lowering the +1.0 margin, changing passes, or entering Stage 2. Any confirmation run must be registered separately before execution with its own panel, passes, and decision rule.",
+  "kill_rule": "Reject the relevant treatment if the probe/exposure control explains the gain, a condition or threshold changes after observing remote results, gain depends on one game or pass, level-1 coverage regresses, a successful level is reset, retry repeats or occurs above level 1, RESET acceptance is below 95%, or timeout/schema/first-action/scheduler/artifact behavior regresses.",
+  "claim_boundary": "Pre-registered local plan only. No arm has been pushed, run remotely, polled, or submitted."
+}

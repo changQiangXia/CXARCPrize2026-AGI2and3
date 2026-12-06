@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_HALFCOST_TRIPLE_PASS",
+  "registered_at_utc": "2026-11-01T06:42:00Z",
+  "status": "public_source_ready_gpu_run_pending",
+  "source": {
+    "kernel": "sushanthtiruvaipati/arc-agi-2-triple-pass-nvarc-sota-35-9-lb",
+    "extracted_workdir": "/root/arc2_artifacts/public_kernel_sushanth/work_public",
+    "public_config": {
+      "train_aug": 8,
+      "eval_aug": 1,
+      "passes": ["A", "B", "C"]
+    }
+  },
+  "local_run": {
+    "panel": "research/arc2_adapter_tail_public16",
+    "workers": 1,
+    "passes": ["A", "B"],
+    "seeds": {
+      "A": {"train": 1, "lora": 42, "eval": 2},
+      "B": {"train": 17, "lora": 137, "eval": 29}
+    },
+    "attempt_1": "byte-frozen from the frozen control",
+    "attempt_2": "selected by the public decoder with a conservative structural gate",
+    "no_parallel_gpu": true
+  },
+  "promotion_gate": {
+    "minimum_exact_gain": 1,
+    "maximum_known_losses": 0,
+    "attempt_1_changes": 0,
+    "all_tasks_terminal": true,
+    "no_timeout": true
+  },
+  "kill": [
+    "no exact gain outside the full-cost control",
+    "any known output loss",
+    "any attempt-1 change",
+    "missing task coverage or timeout"
+  ],
+  "external_action": "none"
+}

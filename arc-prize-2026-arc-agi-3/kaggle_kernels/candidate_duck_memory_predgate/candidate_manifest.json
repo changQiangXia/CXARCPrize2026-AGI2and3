@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-10-23T18:31:49.624207+00:00",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_predgate",
+  "base_candidate": "candidate_duck_memory",
+  "mechanism": "solved-level memory + prediction-gated action",
+  "control_switch": "ARC3_PREDICTION_GATE=0",
+  "candidate_switch": "ARC3_PREDICTION_GATE=1",
+  "status_artifact": "/kaggle/working/prediction_gate_status.json",
+  "metrics_artifact": "/kaggle/working/prediction_gate_metrics.json",
+  "self_test_artifact": "/kaggle/working/prediction_gate_self_test.json",
+  "claim_vocabulary": [
+    "noop",
+    "change",
+    "cell X,Y=V",
+    "move X,Y DX,DY",
+    "vanish X,Y",
+    "region X0:X1,Y0:Y1",
+    "level+1",
+    "win"
+  ],
+  "files": {
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_predgate/candidate_duck_memory_predgate.ipynb",
+      "sha256": "c8e3d077c589b3adf65c4f515055448b0ddaed20db99158290dc65534b4a1966"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_predgate/kernel-metadata.json",
+      "sha256": "54cfeebc81c7841cd44a69344fe05d1c60ee3952d24782fb9f07ed2cddca4ee2"
+    },
+    "prediction_gate_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_prediction_gate.py",
+      "sha256": "463591183e7066bb67f8855a5f7be30a38f2d830af2e8c301dceb8f43444907d"
+    }
+  }
+}

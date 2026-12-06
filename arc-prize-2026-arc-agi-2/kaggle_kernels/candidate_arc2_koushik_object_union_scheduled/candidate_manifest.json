@@ -1,0 +1,56 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_stable_seed",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_scheduled",
+  "claim_boundary": "Ordering changes coverage under a fixed wall-clock budget; no score is claimed without hidden-runtime evidence.",
+  "construction_checks": {
+    "astra_present": true,
+    "attempt1_guard_present": true,
+    "cost_order_present": true,
+    "exact_rule_union_present": true,
+    "no_python_hash_seed": true,
+    "no_task_id_dispatch": true,
+    "nonrerun_dev_guards_preserved": true,
+    "rule_skip_present": true,
+    "rule_skip_preserved": true,
+    "stable_seed_defined_once": true,
+    "stable_seed_used_once": true,
+    "structural_v23_present": true,
+    "task_id_order_removed": true,
+    "zlib_import_present": true
+  },
+  "created_at": "2026-11-02T02:14:08.316508+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 773,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_scheduled/kernel-metadata.json",
+      "sha256": "3e4353063e981ce57520ee2cb068aa033cc4ad49bffe77173caacf763060aaa2"
+    },
+    "notebook": {
+      "bytes": 923668,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_scheduled/candidate_arc2_koushik_object_union_scheduled.ipynb",
+      "sha256": "cbd5010ec0edb62d16876f0b370baf105e19e9b24b4ed521dbf3bd38875333ab"
+    },
+    "readme": {
+      "bytes": 284,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_object_union_scheduled/README.md",
+      "sha256": "176d56b4e2aff4df39fd770ecbdad67655284512a5575edc7c248cf2f50d9169"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-object-union-scheduled",
+  "kernel_title": "ARC2 Koushik Object Union Scheduled",
+  "schema_version": 1,
+  "single_treatment": {
+    "astra_unchanged": true,
+    "model_unchanged": true,
+    "name": "deterministic_visible_area_cheap_first",
+    "rule_skip_unchanged": true,
+    "rule_union_unchanged": true,
+    "stable_scoring_seed_unchanged": true,
+    "ttt_unchanged": true
+  }
+}

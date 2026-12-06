@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T14:55:00Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_SIMPLE_PROGRAM_TEST_PANEL",
+  "status": "reject_simple_program_hybrid",
+  "question": "Does the demonstration-complete simple-program portfolio add at least one output over the exact Qwen control on tasks where it has nonzero coverage in the provided test challenge set?",
+  "tasks": [
+    "0d3d703e",
+    "1cf80156",
+    "1f85a75f",
+    "3c9b0459"
+  ],
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "budget_minutes": 45,
+    "network": false
+  },
+  "primary_metric": "task units on the four-task panel",
+  "mde": "at least one net new output",
+  "kill_rule": "Any expert prediction mismatch, output loss, malformed grid, timeout, or zero incremental gain.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "result": {
+    "recorded_at": "2026-10-31T15:00:30Z",
+    "panel_1_tasks": [
+      "0d3d703e",
+      "1cf80156",
+      "1f85a75f",
+      "3c9b0459"
+    ],
+    "panel_1_control_task_units": 4.0,
+    "panel_1_expert_task_units": 4.0,
+    "panel_2_tasks": [
+      "1e0a9b12",
+      "3906de3d"
+    ],
+    "panel_2_control_task_units": 2.0,
+    "panel_2_expert_task_units": 2.0,
+    "combined_incremental_gain": 0.0,
+    "expert_predictions_exact": true,
+    "losses": [],
+    "decision": "reject_simple_program_hybrid",
+    "reason": "The exact Qwen control already solved all six tasks where the simple-program portfolio had coverage, so the portfolio added no incremental output."
+  }
+}

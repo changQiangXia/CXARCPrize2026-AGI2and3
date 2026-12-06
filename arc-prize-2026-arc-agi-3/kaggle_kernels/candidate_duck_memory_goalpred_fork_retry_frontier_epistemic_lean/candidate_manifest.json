@@ -1,0 +1,85 @@
+{
+  "base_candidate": "candidate_duck_memory_fork_retry_frontier_epistemic_lean",
+  "base_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_goalpred_fork_retry_frontier_epistemic_lean",
+  "created_at": "2026-10-25T14:24:56.568976+00:00",
+  "default_switches": {
+    "ARC3_EPISTEMIC_CANDIDATES": "1",
+    "ARC3_EPISTEMIC_CLICK_MODEL": "0",
+    "ARC3_EPISTEMIC_CONTROLLER": "1",
+    "ARC3_EPISTEMIC_EFFECT_MODEL": "0",
+    "ARC3_EPISTEMIC_GOALS": "1",
+    "ARC3_EPISTEMIC_ROLES": "1",
+    "ARC3_EPISTEMIC_ROUTING": "1",
+    "ARC3_EPISTEMIC_SUPERVISOR": "1",
+    "ARC3_EPISTEMIC_WORLD_MODEL": "1",
+    "ARC3_GOAL_PREDICATE_VERIFIER": "1",
+    "ARC3_SOLVED_LEVEL_MEMORY": "1"
+  },
+  "files": {
+    "click_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_click_effect_extratrees_v1.json",
+      "sha256": "bd39ca3b6ec8867dfec2f13bdcc395bab22f00e44a5f5b70d6d533b2eb7d9ea9"
+    },
+    "effect_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_counterfactual_effect_logistic_v1.json",
+      "sha256": "10d749cab9e82fafd27fc1720270d5c5ebb1e9da55c39f0532870acaab305040"
+    },
+    "epistemic_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_epistemic_controller.py",
+      "sha256": "0b831049a5efd701f117b20f99893d2c5e9896799ae22ffe2fa154ae43d42b77"
+    },
+    "goal_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_goal_predicate_verifier.py",
+      "sha256": "73e408f161091b35a1859e569da9a48e3b01a0dcbdb26fa138c68ade32ed7257"
+    },
+    "harness_patch": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/dprime_harness_changes.patch",
+      "sha256": "357fefa93f0cc3c17c8f6117eeab3fab37624e791185e68c8e23c285bd63ef6e"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_goalpred_fork_retry_frontier_epistemic_lean/kernel-metadata.json",
+      "sha256": "f7463857ad724775d02a6afae530e198a3d8a3a31c33ff5863a12df2e693e270"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_goalpred_fork_retry_frontier_epistemic_lean/candidate_duck_memory_fork_retry_frontier_epistemic.ipynb",
+      "sha256": "5387581348e4fd7154ee39d6767c5a0af116ac5d0370e35f669258f3ee683ce3"
+    },
+    "runtime_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_runtime_postprocess.py",
+      "sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a"
+    }
+  },
+  "gates": {
+    "advisory_only": true,
+    "direct_action_call_blocked_during_evaluation": true,
+    "large_bootstrap_uses_temp_script": true,
+    "learned_priors_not_default": true,
+    "matched_control": "ARC3_GOAL_PREDICATE_VERIFIER=0",
+    "no_kaggle_polling": true,
+    "no_remote_dev_or_submission": true,
+    "prediction_queue_remains_authoritative": true
+  },
+  "goal_predicate_contract": {
+    "actions_blocked_during_evaluation": true,
+    "call": "goal_fn(frame, history) -> bool",
+    "claim": "observed_history_evidence_not_hidden_rule_proof",
+    "evaluates_current_frame": true,
+    "minimum_boundaries": 2,
+    "minimum_negatives": 10,
+    "planning_scope": "game_history_cross_level",
+    "reports_earliest_counterexample": true,
+    "requires_current_scope_match": true,
+    "single_level_scope": "diagnostic_only"
+  },
+  "mechanism": [
+    "all deterministic frontier evidence and runtime layers",
+    "functional object roles and competing goal hypotheses",
+    "hierarchical effect lookup and deterministic scene routing",
+    "bounded candidate generation and advisory supervisor",
+    "observed-history world-model replay verifier",
+    "learned effect and click priors embedded but disabled",
+    "model-authored goal predicate verified against observed boundaries"
+  ],
+  "single_variable": true
+}

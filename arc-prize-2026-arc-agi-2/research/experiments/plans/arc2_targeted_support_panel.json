@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T08:42:14Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_TARGETED_SUPPORT_PANEL",
+  "status": "running_local",
+  "hypothesis": "Pixel consensus and directional support remain useful on transformed tasks that had a real cross-seed oracle gap in the original panel, rather than tasks where one run already solved the output in its top two.",
+  "selection": {
+    "rule": "Choose evaluation tasks with at least one known cross-pool oracle gain in the original public candidate archives, then transform them before running the model.",
+    "source_tasks": [
+      "7ed72f31",
+      "800d221b",
+      "80a900e0",
+      "8e5c0c38"
+    ],
+    "outputs": 6,
+    "bias_note": "This is a targeted mechanism panel, not an unbiased score estimate."
+  },
+  "secondary_mechanism": {
+    "name": "top2_pixel_consensus",
+    "rule": "Same frozen rule as ARC2_PIXEL_CONSENSUS: top-two KGMon candidates from each independent seed, unweighted pixel majority, incumbent pixel on ties, attempt 1 fixed."
+  },
+  "tertiary_mechanism": {
+    "name": "three_of_four_pixel_supermajority",
+    "registered_at": "2026-10-31T08:52:51Z",
+    "rule": "Take top-two KGMon candidates from each independent seed and change a pixel only when at least three candidates support the same alternative color; otherwise retain the incumbent attempt 2 pixel.",
+    "public_motivation": "Full-seed +2.500 with 53 changes and adaptive A+B +2.083 with 33 changes; both had zero public losses, but the A+B bootstrap lower bound remained zero.",
+    "advance": "With a recoverable oracle, supermajority loses no output versus the X control and gains at least one output.",
+    "kill": "A recoverable supermajority opportunity exists and the frozen three-of-four rule loses or gains nothing."
+  },
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "budget_minutes_per_seed": 90,
+    "network": false
+  },
+  "decision": {
+    "advance": "At least one recoverable oracle exists, pixel consensus loses no output versus the seed-X control, and it gains at least one output.",
+    "inconclusive": "No recoverable oracle exists; the selector has no possible task-level gain and the panel must not kill the mechanism.",
+    "kill": "A recoverable oracle exists and the frozen rule still loses or gains nothing.",
+    "claim_boundary": "Targeted transformed mechanism test; no dev or hidden-score claim."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

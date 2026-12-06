@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_EXACT_RULE_QWEN_PANEL",
+  "registered_at": "2026-10-31T23:42:00Z",
+  "purpose": "Measure the real overlap between Qwen attempts and demonstration-exact rules on a small, hidden-test-size-matched panel.",
+  "panel": {
+    "tasks": [
+      "3c9b0459",
+      "3aa6fb7a",
+      "0ca9ddb6",
+      "11852cab",
+      "05f2a901",
+      "1cf80156",
+      "41e4d17e",
+      "0b148d64"
+    ],
+    "outputs": 8,
+    "eligibility": "single-output public-training task with one unambiguous exact-rule prediction",
+    "selection_without_qwen_results": "Manual four-bin size stratification plus rule-family diversity; no Qwen score or correctness was consulted before registration.",
+    "area_bins": {
+      "small": [9, 49],
+      "lower_medium": [81, 100],
+      "upper_medium": [126, 144],
+      "large": [225, 441]
+    }
+  },
+  "control": "Koushik v1 TTT plus Astra on the same eight tasks",
+  "treatment": "Exact demonstration-only rule fills duplicate or [[0]] attempt-2 slots after Astra",
+  "diagnostic_only": "An aggressive arm replaces attempt-2 with a rule prediction even when attempts differ, solely to measure loss risk.",
+  "promotion_gate": {
+    "minimum_safe_exact_gain": 1,
+    "maximum_safe_exact_loss": 0,
+    "attempt_1_must_remain_unchanged": true,
+    "all_tasks_must_complete_without_timeout": true,
+    "aggressive_arm_cannot_justify_promotion_without_zero_loss": true
+  },
+  "kill": "Kill if the safe arm has no exact gain, any loss, a timeout, malformed output or changed attempt 1.",
+  "external_action": "none"
+}

@@ -1,0 +1,32 @@
+{
+  "experiment_id": "H46-sanitization-marker-idempotence",
+  "registered_at_utc": "2026-10-26T11:14:00Z",
+  "completed_at_utc": "2026-10-26T11:20:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "6711cb37821bc8f8fcb101aaf2f6a47efa29c62671309350e80a718f0e42c8ad",
+  "control": "persisted sanitization marker retriggers backups on subsequent loads",
+  "treatment": "prior sanitization marker removed before each load; marker reflects current load only",
+  "status": "locally_validated_remote_not_started",
+  "local_validation": {
+    "base_python_tests_passed": 503,
+    "isolated_python_tests_passed": 503,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "a normal reload creates a new sanitization backup",
+    "a prior marker survives into the cleaned payload",
+    "a current-load recovery fails to emit a marker",
+    "recovered fact contents change on the second load"
+  ],
+  "claim_boundary": "Deterministic recovery-idempotence fix and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H46_SANITIZATION_MARKER_IDEMPOTENCE.md",
+    "analysis": "research/ARC3_SANITIZATION_MARKER_IDEMPOTENCE_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

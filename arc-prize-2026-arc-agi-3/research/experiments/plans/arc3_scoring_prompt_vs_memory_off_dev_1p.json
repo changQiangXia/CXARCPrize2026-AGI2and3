@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-memory-off-dev-1p",
+  "created_at_utc": "2026-10-29T02:38:00Z",
+  "created_at_utc_plus_8": "2026-10-29T10:38:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-memory-off",
+      "notebook_sha256": "ef4d4e1c149795d77f4f3af2055797e68ac432521fa01f14f8822f8683275d23",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "actions",
+    "completion tokens",
+    "context trims",
+    "wall clock"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, scheduler, vision, harness patch, scoring prompt, length retry, and dead-reasoning stub",
+    "only ARC3_SOLVED_LEVEL_MEMORY differs",
+    "memory-off installer is a strict no-op",
+    "completed levels and full wins are compared",
+    "actions, tokens, context trims, and wall clock are compared",
+    "no fatal startup, worker, timeout, OOM, or shared-scorecard failure"
+  ],
+  "kill_rule": "Reject memory-off as a promotion path if it loses an incumbent full win or two or more completed levels, has a zero-crossing paired score interval without a completed-level gain, or causes any systemic failure.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "One remote pass per arm is an integration and safety gate, not a four-pass attribution result.",
+    "No remote dev or score exists for this pair.",
+    "This plan does not authorize competition submission."
+  ]
+}

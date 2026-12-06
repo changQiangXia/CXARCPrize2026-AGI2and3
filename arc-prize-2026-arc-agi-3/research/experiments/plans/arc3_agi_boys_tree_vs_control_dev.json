@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T13:51:32Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "experiment_id": "H94_agi_boys_tree_matched_dev",
+  "status": "waiting_for_user_approval",
+  "purpose": "Measure the tree advisor on the exact AGI Boys v83 control while separating its effect from startup and scheduling variance.",
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-agi-boys-public-control",
+      "candidate": "kaggle_kernels/arc3_agi_boys_public_control",
+      "profile": "agi_control"
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-agi-boys-tree-advisor",
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_advisor",
+      "profile": "agi_control",
+      "single_difference": "bounded pure-NumPy v4 tree advisor",
+      "tree_runtime_gates": [
+        "MOUSE-last repeat abstains",
+        "SPACE-first with non-SPACE second is reordered"
+      ]
+    }
+  },
+  "panel": {
+    "name": "dev_default_10",
+    "games": 10,
+    "passes_per_arm": 1,
+    "same_runtime_image": true,
+    "same_model_and_draft": true,
+    "same_timeout_and_scheduler": true
+  },
+  "primary_metrics": [
+    "completed levels",
+    "RHAE proxy under the existing local analyzer",
+    "full-game wins",
+    "first real action time",
+    "tree advisor triggers and injections"
+  ],
+  "pre_registered_guards": {
+    "integration": [
+      "both arms reach COMPLETE",
+      "all ten games present in both arms",
+      "preflight and model server ready",
+      "no tree load failure"
+    ],
+    "safety": [
+      "no incumbent full-game win lost",
+      "no game loses two or more levels",
+      "no zero-action game",
+      "no new timeout or OOM error"
+    ],
+    "causal_attribution": [
+      "if first-action time differs by more than 20%, report the score delta as confounded and do not promote on score alone",
+      "tree must report nonzero trigger/inference/injection telemetry on at least one game"
+    ]
+  },
+  "decision": {
+    "promote_if": "All integration and safety guards pass, the startup-time confound guard passes, and the paired score/level result is non-inferior with at least one completed-level gain or a clear RHAE gain.",
+    "fallback": "Keep the existing memory-v3 tree finalist and do not submit the AGI Boys tree challenger.",
+    "never": "Do not use this run as a scoring submission or automatically retry a queued kernel."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "claim_boundary": "Public AGI Boys v83 score 35.35 is source evidence only. This plan measures a local challenger; it does not guarantee reproduction."
+}

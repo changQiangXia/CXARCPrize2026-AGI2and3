@@ -1,0 +1,35 @@
+{
+  "experiment_id": "H50-nonfatal-save-errors",
+  "registered_at_utc": "2026-10-26T11:54:00Z",
+  "completed_at_utc": "2026-10-26T12:00:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "1a5e28ad3d6eb60e7757e41818493e062b6fbcbed722994f60d1b6fd0c23bfe8",
+  "control": "playbook write exception propagates into the action path",
+  "treatment": "write errors are nonfatal, telemetry-visible, and retryable",
+  "status": "locally_validated_remote_not_started",
+  "telemetry": [
+    "playbook_save_errors"
+  ],
+  "local_validation": {
+    "base_python_tests_passed": 505,
+    "isolated_python_tests_passed": 505,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "a save failure aborts the action path",
+    "a failed save is reported as successful persistence",
+    "a retry cannot persist accumulated in-memory state",
+    "backup-blocked repairs are overwritten by a later retry"
+  ],
+  "claim_boundary": "Deterministic persistence-fail-open fix and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H50_NONFATAL_SAVE_ERRORS.md",
+    "analysis": "research/ARC3_NONFATAL_SAVE_ERRORS_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

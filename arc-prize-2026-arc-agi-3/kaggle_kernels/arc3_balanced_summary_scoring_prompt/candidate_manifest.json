@@ -1,0 +1,56 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_balanced_summary_scoring_prompt",
+  "claim_boundary": "Deferred composite hypothesis. No remote dev or score exists; each component must pass independently before this stack is tested.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-pure-summary-current-balanced",
+    "notebook_sha256": "1d2b59c24331e02932bc800e91ba6221d949da94098f24cf29c7afc51ac3dbf1"
+  },
+  "created_at": "2026-10-29T01:22:56.289196+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_balanced_summary_scoring_prompt/kernel-metadata.json",
+      "sha256": "8fcfa405a8879699d9a98e3917ef8e08162f59542dc4f52831590d0dfd2ec1a1"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_balanced_summary_scoring_prompt/arc3_balanced_summary_scoring_prompt.ipynb",
+      "sha256": "52f54bbae2ca0607c459ddb6427e3bb6252167dcb70495531e5601ad4dd24002"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_balanced_summary_scoring_prompt/README.md",
+      "sha256": "276227223347e17b2367af8911bc398335fd4a339ce3f127f72b5faa900fca4b"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-balanced-summary-scoring-prompt",
+  "kernel_title": "ARC3 Memory V3 Balanced Summary Scoring Prompt",
+  "preserved": {
+    "adaptive_disabled": true,
+    "current_normalizer": true,
+    "dead_reasoning_stub": true,
+    "gameplay_policy_spans_exact": true,
+    "handoff_prompt": true,
+    "harness_patch_exact": true,
+    "length_retry": true,
+    "solved_memory_exact": true,
+    "summary_interval_tokens": 12288,
+    "summary_max_gen_tokens": 4096
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "env": "ARC3_SYSTEM_PROMPT_PREFIX",
+    "evidence_class": "source-claimed single hidden run",
+    "name": "competition_scoring_and_pacing_prompt_on_h69",
+    "prompt_chars": 550,
+    "prompt_sha256": "e64c292d015cff596e32b1a473888e3c7e475e83ecbad55c387886ef2cc88aad",
+    "source": "Kaggle ARC3 discussion 743060"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 629909
+  }
+}

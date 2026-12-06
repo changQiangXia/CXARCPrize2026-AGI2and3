@@ -1,0 +1,69 @@
+{
+  "base_candidate": "candidate_duck_memory_fork_retry_frontier",
+  "base_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier_epistemic",
+  "created_at": "2026-10-25T05:50:12.241062+00:00",
+  "files": {
+    "click_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_click_effect_extratrees_v1.json",
+      "sha256": "bd39ca3b6ec8867dfec2f13bdcc395bab22f00e44a5f5b70d6d533b2eb7d9ea9"
+    },
+    "effect_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_counterfactual_effect_logistic_v1.json",
+      "sha256": "10d749cab9e82fafd27fc1720270d5c5ebb1e9da55c39f0532870acaab305040"
+    },
+    "epistemic_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_epistemic_controller.py",
+      "sha256": "0b831049a5efd701f117b20f99893d2c5e9896799ae22ffe2fa154ae43d42b77"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier_epistemic/kernel-metadata.json",
+      "sha256": "b5d914e0f465d340ae0b9627ff4de2759fb044a0db8cef48cefeebe7a7d6ba01"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier_epistemic/candidate_duck_memory_fork_retry_frontier_epistemic.ipynb",
+      "sha256": "fb44fd6afeec795ad72452c9bb3ecce256f88d5e0be59e4dbc20da5445d96473"
+    }
+  },
+  "gates": {
+    "advisory_tools_cannot_execute_actions": true,
+    "click_model_is_goal_agnostic_target_prior_only": true,
+    "effect_model_is_goal_agnostic_safety_prior_only": true,
+    "goal_hypotheses_require_observable_evidence": true,
+    "lookup_is_not_permanent_truth": true,
+    "model_and_serving_frozen": true,
+    "no_game_source_or_hidden_state_access": true,
+    "no_kaggle_polling": true,
+    "no_remote_dev_or_submission": true,
+    "prediction_queue_remains_authoritative": true,
+    "simulator_guided_planning_requires_exact_observed_replay": true,
+    "supervisor_cannot_autonomously_reset_or_stop": true
+  },
+  "mechanism": [
+    "all frozen ARC3 frontier-controller layers",
+    "functional object-role hypotheses from relative motion evidence",
+    "competing evidence-linked goal hypotheses",
+    "exact-to-coarse hierarchical action-effect lookup",
+    "bounded legal-action and click-target candidate generation",
+    "advisory five-phase supervisor without autonomous reset or stop",
+    "observable transition-model replay verifier",
+    "official-public counterfactual effect safety prior",
+    "official-public counterfactual click-target safety prior"
+  ],
+  "status_artifacts": {
+    "controller_install": "/kaggle/working/epistemic_controller_install.json",
+    "controller_status": "/kaggle/working/epistemic_controller_status.json",
+    "frontier_install": "/kaggle/working/frontier_controller_install.json"
+  },
+  "switches": {
+    "candidate_generation": "ARC3_EPISTEMIC_CANDIDATES",
+    "counterfactual_click_model": "ARC3_EPISTEMIC_CLICK_MODEL",
+    "counterfactual_effect_model": "ARC3_EPISTEMIC_EFFECT_MODEL",
+    "epistemic_controller": "ARC3_EPISTEMIC_CONTROLLER",
+    "goal_hypotheses": "ARC3_EPISTEMIC_GOALS",
+    "hierarchical_lookup": "ARC3_EPISTEMIC_ROUTING",
+    "object_roles": "ARC3_EPISTEMIC_ROLES",
+    "supervisor": "ARC3_EPISTEMIC_SUPERVISOR",
+    "world_model_verifier": "ARC3_EPISTEMIC_WORLD_MODEL"
+  }
+}

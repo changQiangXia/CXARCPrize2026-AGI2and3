@@ -1,0 +1,96 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_summary",
+  "claim_boundary": "Local summary-prompt evidence only. No H62 or H63 remote dev exists, and no hidden-score improvement is claimed.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-compact-summary",
+    "notebook_sha256": "fe3edd8afaab98d79f9e578d801441c0929c395b2de2b5f5ca8f5e1f96a54f3d"
+  },
+  "created_at": "2026-10-28T20:58:26.610148+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_summary/kernel-metadata.json",
+      "sha256": "d4f7a832ebe056864d08d1ca6289fb6836593dbc996b7d97b8228272aaa36b2c"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_summary/arc3_adaptive_floor_handoff_summary.ipynb",
+      "sha256": "3551411ad6d6a11199a588e25b9ece3ee26d1c2b62ec0cc1b7140ef8329280fa"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_handoff_summary/README.md",
+      "sha256": "f5ac2084f03ef04fa58bc64255230355d3332ebabe9137608946e33100b77a2a"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-handoff-summary",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Handoff Summary",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "compact_summary_control_notebook": true,
+    "dead_reasoning_treatment_exact": true,
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "length_nudge_source_patch_exact": true,
+    "semantic_replacement_treatment_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "char_target": 900,
+    "env": {
+      "ARC3_SUMMARY_PROMPT_PREFIX": "Summary continuation contract:\n- Return exactly seven labeled bullets in this fixed order: CURRENT, VERIFIED, REFUTED, OPEN, PLAN, BUDGET, LIMITS.\n- CURRENT: current level/action; last executed action or call; whether progress, reset, no-op, or failure occurred.\n- VERIFIED: mechanics established by explicit action evidence, retaining decisive coordinates, counters, and object identities.\n- REFUTED: failed, blocked, unsafe, or no-op alternatives and the evidence that rejected each one.\n- OPEN: unresolved competing hypotheses, including the most useful discriminating observation.\n- PLAN: the active plan and next 1-3 concrete probes/actions with the expected observable effect.\n- BUDGET: remaining time/action budget, cooldowns, irreversible state, and latest outcome.\n- LIMITS: separate observation from assumption; omit recomputable board dumps, repetition, tool calls, and code.\n- Keep the entire summary at or below 900 characters. Cover every field before elaborating."
+    },
+    "local_surrogate": {
+      "local_dev_checkpoints": {
+        "cases": 40,
+        "games": 10,
+        "handoff_minus_compact": {
+          "fact_recall_cluster_bootstrap_95": [
+            0.045565476190476184,
+            0.18796626984126985
+          ],
+          "field_coverage_cluster_bootstrap_95": [
+            0.24642857142857139,
+            0.39285714285714285
+          ],
+          "game_count": 10,
+          "game_macro_fact_recall": 0.11311507936507936,
+          "game_macro_field_coverage_rate": 0.3214285714285714,
+          "mean_fact_recall": 0.11311507936507936,
+          "mean_field_coverage_rate": 0.3214285714285714,
+          "mean_summary_chars_ratio": 0.7841054928131417
+        }
+      },
+      "public_transcript_holdout": {
+        "cases": 25,
+        "games": 25,
+        "handoff_minus_compact": {
+          "fact_recall_cluster_bootstrap_95": [
+            0.04933333333333333,
+            0.20466666666666666
+          ],
+          "field_coverage_cluster_bootstrap_95": [
+            0.3714285714285714,
+            0.5142857142857143
+          ],
+          "game_count": 25,
+          "game_macro_fact_recall": 0.12266666666666659,
+          "game_macro_field_coverage_rate": 0.4457142857142856,
+          "mean_fact_recall": 0.12266666666666659,
+          "mean_field_coverage_rate": 0.4457142857142856,
+          "mean_summary_chars_ratio": 0.9867639572374003
+        }
+      }
+    },
+    "name": "fixed_field_handoff_summary_prompt",
+    "required_fields": 7
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 671488
+  }
+}

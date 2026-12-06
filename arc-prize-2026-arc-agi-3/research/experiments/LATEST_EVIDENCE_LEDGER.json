@@ -1,0 +1,39 @@
+{
+  "experiment_id": "H41-latest-evidence-rendering",
+  "registered_at_utc": "2026-10-26T10:24:00Z",
+  "completed_at_utc": "2026-10-26T10:30:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "095fd4dad56897145a651a86e64fb9d0b31c4237c1988f9279c2210fcb6d45aa",
+  "control": "lexically first bounded evidence references",
+  "treatment": "numerically latest bounded evidence references",
+  "status": "locally_validated_remote_not_started",
+  "contract": {
+    "verified_fact_rendered_ids": 3,
+    "active_delta_rendered_ids": 2,
+    "stored_evidence_rewritten": false,
+    "omitted_count_preserved": true
+  },
+  "local_validation": {
+    "base_python_tests_passed": 500,
+    "isolated_python_tests_passed": 500,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "stored evidence changes when only rendering changes",
+    "older IDs displace newer IDs",
+    "omitted counts fail to account for hidden IDs",
+    "prompt length exceeds its configured cap",
+    "no completed-level directional gain after matched passes"
+  ],
+  "claim_boundary": "Deterministic evidence-display fix and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H41_LATEST_EVIDENCE.md",
+    "analysis": "research/ARC3_LATEST_EVIDENCE_RENDERING_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

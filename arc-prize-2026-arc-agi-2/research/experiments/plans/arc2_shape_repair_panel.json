@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_SHAPE_REPAIR_PANEL",
+  "created_at": "2026-11-01T05:45:00+08:00",
+  "status": "pre_registered_prepared_not_run",
+  "hypothesis": "When every demonstration preserves input shape and the ordinary A pass produces no candidate of the test-input shape, a second constrained decode can recover candidates that the unconstrained decoder cannot represent.",
+  "trigger": {
+    "task_level_rule": "all demonstration output shapes equal their input shapes",
+    "output_level_rule": "no existing candidate has the test-input shape",
+    "attempt1": "unchanged",
+    "attempt2": "may use a new shape-correct candidate"
+  },
+  "panel": {
+    "tasks": [
+      "13e47133",
+      "271d71e2",
+      "446ef5d2",
+      "6e4f6532"
+    ],
+    "control": "research/arc2_shape_repair_panel/control",
+    "treatment": "research/arc2_shape_repair_panel/shape_repair",
+    "workers": 1,
+    "serial": true
+  },
+  "promotion_gate": {
+    "at_least_one_net_exact_output": true,
+    "zero_output_losses": true,
+    "attempt1_unchanged": true,
+    "no_timeout_or_malformed_grid": true,
+    "shape_repair_only_triggered_on_missing_shape": true
+  },
+  "kill_criteria": [
+    "control and treatment do not use the same model, seeds and TTT configuration",
+    "any incumbent output loss",
+    "any timeout or malformed grid",
+    "shape repair runs when the target shape is already covered",
+    "no net exact output"
+  ],
+  "remote_authorization": false
+}

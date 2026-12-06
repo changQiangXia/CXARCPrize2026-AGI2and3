@@ -1,0 +1,18 @@
+{
+  "id": "intoxicatinglips/arc3-qwen-advisor-mount-probe",
+  "title": "ARC3 Qwen Advisor Mount Probe",
+  "code_file": "mount_probe.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "intoxicatinglips/arc3-qwen3-1-7b-action-advisor-v1"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

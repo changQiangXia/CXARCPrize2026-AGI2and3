@@ -1,0 +1,67 @@
+{
+  "experiment_id": "H2E-staged-retry-safe-170",
+  "registered_at_utc": "2026-10-25T13:17:48Z",
+  "completed_at_utc": "2026-10-25T13:26:43Z",
+  "control": "unconditional one-shot retry at action 170",
+  "treatment": "evaluate noop_hud20 at action 120; retry early at >=0.25, otherwise fall back to 170",
+  "status": "keep_trace_evidence_safe_profile_integrated_remote_not_started",
+  "candidate_notebook_sha256": "be7a65a2ea370fa84f14c1705df24702f0f876d850783962155add93a637dffd",
+  "local_validation": {
+    "base_python_tests_passed": 452,
+    "isolated_python_tests_passed": 452,
+    "static_validation_passed": true,
+    "notebook_bytes": 620732
+  },
+  "selection": {
+    "family_size": 15,
+    "objective": "maximize worst-game delta, then mean delta, then lower late-success exposure",
+    "selected_policy": {
+      "early_actions": 120,
+      "late_actions": 170,
+      "feature": "noop_hud20",
+      "threshold": 0.25
+    },
+    "leave_one_game_out_threshold_counts": {
+      "0.25": 24,
+      "0.30": 1
+    }
+  },
+  "results": {
+    "pure_170": {
+      "mean_delta": 0.07497834343248616,
+      "wins": 14,
+      "losses": 0,
+      "ties": 11,
+      "bootstrap_lower": 0.033096439068373625
+    },
+    "selected_staged": {
+      "mean_delta": 0.15304486809839069,
+      "gain_over_pure_170": 0.07806652466590452,
+      "wins": 16,
+      "losses": 0,
+      "ties": 9,
+      "bootstrap_lower": 0.06588036740294688,
+      "late_success_exposures": 2
+    },
+    "leave_one_game_out": {
+      "mean_delta": 0.15028335659056757,
+      "wins": 16,
+      "losses": 0,
+      "ties": 9,
+      "bootstrap_lower": 0.06572263654680409
+    }
+  },
+  "keep_checks_passed": true,
+  "claim_boundary": "Offline independent-pass proxy over public first-level trajectories. Same-context reset behavior is unobserved and the result is not a hidden-score estimate.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H2E_STAGED_RETRY.md",
+    "plan": "research/experiments/plans/staged_retry_safe_170.json",
+    "audit_json": "research/ARC3_STAGED_RETRY_AUDIT.json",
+    "audit_markdown": "research/ARC3_STAGED_RETRY_AUDIT.md"
+  }
+}

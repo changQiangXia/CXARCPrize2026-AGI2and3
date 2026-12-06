@@ -1,0 +1,63 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": true,
+    "kernel_push_authorized": true,
+    "remote_dev_authorized": true
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_uncovered_tail",
+  "control": {
+    "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-astra-expert",
+    "notebook_sha256": "1fa14a27bfe1aa4dcf930cb925b2da4fee8c68a7297317e9b1de81a8f970d7a6"
+  },
+  "created_at": "2026-10-30T17:08:26.811415+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 758,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_uncovered_tail/kernel-metadata.json",
+      "sha256": "2b5a495a7d93539584b4c56fd0c627196569e6aeba40d39fce27fca0313dccd8"
+    },
+    "notebook": {
+      "bytes": 74974,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_uncovered_tail/candidate_arc2_koushik_v1_uncovered_tail.ipynb",
+      "sha256": "e04e8a69442831f143cd2775e45d90f0bd47b798583e40cffc944121ede978d0"
+    },
+    "readme": {
+      "bytes": 601,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_uncovered_tail/README.md",
+      "sha256": "b6b727fd12f89ff7c16a9423111cbfeedacff9a4494e8becebd589343096cc84"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-v1-uncovered-tail",
+  "kernel_title": "ARC2 Koushik V1 Uncovered Tail",
+  "promotion_status": "shadow_only",
+  "remote_dev": {
+    "pushed_at_utc": "2026-10-30T17:09:05Z",
+    "version": 2,
+    "status": "pending_initial_wait"
+  },
+  "schema_version": 1,
+  "treatment": {
+    "existing_attempts_changed": false,
+    "fail_open": true,
+    "full_training_runtime_verified": false,
+    "max_tail_tasks": 12,
+    "minimum_remaining_seconds": 1800,
+    "name": "uncovered_output_tail_pass",
+    "remote_model_resolver": "known_paths_then_recursive_glob",
+    "runtime_verified": false,
+    "scoring_rerun_failure": "fail_open",
+    "selection": "tail top-2 only for outputs absent from primary",
+    "tail_seeds": {
+      "eval": 47,
+      "lora": 211,
+      "score": 31047,
+      "train": 31
+    },
+    "trigger": "zero_primary_candidate_output",
+    "visible_dev_failure": "loud",
+    "visible_dev_tail_universe": [
+      "291dc1e1"
+    ]
+  }
+}

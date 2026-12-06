@@ -1,0 +1,28 @@
+{
+  "experiment_id": "H2G-top3-posterior-dominance",
+  "registered_at_utc": "2026-10-25T13:44:55Z",
+  "completed_at_utc": "2026-10-25T13:46:00Z",
+  "status": "reject_keep_current_success_ucb",
+  "control": "current Jeffreys success-UCB top3",
+  "treatment": "switch to UCB only when every added posterior mean is at least every removed posterior mean",
+  "result": {
+    "memory_on_tail30_ucb_hits": 11,
+    "memory_on_tail30_dominance_hits": 11,
+    "memory_on_tail15_ucb_hits": 11,
+    "memory_on_tail15_dominance_hits": 10,
+    "set_changed_slices_reduced": 4
+  },
+  "decision_reason": "The gate reduces behavior changes but fails the preregistered all-slice nonregression rule.",
+  "fallback": "retain current success-UCB ranker",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "plan": "research/experiments/plans/top3_posterior_dominance.json",
+    "experiment_card": "research/experiments/H2G_TOP3_POSTERIOR_DOMINANCE.md",
+    "audit_json": "research/ARC3_TOP3_SUCCESS_UCB_AUDIT.json",
+    "audit_markdown": "research/ARC3_TOP3_SUCCESS_UCB_AUDIT.md"
+  }
+}

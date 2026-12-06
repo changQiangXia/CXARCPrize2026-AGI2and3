@@ -1,0 +1,48 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-click-guard",
+    "notebook_sha256": "4f0f63d39b6365de61ec36f253310e8645f76915cc454aaf98028f114c5ab8ee"
+  },
+  "created_at": "2026-10-30T11:38:25.014340+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 934,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor/kernel-metadata.json",
+      "sha256": "e53e65f8de4869ecb271ce257432d7d7c14e82cca1bac34cec8e4ca9f7afafed"
+    },
+    "notebook": {
+      "bytes": 680947,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor/arc3_tree_direction_advisor.ipynb",
+      "sha256": "4a6c7d979262b62ac31961d7cd2399aa6fbb5658f49c9ffb5bd3f87cc8f6699a"
+    },
+    "readme": {
+      "bytes": 587,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor/README.md",
+      "sha256": "38245e5b10cb43a8a993a910eb90248c288f555ec776199cd727652ed7a52889"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-tree-direction-advisor",
+  "kernel_title": "ARC3 Tree Direction Advisor",
+  "schema_version": 1,
+  "single_treatment": {
+    "fail_open": true,
+    "max_calls_per_game": 6,
+    "max_calls_per_level": 2,
+    "min_interval_seconds": 12.0,
+    "min_margin": 0.04,
+    "module_sha256": "d0d06131d0fc78bc045af39b993d89c4a9ea201c3ef5d955bf56337e19050f68",
+    "name": "counterfactual_top2_tree_advisor",
+    "read_only": true,
+    "runtime": "numpy",
+    "top_k": 2,
+    "tree_dataset": "intoxicatinglips/arc3-counterfactual-direction-trees-v1",
+    "tree_model": "arc3_counterfactual_direction_effect_trees_v4.json",
+    "trigger": "observed_noop_or_visible_state_repeat"
+  }
+}

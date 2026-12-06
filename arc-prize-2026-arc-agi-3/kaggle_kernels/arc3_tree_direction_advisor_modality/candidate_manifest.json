@@ -1,0 +1,46 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor_modality",
+  "control": {
+    "candidate": "arc3_tree_direction_advisor",
+    "module_sha256": "d0d06131d0fc78bc045af39b993d89c4a9ea201c3ef5d955bf56337e19050f68",
+    "notebook_sha256": "4a6c7d979262b62ac31961d7cd2399aa6fbb5658f49c9ffb5bd3f87cc8f6699a"
+  },
+  "created_at": "2026-10-30T14:04:30.531340+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 961,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor_modality/kernel-metadata.json",
+      "sha256": "6dea7e672249e88b0eb938c5c30c1c0f1b227f2cb95b70d0ace657f1fcba9d60"
+    },
+    "notebook": {
+      "bytes": 682536,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor_modality/arc3_tree_direction_advisor_modality.ipynb",
+      "sha256": "ebad588896de0fd82f22b29c898ad41149b9b09a0a08a3ae32c5a80da225d1da"
+    },
+    "readme": {
+      "bytes": 323,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_tree_direction_advisor_modality/README.md",
+      "sha256": "49814a48ac1220e5414247076b21c98994f93096932c7e5b0eef36171f9e7057"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-tree-direction-advisor-modality",
+  "kernel_title": "ARC3 Tree Direction Advisor Modality",
+  "schema_version": 1,
+  "single_treatment": {
+    "candidate_set_preserved": true,
+    "fail_open": true,
+    "min_margin": 0.04,
+    "module_sha256": "120677e8fd4b8869336c959612a0999f8f1bd0e8b1627bccc5b56dca45eeab3c",
+    "name": "modality_gated_tree_reorder",
+    "prefer_non_space_second": true,
+    "read_only": true,
+    "skip_mouse_repeat": true,
+    "tree_dataset": "intoxicatinglips/arc3-counterfactual-direction-trees-v1",
+    "tree_model": "arc3_counterfactual_direction_effect_trees_v4.json"
+  }
+}

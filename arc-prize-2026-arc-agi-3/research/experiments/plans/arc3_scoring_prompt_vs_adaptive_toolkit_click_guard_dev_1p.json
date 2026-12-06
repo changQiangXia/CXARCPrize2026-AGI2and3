@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-adaptive-toolkit-click-guard-dev-1p",
+  "created_at_utc": "2026-10-29T17:14:00Z",
+  "created_at_utc_plus_8": "2026-10-30T01:14:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-adaptive-toolkit-click-guard",
+      "notebook_sha256": "4f0f63d39b6365de61ec36f253310e8645f76915cc454aaf98028f114c5ab8ee",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "level-1 completion coverage",
+    "environment actions per completed level",
+    "generated tokens per completed level",
+    "toolkit activation status",
+    "level-1 no-op guard activity",
+    "repeat-state guard stops",
+    "click-coordinate guard stops",
+    "verified-executor mismatch stops"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, serving stack, scheduler, memory, vision, and base harness",
+    "adaptive toolkit reports installed=true",
+    "all eight reusable tools are exposed",
+    "level-1 exact no-op guard is active and overridable",
+    "per-snippet repeat-state guard is active",
+    "ten same-coordinate clicks execute and the eleventh is refused",
+    "click counts clear in the next Python snippet",
+    "verified executor uses the click guard",
+    "no incumbent full win becomes a non-win",
+    "no game loses two or more completed levels",
+    "no systemic startup, worker, timeout, OOM, or shared-scorecard failure"
+  ],
+  "kill_rule": "Reject if the toolkit is not installed, any guard contract is broken, the click guard blocks before the tenth legitimate click or fails to block the eleventh, an incumbent full win is lost, any game loses two levels, or a systemic runtime failure occurs.",
+  "evidence": {
+    "public_source_scores": {
+      "v1": 30.58,
+      "v2": 31.21,
+      "v3": 28.09
+    },
+    "v2_v3_canonical_cell_sources_identical": true,
+    "level1_repeated_noop": 1885,
+    "zero_score_runs_with_level1_repeated_noop": 94,
+    "repeat_state_startup_actions_after_first_repeat": 146,
+    "click_cap_10_startup_mouse_actions": 783,
+    "click_cap_10_startup_groups_hit": 1,
+    "click_cap_10_startup_affected_games": 1,
+    "click_cap_10_startup_actions_after_first_exceed": 5,
+    "click_cap_10_startup_groups_with_completion_after_first_exceed": 0,
+    "click_cap_10_adaptive_mouse_actions": 928,
+    "click_cap_10_adaptive_groups_hit": 2,
+    "click_cap_10_adaptive_affected_games": 1,
+    "click_cap_10_adaptive_actions_after_first_exceed": 2,
+    "click_cap_10_adaptive_groups_with_completion_after_first_exceed": 0,
+    "claim_boundary": "Historical public scores, exact replay, and within-analysis-step loop exposure only."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "Some repeated clicks may be intentional; the snippet-scoped refusal is an observation checkpoint, not a permanent ban.",
+    "The click guard is not proven to improve hidden score.",
+    "This plan does not authorize competition submission."
+  ]
+}

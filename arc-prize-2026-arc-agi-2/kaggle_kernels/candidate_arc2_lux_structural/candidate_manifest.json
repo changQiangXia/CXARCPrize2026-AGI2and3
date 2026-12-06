@@ -1,0 +1,230 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_structural",
+  "construction_checks": {
+    "attempt1_pinned_to_pass_a": true,
+    "b_pass_supported": true,
+    "consensus3_present": true,
+    "no_competition_submit_call": true,
+    "pass_a_selection_replaced": true,
+    "pooled_selection_replaced": true,
+    "selector_import_once": true,
+    "selector_written_once": true,
+    "source_cell_count_10": true,
+    "structural_max_present": true,
+    "under_one_megabyte": true
+  },
+  "created_at": "2026-11-02T12:19:07.962100+00:00",
+  "evidence": {
+    "end_to_end_lux_parity": "not tested",
+    "selector_independent_panels": {
+      "local_ttt_consensus": {
+        "equals_audited_stack": true,
+        "score": 2.0,
+        "solved_outputs": [
+          "53fb4810_0",
+          "6e453dd6_0"
+        ],
+        "source_counts": {
+          "structural_max_agreement": 3
+        }
+      },
+      "rank_fusion_stress": {
+        "equals_audited_stack": true,
+        "score": 2.6666666666666665,
+        "solved_outputs": [
+          "tx88e0c40a28_0",
+          "tx89fa1d19c5_0",
+          "txe794d70cf9_1",
+          "txe794d70cf9_2"
+        ],
+        "source_counts": {
+          "single_candidate": 1,
+          "structural_max_agreement": 5
+        }
+      },
+      "stress_seed1": {
+        "equals_audited_stack": true,
+        "score": 1.0,
+        "solved_outputs": [
+          "tx5e960db6a3_0",
+          "tx5e960db6a3_1"
+        ],
+        "source_counts": {
+          "structural_max_agreement": 5
+        }
+      },
+      "stress_seed2": {
+        "equals_audited_stack": true,
+        "score": 1.0,
+        "solved_outputs": [
+          "tx5e960db6a3_0",
+          "tx5e960db6a3_1"
+        ],
+        "source_counts": {
+          "consensus3_stacked": 1,
+          "structural_max_agreement": 3
+        }
+      },
+      "stress_seed3": {
+        "equals_audited_stack": true,
+        "score": 0.0,
+        "solved_outputs": [],
+        "source_counts": {
+          "consensus3_stacked": 1
+        }
+      },
+      "targeted_two_seed": {
+        "equals_audited_stack": true,
+        "score": 4.0,
+        "solved_outputs": [
+          "tx1dd56dfa9f_0",
+          "tx4707ff7a5d_0",
+          "tx4707ff7a5d_1",
+          "tx5e960db6a3_0",
+          "tx5e960db6a3_1",
+          "txed4335411c_0"
+        ],
+        "source_counts": {
+          "structural_max_agreement": 6
+        }
+      },
+      "transformed_support": {
+        "equals_audited_stack": true,
+        "score": 1.0,
+        "solved_outputs": [
+          "txed4335411c_0"
+        ],
+        "source_counts": {
+          "structural_max_agreement": 4
+        }
+      }
+    },
+    "selector_public_pool": {
+      "bootstrap_vs_kgmon": {
+        "bootstrap_95_ci_points": [
+          0.0,
+          5.833333333333333
+        ],
+        "bootstrap_iterations": 20000,
+        "delta_points": 2.5,
+        "probability_delta_positive": 0.95365,
+        "tasks_gained": 3,
+        "tasks_lost": 0
+      },
+      "changed_vs_structural_max": 4,
+      "gained_vs_consensus": [
+        "800d221b_0",
+        "c7f57c3e_0"
+      ],
+      "gained_vs_structural_max": [
+        "800d221b_0"
+      ],
+      "lost_vs_consensus": [],
+      "lost_vs_structural_max": [],
+      "score": 34.83333333333333,
+      "solved_outputs": [
+        "135a2760_0",
+        "1818057f_0",
+        "1ae2feb7_2",
+        "2ba387bc_0",
+        "2d0172a1_0",
+        "2d0172a1_1",
+        "36a08778_0",
+        "36a08778_1",
+        "38007db0_0",
+        "38007db0_1",
+        "3a25b0d8_0",
+        "3a25b0d8_1",
+        "45a5af55_0",
+        "4a21e3da_1",
+        "4c3d4a41_0",
+        "4c3d4a41_1",
+        "53fb4810_0",
+        "58f5dbd5_0",
+        "65b59efc_0",
+        "6e453dd6_0",
+        "71e489b6_0",
+        "71e489b6_1",
+        "7666fa5d_0",
+        "78332cb0_1",
+        "7b0280bc_0",
+        "7b80bb43_0",
+        "7c66cb00_0",
+        "7ed72f31_0",
+        "800d221b_0",
+        "8b9c3697_0",
+        "8e5c0c38_1",
+        "981571dc_0",
+        "9aaea919_0",
+        "a251c730_0",
+        "a6f40cea_0",
+        "aa4ec2a5_0",
+        "b6f77b65_1",
+        "b6f77b65_2",
+        "bf45cf4b_0",
+        "c7f57c3e_0",
+        "d35bdbdc_2",
+        "d8e07eb2_0",
+        "d8e07eb2_1",
+        "db0c5428_0",
+        "de809cff_0",
+        "e8686506_0",
+        "eee78d87_0"
+      ],
+      "source_counts": {
+        "consensus3_stacked": 4,
+        "probmul_disagreement": 14,
+        "single_candidate": 10,
+        "structural_max_agreement": 136
+      }
+    }
+  },
+  "files": {
+    "metadata": {
+      "bytes": 724,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_structural/kernel-metadata.json",
+      "sha256": "e12cfcad59a96aa9d8281657eac5b284d54ceab11de4cbaff3f3dd78b76ffa16"
+    },
+    "notebook": {
+      "bytes": 72093,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_structural/source.ipynb",
+      "sha256": "c15de1e6330536f0e6ca87107c516fa4212b7987d8d0c0cc1a50dcdb92ad8014"
+    },
+    "readme": {
+      "bytes": 450,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_structural/README.md",
+      "sha256": "409469953f505bf30e958153f61dff60955ac524cdf1a1c7eafc983f82dca4e8"
+    },
+    "selector": {
+      "bytes": 10340,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_structural_diversity_selector.py",
+      "sha256": "2fb8970256ec8255a78bc33fe8ad925cc942beede54bc89645905e7ec7e3a71c"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-lux-structural",
+  "kernel_title": "ARC2 Lux Structural",
+  "schema_version": 1,
+  "treatment": {
+    "agreement": "more structurally distinct A/B runner-up",
+    "attempt_1": "pass-A KGMon top-1, frozen",
+    "attempt_2_distinctness": "duplicate attempt slots are repaired with a distinct pass-A runner-up when available",
+    "base": "half-cost dual-pass NVARC: 64 TTT sequences, 8 views",
+    "disagreement": "first distinct probmul candidate",
+    "metric_consensus": "strict 3-of-4 pass/metric top-two stack with at least one rank-one appearance and top-two support in both passes",
+    "p3_adapter": "not attached",
+    "rule_overlay": "not included",
+    "sparse_experts": "not included"
+  },
+  "upstream": {
+    "claim_boundary": "Public source-reported runtime scores; stochastic and not independently reproduced by this package.",
+    "claimed_public_range": "33.89-35.97",
+    "kernel": "luxluxshan/arc2-nvarc-v1",
+    "notebook": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/public_refresh_20261102/lux_nvarc/arc2-nvarc-v1.ipynb",
+    "notebook_sha256": "4886c34bfbf38ca8e919b66e83d4b05b3d1844c1bcf15187e79a729365d46a61"
+  }
+}

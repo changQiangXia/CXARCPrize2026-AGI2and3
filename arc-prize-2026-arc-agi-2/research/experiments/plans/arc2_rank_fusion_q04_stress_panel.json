@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T11:04:06Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_RANK_FUSION_Q04_STRESS_PANEL",
+  "status": "terminated_by_strategy_pivot",
+  "termination": {
+    "recorded_at": "2026-10-31T11:30:00Z",
+    "reason": "Prioritize the verified 31.94 public Qwen3-4B triple-pass architecture, which is 2.91 points above the submitted 29.03 control, over another selector stress run on the stale 29.03 lineage.",
+    "preserved_partial_outputs": 79
+  },
+  "hypothesis": "The already-frozen Pass A/B rank-fusion policy at q=0.4 can recover exact outputs missed by Pass A on an independent withheld-demonstration stress panel without losing outputs.",
+  "motivation": {
+    "targeted_panel_diagnostic": {
+      "seed_x": {
+        "primary_score": 75.0,
+        "q04_score": 75.0,
+        "gained": [],
+        "lost": []
+      },
+      "seed_y": {
+        "primary_score": 62.5,
+        "q04_score": 100.0,
+        "gained": [
+          "tx1dd56dfa9f_0",
+          "tx4707ff7a5d_0"
+        ],
+        "lost": []
+      },
+      "claim_boundary": "This was a post-kill diagnostic on an already completed panel, not prospective confirmation."
+    },
+    "public_history": "The fixed q=0.4 policy is already present in the adaptive candidate and previously scored 30.56 on the public replay; nested quantile selection fell back to 28.89."
+  },
+  "input_panel": {
+    "source_tasks": [
+      "7ed72f31",
+      "800d221b",
+      "80a900e0",
+      "8e5c0c38",
+      "8f3a5a89",
+      "b5ca7ac4",
+      "d35bdbdc",
+      "fc7cae8d"
+    ],
+    "transform_salt": "rank-fusion-stress-v1",
+    "operations": [
+      "task-wide deterministic color permutation",
+      "transpose before rotation",
+      "zero to three counter-clockwise quarter turns",
+      "deterministically withhold one demonstration from tasks with at least three, retaining at least two"
+    ],
+    "outputs": 12
+  },
+  "frozen_rule": {
+    "name": "rank_fusion_q0.4",
+    "implementation": "ArcDecoder.run_rank_fusion_selection_algo(quantile=0.4)",
+    "control": "Pass-A-only KGMon top-two selection",
+    "attempt1": "unchanged",
+    "counterfactual": false
+  },
+  "stage_x": {
+    "budget_minutes": 120,
+    "action": "Run all eight transformed tasks, then compare q0.4 against Pass A.",
+    "selection": "Reject the run if q0.4 loses any seed-X output. Otherwise select tasks with a positive task-level q0.4 delta, sort task IDs, and keep at most four.",
+    "minimum_selected_tasks": 2,
+    "stop": "If seed X has any q0.4 loss, kill immediately. If fewer than two gain tasks qualify, stop as inconclusive and do not start seed Y."
+  },
+  "stage_y": {
+    "budget_minutes": 90,
+    "action": "Run seed Y only on the frozen seed-X task list, then compare q0.4 against Pass A.",
+    "calibration_caveat": "The q0.4 confidence quantile is recomputed over the selected subset. A positive result is a screening signal and requires a later full-panel calibration."
+  },
+  "decision": {
+    "advance": "Seed Y gains at least one output, loses none, and the task bootstrap lower bound is non-negative.",
+    "inconclusive": "Seed Y has no output that Pass A misses, so the selector has no recoverable opportunity.",
+    "kill": "At least one seed-Y recoverable opportunity exists but q0.4 gains nothing or loses an output.",
+    "claim_boundary": "Even an advance result only authorizes a larger independent panel. It does not authorize dev."
+  },
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "network": false
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

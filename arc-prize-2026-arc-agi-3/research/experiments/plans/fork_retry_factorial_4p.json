@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-10-24T20:47:00Z",
+  "experiment": {
+    "candidate": "kaggle_kernels/candidate_duck_memory_fork_retry_stack",
+    "candidate_sha256": "0945f41ad74fa1a9a2e3c45ec22b22d030f12447b6eda7e16c69cab358bc2453",
+    "primary_metric": "paired mean RHAE over the fixed stable_screen panel",
+    "secondary_metrics": [
+      "net completed levels",
+      "level-1 coverage",
+      "early-fork trigger and action acceptance",
+      "retry trigger count",
+      "RESET acceptance",
+      "post-reset level-1 completion",
+      "successful levels incorrectly reset",
+      "actions and tokens"
+    ],
+    "arms": {
+      "base": {
+        "ARC3_HP_EARLY_FORK": "0",
+        "ARC3_HP_LEVEL1_RETRY": "0"
+      },
+      "fork": {
+        "ARC3_HP_EARLY_FORK": "1",
+        "ARC3_HP_LEVEL1_RETRY": "0"
+      },
+      "retry": {
+        "ARC3_HP_EARLY_FORK": "0",
+        "ARC3_HP_LEVEL1_RETRY": "1"
+      },
+      "stack": {
+        "ARC3_HP_EARLY_FORK": "1",
+        "ARC3_HP_LEVEL1_RETRY": "1"
+      }
+    },
+    "mde": ">= +1.0 mean RHAE and >= +2 net completed levels",
+    "confidence_gate": "game-cluster paired bootstrap 95% lower bound > 0",
+    "retry_gate": "at least one RESET and at most one retry per game, level 1 only, >= 95% action acceptance",
+    "kill_rule": "reject if retry is suppressed by normal probe budget, repeats, occurs on level 2+, resets successful levels, regresses level-1 coverage, depends on one game/pass, or shows timeout/schema/first-action regression"
+  },
+  "panel": "stable_screen",
+  "plan_id": "fork-retry-factorial-4p",
+  "schema_version": 1,
+  "seeds": [0, 1, 2, 3],
+  "target_passes": 4
+}

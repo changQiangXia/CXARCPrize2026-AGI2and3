@@ -1,0 +1,35 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan_helper",
+  "claim_boundary": "Helper availability and failure behavior are locally verified. Model adoption, complete-game score, and hidden transfer are not.",
+  "control": {
+    "candidate": "arc3_agi_boys_tree_effect_safe_arbiter_checked_plan",
+    "notebook_sha256": "99d9c80d62b545d14831e3d759e205a7812c12b8f60dae36806658d43d302bc9"
+  },
+  "created_at": "2026-10-31T03:23:07.469837+00:00",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-checked-plan-helper",
+  "kernel_title": "ARC3 AGI Boys Checked Plan Helper",
+  "promotion_status": "shadow_challenger_pending_dev",
+  "schema_version": 1,
+  "single_treatment": {
+    "changed_cells": [
+      0,
+      40,
+      41
+    ],
+    "channel": "persistent_python_sandbox",
+    "combined_runtime_audit": "research/ARC3_SAFE_ARBITER_CHECKED_PLAN_HELPER_COMBINED_RUNTIME.json",
+    "evidence_grade": "public checked-plan source plus local CPU contract tests",
+    "helper_signature": "checked_plan(actions, expectations, observe, max_steps=64)",
+    "helper_source_sha256": "08a593cc797f05cdbdea1a482d281f53ac1ab13534043af147c9e67a3df6951c",
+    "module_sha256": "9a69ea2f656a934bb71f394029cf999230e64d4f26b54694750c04d1a03e7c82",
+    "name": "persistent_checked_plan_sandbox_helper",
+    "plan": "research/experiments/plans/arc3_checked_plan_helper_plan.json",
+    "tests": "719 passed, 6 subtests passed; checked-plan helper 5 passed"
+  },
+  "validation": "validation.json"
+}

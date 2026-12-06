@@ -1,0 +1,34 @@
+{
+  "authorization": {
+    "dev": false,
+    "push": false,
+    "scoring": false
+  },
+  "base": {
+    "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+    "notebook_sha256": "57561747776f4ab647b53a741a38fbaf7fbe18a9222012e05fdc925126272afd",
+    "public_score": 33.89
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_exact_rules_safe",
+  "created_at": "2026-10-31T23:34:58.699388+00:00",
+  "kernel_id": "intoxicatinglips/arc2-koushik-v1-exact-rules-safe",
+  "kernel_title": "ARC2 Koushik V1 Exact Rules Safe",
+  "local_evidence": {
+    "claim_boundary": "The local test challenge is a public training-task placeholder. Its 68/68 checks validate the implementation and precision; they do not estimate hidden-test coverage.",
+    "placeholder_rule_precision": 1.0,
+    "placeholder_test_outputs": 259,
+    "placeholder_unambiguous_rule_outputs": 68,
+    "public_evaluation_rule_activations": 0
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "attempt_1_frozen": true,
+    "eligible_slots": "attempt_1 == attempt_2 or either attempt is [[0]]",
+    "fail_open": true,
+    "name": "safe_demonstration_exact_rule_attempt2_fill",
+    "near2_rule_excluded": true,
+    "rule_source": "christopherdaleman/arc-proof-search-trm-2026-source merge_agreement.py",
+    "rule_source_license": "MIT-0",
+    "rule_source_sha256": "647aaec3ff85863e174095074a9b068b9e99875394727a2f426586b0458d6c12"
+  }
+}

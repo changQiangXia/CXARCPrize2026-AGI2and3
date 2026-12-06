@@ -1,0 +1,167 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_anchored_astra_structural_v23",
+  "construction_checks": {
+    "adapter_dataset_exact": true,
+    "astra_attempt2_only": true,
+    "attempt1_guard_preserved": true,
+    "attempt1_pinned": true,
+    "baseline_selector_preserved": true,
+    "d4_priority_preserved": true,
+    "finalizer_uses_anchored_selector": true,
+    "full_support_attempt2_frozen": true,
+    "kernel_id_exact": true,
+    "kernel_title_exact": true,
+    "new_expert_dev_cases_present": true,
+    "new_experts_cell_present": true,
+    "new_experts_precede_bridge": true,
+    "novelty_rank_two_cap": true,
+    "old_kernel_absent": true,
+    "old_title_absent": true,
+    "selector_anchor_equals_primary_top1": true,
+    "structural_fail_open": true,
+    "structural_fallback_present": true,
+    "structural_no_task_id_dispatch": true,
+    "support_gate_uses_primary_top1": true,
+    "title_exact": true,
+    "unanchored_alternate_rejected": true
+  },
+  "control": {
+    "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/arc2_woguoat_triple_pass_exact/source.ipynb",
+    "public_score": 31.94,
+    "sha256": "97b69e53f6642f8f045380f40180773618c879b05dee7f4932822d06efcba3fb"
+  },
+  "created_at": "2026-11-01T04:39:40.873725+00:00",
+  "evidence": {
+    "claim_boundary": "The anchored gate is supported by two development cases and awaits independent panel confirmation.",
+    "confirmation_panel": "research/arc2_adapter_tail_public16/panel_manifest.json",
+    "development_cases": {
+      "31f7f899_0": {
+        "adapter_top1_matches_base_top1": true,
+        "truth_adapter_rank": 2
+      },
+      "8f3a5a89_0": {
+        "adapter_top1_matches_base_top1": true,
+        "truth_adapter_rank": 2
+      }
+    },
+    "novelty_rank_cap": 2,
+    "source_proxy_churn": {
+      "seed0": {
+        "rank2": 5,
+        "unrestricted": 9
+      },
+      "seed1": {
+        "rank2": 2,
+        "unrestricted": 12
+      }
+    },
+    "status": "local_variant_built_confirmation_pending"
+  },
+  "files": {
+    "metadata": {
+      "bytes": 805,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_anchored_astra_structural_v23/kernel-metadata.json",
+      "sha256": "990b2251dda417aff21a5a76ff31c8641d2893221bed4f4e82a209829295f77b"
+    },
+    "notebook": {
+      "bytes": 133842,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_anchored_astra_structural_v23/source.ipynb",
+      "sha256": "aae8f2c366d0cf5076c4903bec20cf20814005665e669bfaae68d32f73ff6504"
+    },
+    "readme": {
+      "bytes": 451,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_anchored_astra_structural_v23/README.md",
+      "sha256": "f2f63cb1d61cc31215ced76350319024811f3c69bb964918394d4f10a0760e11"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-d4-adapter-anchored-astra-structural-v23",
+  "kernel_title": "ARC2 D4 Anchored Astra Structural V23",
+  "schema_version": 1,
+  "structural_v23": {
+    "attempt_1_frozen": true,
+    "attempt_2_only": true,
+    "claim_boundary": "The two structural gains were measured on the frozen neural control. The adapter segment retains its separate held-out evidence and was not re-estimated from this overlay.",
+    "d4_priority": true,
+    "fail_open": true,
+    "public_evaluation": {
+      "activations": [
+        "b9e38dc0_0",
+        "db695cfb_0"
+      ],
+      "gains": [
+        "b9e38dc0_0",
+        "db695cfb_0"
+      ],
+      "losses": [],
+      "outputs": 172,
+      "tasks": 120
+    },
+    "source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_structural_v23_experts.py",
+    "source_sha256": "c74e5b8cb88cfe026f2550bde3ba31a6878ff0d458b57e19249e4bc16911ace3"
+  },
+  "template_construction_checks": {
+    "adapter_bundle_digest_pinned": true,
+    "adapter_bundle_predecompressed_once": true,
+    "adapter_pass_matches_observed_a_seeds": true,
+    "adapter_platform_expansion_fallback": true,
+    "astra_attempt2_only": true,
+    "attempt1_frozen": true,
+    "attempt1_pinned": true,
+    "base_global_weights_present": true,
+    "base_tail_preserved": true,
+    "cell_count_15": true,
+    "dev_panel_exercises_diversity": true,
+    "dev_tasks_exact": true,
+    "fail_open": true,
+    "fail_open_adapter_load": true,
+    "metadata_dataset_exact": true,
+    "metadata_kernel_id_exact": true,
+    "metadata_title_exact": true,
+    "new_dataset_present": true,
+    "new_sha_present": true,
+    "no_credentials": true,
+    "old_dataset_absent": true,
+    "old_sha_absent": true,
+    "pass_c_adapter_selected": true,
+    "residual_uncertainty_not_settled": true,
+    "selector_module_present": true
+  },
+  "template_evidence": {
+    "eight_task_adapter_score": 35.41666666666667,
+    "eight_task_control_score": 22.916666666666664,
+    "eight_task_gained": [
+      "31f7f899_0"
+    ],
+    "eight_task_lost": [],
+    "independent_confirmation": "research/ARC2_ADAPTER_CONFIDENT_NOVELTY_EVAL16_20261101.json"
+  },
+  "treatment": {
+    "adapter_confident_contested_tail": true,
+    "adapter_dataset": "intoxicatinglips/arc2-nabidnur-holdout760-d4-r256",
+    "astra_fail_open_attempt2_only": true,
+    "attempt1_frozen": true,
+    "base_main_pass": true,
+    "base_uncertain_tail_pass": true,
+    "confident_novelty_attempt2": true
+  },
+  "variant": {
+    "adapter_dataset": "intoxicatinglips/arc2-nabidnur-holdout760-d4-r256",
+    "adapter_sha256": "2d4d09798c6f279db4d5f0e6e1c9019d38c36451b66d2dde7ac2fcf048fa6d82",
+    "dev_tasks": [
+      "31f7f899",
+      "135a2760",
+      "8e5c0c38"
+    ],
+    "kernel_id": "intoxicatinglips/arc2-d4-adapter-anchored-astra-structural-v23",
+    "kernel_title": "ARC2 D4 Anchored Astra Structural V23",
+    "selector": "anchored adapter novelty",
+    "template": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_d4_adapter_diversity_astra",
+    "template_adapter_sha256": "e975ff4847fba125b210546ea9090d4466fabab22828dc108eb37b49ac3b8546",
+    "template_dataset": "intoxicatinglips/arc2-nabidnur-sft-rot4-r256"
+  }
+}

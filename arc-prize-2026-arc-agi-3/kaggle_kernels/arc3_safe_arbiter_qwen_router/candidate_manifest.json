@@ -1,0 +1,61 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_safe_arbiter_qwen_router",
+  "claim_boundary": "The Qwen component has no observed causal action divergence from the H84 control at matching board/level states. The tree arbiter remains independently evidenced, but the Qwen router is held. No push or dev is authorized.",
+  "components": {
+    "qwen_advisor": {
+      "activation": "tree_margin < 0.25",
+      "behavioral_followthrough": {
+        "accepted_with_recommendation_in_next_batch": 6,
+        "dangerous_followed_game_over_actions_blocked": 2,
+        "followed_actions_kept_at_margin_0_3": 1
+      },
+      "budgets": {
+        "max_calls_per_game": 3,
+        "max_calls_per_level": 2
+      },
+      "evidence_vetoes": [
+        "noop",
+        "game_over"
+      ],
+      "gate_evidence": "research/ARC3_H87_QWEN_ADVISOR_GATE_20261031.json",
+      "min_margin": 0.3,
+      "prior_active_dev": {
+        "control_mean_rhae": 65.144,
+        "mean_rhae": 77.183,
+        "paired_mean_delta": 12.038,
+        "tu93_gate_failure": -3,
+        "wins_ties_losses": [
+          5,
+          4,
+          1
+        ]
+      },
+      "routing_overlap": "research/ARC3_QWEN_TREE_ROUTING_OVERLAP_20261031.json",
+      "runtime_audit": "research/ARC3_SAFE_ARBITER_QWEN_ROUTER_RUNTIME.json",
+      "skip_single_control": true,
+      "source_sha256": "48967c816c558f7d7338821a684fb0ef0eb48ceab36ac6a8946b4e12c092d577"
+    },
+    "tree_safe_arbiter": {
+      "authority": "margin >= 0.25 pre-execution replacement",
+      "evidence": "research/ARC3_TREE_EFFECT_SAFE_ARBITER_20261031.md"
+    }
+  },
+  "control": {
+    "candidate": "arc3_agi_boys_tree_effect_safe_arbiter",
+    "dev_mean_rhae": 71.082,
+    "dev_wins": 5,
+    "notebook_sha256": "6ede3ffd7af3b8fdedd8c3787d03e94861ff56154794f2f607feee9e9ae9a1cc"
+  },
+  "created_at": "2026-10-31T04:23:00.723101+00:00",
+  "kernel_id": "intoxicatinglips/arc3-safe-arbiter-qwen-router",
+  "kernel_title": "ARC3 Safe Arbiter Qwen Router",
+  "promotion_status": "held_after_qwen_attribution_rejection",
+  "routing_contract": "High-confidence tree advice remains authoritative and bypasses Qwen inference. Qwen runs only below tree margin 0.25, applies evidence and first-token-margin gates, and remains advisory.",
+  "schema_version": 1,
+  "validation": "validation.json"
+}

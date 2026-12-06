@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-10-23T18:30:02.188002+00:00",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_up4",
+  "base_candidate": "candidate_duck_memory",
+  "mechanism": "solved-level memory + visual upscale 4",
+  "control_switch": "ARC3_MULTIMODAL_UPSCALE=10",
+  "candidate_switch": "ARC3_MULTIMODAL_UPSCALE=4",
+  "rationale": "Image tokens are 13.47% of prompt tokens at 10x in the completed memory dev. VISTA reports 4x/8x near 8x image quality with about 75% fewer image tokens; this remains a hypothesis for Qwen.",
+  "files": {
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_up4/candidate_duck_memory_up4.ipynb",
+      "sha256": "ad7afed3b9ed328640eee77e240d83dfff20d56baec73e8ed91bba89c033b84b"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_up4/kernel-metadata.json",
+      "sha256": "30c295bacdedfd9aa5627e3b1386c3df5c608b8b0b8f6668d2b67ae39a2d7321"
+    }
+  }
+}

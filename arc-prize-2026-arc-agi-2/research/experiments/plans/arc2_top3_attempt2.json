@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_TOP3_ATTEMPT2",
+  "registered_at_utc": "2026-11-01T05:58:00Z",
+  "status": "rejected",
+  "hypothesis": "When the second KGMon candidate is displaced, the third candidate can recover a task-specific exact output while preserving the 24-task control.",
+  "rule": "Keep attempt 1 fixed; replace attempt 2 with the third distinct KGMon candidate whenever one exists.",
+  "results": {
+    "d4_confirmation_24": {
+      "delta_task_units": 1.0,
+      "changed_outputs": 9,
+      "gains": [
+        "3e980e27_0"
+      ],
+      "losses": []
+    },
+    "public_evaluation_120": {
+      "delta_task_units": -2.5,
+      "changed_outputs": 122,
+      "gains": [
+        "b6f77b65_0",
+        "c7f57c3e_0",
+        "dfadab01_0"
+      ],
+      "losses": [
+        "0934a4d8_0",
+        "2ba387bc_0",
+        "2d0172a1_0",
+        "36a08778_1",
+        "4c3d4a41_1",
+        "8e5c0c38_1",
+        "b6f77b65_2",
+        "d8e07eb2_0"
+      ]
+    }
+  },
+  "decision": "kill",
+  "reason": "The 24-task rescue is a single-panel coincidence. Applying the same rank change broadly destroys eight public solved outputs.",
+  "external_action": "none"
+}

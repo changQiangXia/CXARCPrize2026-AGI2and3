@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-10-22T19:12:19.474438+00:00",
+  "panel": "public_full",
+  "plan_id": "arc3-memory-ab-8p",
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "target_passes": 8,
+  "variants": {
+    "control": {},
+    "memory": {}
+  }
+}

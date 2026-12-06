@@ -1,0 +1,13 @@
+{
+  "arm": "retry_guard_on",
+  "claim_boundary": "Local matched arm only. No complete-game result or score gain is implied.",
+  "created_at": "2026-10-25T14:27:57.976567+00:00",
+  "files": {
+    "metadata_sha256": "0ab82c72028184b7b2250f58f2e1441ea38946dc67f98ac8001c198410696415",
+    "notebook_sha256": "3ee79b035a23b98c366090255b63831b4485d3568b735f09b919c52e5098380f",
+    "runtime_module_sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a"
+  },
+  "phase_guard": "1",
+  "retry": "1",
+  "schema_version": 1
+}

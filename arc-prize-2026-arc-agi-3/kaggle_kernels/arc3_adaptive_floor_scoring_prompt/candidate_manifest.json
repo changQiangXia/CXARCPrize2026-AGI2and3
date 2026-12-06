@@ -1,0 +1,51 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_scoring_prompt",
+  "claim_boundary": "Prompt-level hypothesis only. No remote dev or score exists for this scoring-prompt candidate.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+    "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+    "version": 1
+  },
+  "created_at": "2026-10-28T19:22:25.735429+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_scoring_prompt/kernel-metadata.json",
+      "sha256": "c4b0b271a794b6d6a6c5124c569e4d05de68957bc51c318de1d5978b1f7d0e7e"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_scoring_prompt/arc3_adaptive_floor_scoring_prompt.ipynb",
+      "sha256": "7d18e97d490173ba2f22661980d251a26302aea8944a2b16374ff01aff032ac9"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_scoring_prompt/README.md",
+      "sha256": "0f6fed22a35963262b8a2cb65027bd972c71605928ec352aa2e918b39463190d"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-scoring-prompt",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Scoring Prompt",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "env": "ARC3_SYSTEM_PROMPT_PREFIX",
+    "name": "competition_scoring_and_pacing_prompt",
+    "prompt_chars": 550,
+    "prompt_sha256": "e64c292d015cff596e32b1a473888e3c7e475e83ecbad55c387886ef2cc88aad",
+    "source": "Kaggle ARC3 discussion 743060, evidence class: source-claimed single hidden run",
+    "source_model_mismatch": "The public result used Qwen3.8-27B FP8; this candidate uses Flash-Next W4A16."
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 665744
+  }
+}

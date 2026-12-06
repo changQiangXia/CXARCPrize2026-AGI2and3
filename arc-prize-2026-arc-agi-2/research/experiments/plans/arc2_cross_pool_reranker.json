@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T08:11:27Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_CROSS_POOL_RERANKER",
+  "status": "held_requires_independent_panel",
+  "hypothesis": "A low-capacity task-disjoint model over incumbent-pass ranks, cross-seed ranks, exact-grid support, and score margins can choose a useful attempt 2 from the union candidate pool without losing incumbent-correct outputs.",
+  "mechanism": "Keep attempt 1 fixed. Add the incumbent attempt 2 itself to the candidate set. Rank candidates with an L2-regularized pointwise correctness model trained only on other task folds, then optionally restrict replacement to candidates appearing in an NVARC seed top-2.",
+  "inputs": [
+    "research/submission_local_astra.json",
+    "incumbent Pass A candidate files under kaggle_kernels/candidate_nvarc_adaptive/local_work/full_eval_passA",
+    "research/vendor/nvarc-harness/runs/s0/cands_seed0.tar",
+    "research/vendor/nvarc-harness/runs/s1/cands_seed1.tar",
+    "public 120-task evaluation labels for task-disjoint model fitting and offline scoring"
+  ],
+  "compute": {
+    "gpu": false,
+    "training": "small CPU logistic selector only",
+    "kaggle_network": false,
+    "seconds_budget": 300
+  },
+  "mde_points": 2.5,
+  "required_gates": {
+    "robustness": [
+      "mean delta across ten independent task-disjoint fold partitions is at least 2.5 points",
+      "minimum partition delta is positive",
+      "no partition loses more than one known-correct output"
+    ],
+    "precision": [
+      "known replacement precision is at least 10 percent",
+      "the gain is not merely hidden by incumbent attempt 1 on almost every output"
+    ],
+    "transfer": [
+      "a transformed or otherwise held-out task panel remains positive",
+      "the frozen production selector and feature schema are unchanged after panel evaluation"
+    ]
+  },
+  "decision": {
+    "candidate": "A held treatment is permitted only after independent-panel confirmation; no dev request follows from public OOF score alone.",
+    "kill": "Reject if the apparent gain is sensitive to C or top-k, if replacement precision remains near chance, or if the independent-panel result is non-positive.",
+    "claim_boundary": "The cross-pool complementarity was observed before this audit. Task-disjoint OOF reduces but does not eliminate selector optimism."
+  },
+  "result": {
+    "recorded_at": "2026-10-31T08:12:00Z",
+    "candidate_rows": 2776,
+    "positive_candidate_rows": 72,
+    "open_model_c0.01": {
+      "mean_delta_points": 3.125,
+      "min_delta_points": 2.5,
+      "max_loss_outputs": 2,
+      "mean_replacement_precision": 0.056
+    },
+    "any_seed_top2_c0.01": {
+      "mean_delta_points": 3.277777777777776,
+      "min_delta_points": 2.777777777777775,
+      "max_loss_outputs": 1,
+      "mean_replacement_precision": 0.05719515492593341
+    },
+    "both_seed_top2_c0.01": {
+      "mean_delta_points": 1.25,
+      "min_delta_points": 1.25,
+      "max_loss_outputs": 0,
+      "mean_replacement_precision": 0.068
+    },
+    "canonical_open": {
+      "delta_points": 3.194444444444443,
+      "bootstrap_95_ci_points": [
+        0.4166666666666667,
+        6.666666666666667
+      ],
+      "changed_outputs": 100,
+      "correct_replacements": 6,
+      "lost": [
+        "36a08778_1"
+      ]
+    },
+    "independent_panel_confirmed": false,
+    "decision": "held_requires_independent_panel",
+    "artifact": "research/ARC2_CROSS_POOL_RERANKER_20261031.json"
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "source": "all archived ARC3 public-event logs available on 2026-10-31",
+  "model": "models/arc3_counterfactual_direction_effect_trees_v4.json",
+  "selection": {
+    "advisor_triggered": true,
+    "margin_min": 0.25,
+    "actual_action_primitive": true,
+    "production_fallback_differs": true,
+    "space_reordered": true
+  },
+  "cases": [
+    {
+      "case_id": "cache_safe_v11_ar25_action_25",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 25,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.3083804298726074,
+      "event_path": "remote_outputs/arc3_agi_boys_cache_safe_v11_success/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "h84_ar25_action_20",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 20,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.30541939608978297,
+      "event_path": "remote_outputs/arc3_h84_control_v1/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "h87_v1_ar25_action_22",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 22,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.318689126343609,
+      "event_path": "remote_outputs/arc3_h87_qwen_advisor_v1/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "h87_v2_ar25_action_25",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 25,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.318689126343609,
+      "event_path": "remote_outputs/arc3_h87_qwen_advisor_v2/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "h87_v3_ar25_action_22",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 22,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.3063357376652396,
+      "event_path": "remote_outputs/arc3_h87_qwen_advisor_v3/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "h87_v4_ar25_action_39",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 39,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.33654439932800717,
+      "event_path": "remote_outputs/arc3_h87_qwen_advisor_v4/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "h87_v7_ar25_action_18",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 18,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.3199157476780756,
+      "event_path": "remote_outputs/arc3_h87_qwen_advisor_v7/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "h87_v8_ar25_action_26",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 26,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.3170704135498368,
+      "event_path": "remote_outputs/arc3_h87_qwen_advisor_v8/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "memory_off_ar25_action_30",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 30,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.32310824453832676,
+      "event_path": "remote_outputs/memory_attribution_off_v1_stage0/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "memory_on_ar25_action_19",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 19,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.318689126343609,
+      "event_path": "remote_outputs/memory_attribution_on_v6_stage0/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "memory_v3_ar25_action_19",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 19,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.318689126343609,
+      "event_path": "remote_outputs/memory_candidate_dev_v3/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    },
+    {
+      "case_id": "memory_v3_retry_ar25_action_19",
+      "game": "ar25",
+      "game_id": "0c556536",
+      "action_num": 19,
+      "requested_action": "UP",
+      "replacement_action": "RIGHT",
+      "margin": 0.318689126343609,
+      "event_path": "remote_outputs/memory_candidate_dev_v3_retry/artifacts/ar25-0c556536_p0_events.jsonl",
+      "recorded_branch": "requested"
+    }
+  ]
+}

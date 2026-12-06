@@ -1,0 +1,84 @@
+{
+  "arms": {
+    "probe_guard_off": {
+      "metadata_sha256": "aded9ddfda49785a6ced92b24cb1bb43ab6820a4c18b4d93d85159e2bbfbcc36",
+      "notebook_sha256": "998f11ea9177212ca70709469ceca4c3a936a0ca7c0ef869ff9432d27fcee6d5",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_phase_guard_arms/probe_guard_off",
+      "phase_guard": "0",
+      "retry": "0",
+      "runtime_module_sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a",
+      "slug": "arc3-phase-guard-probe-control",
+      "title": "ARC3 Phase Guard: Probe Control"
+    },
+    "probe_guard_on": {
+      "metadata_sha256": "16b217cfc3e72ba36dbbdc92ecf234d75ac37130462ce7d898e352a925e398ba",
+      "notebook_sha256": "45c9460e1c6543f3aeaa65b3df5001d884dc50dd4b3f8d726ebfa0f3c4d2c883",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_phase_guard_arms/probe_guard_on",
+      "phase_guard": "1",
+      "retry": "0",
+      "runtime_module_sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a",
+      "slug": "arc3-phase-guard-probe-on",
+      "title": "ARC3 Phase Guard: Probe Plus Guard"
+    },
+    "retry_guard_off": {
+      "metadata_sha256": "2f6e7a64ba0e5070d6b4f11a2888014b1462ec53798d37cd09cd32971742faa8",
+      "notebook_sha256": "b8ab548322f6a5b9455c76d5dd6b853c71638860519dcf634839f4a49929fb11",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_phase_guard_arms/retry_guard_off",
+      "phase_guard": "0",
+      "retry": "1",
+      "runtime_module_sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a",
+      "slug": "arc3-phase-guard-retry-control",
+      "title": "ARC3 Phase Guard: Retry Control"
+    },
+    "retry_guard_on": {
+      "metadata_sha256": "0ab82c72028184b7b2250f58f2e1441ea38946dc67f98ac8001c198410696415",
+      "notebook_sha256": "3ee79b035a23b98c366090255b63831b4485d3568b735f09b919c52e5098380f",
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_phase_guard_arms/retry_guard_on",
+      "phase_guard": "1",
+      "retry": "1",
+      "runtime_module_sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a",
+      "slug": "arc3-phase-guard-retry-on",
+      "title": "ARC3 Phase Guard: Retry Plus Guard"
+    }
+  },
+  "base_artifacts": {
+    "metadata_sha256": "4fa022b68ce0a5179ce8a82b27b363a5e0f8c536716378dea6e49f531fdddbe2",
+    "notebook_sha256": "f32bf592c1238801fe891c9e20c5f0a8f6605c093d335cd7f29706ed10d8afd5",
+    "runtime_module_sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a"
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_minimal",
+  "claim_boundary": "Local four-arm packaging for a later matched phase-guard test. No kernel has been pushed or run remotely.",
+  "created_at": "2026-10-25T14:27:57.976567+00:00",
+  "experiment": {
+    "comparisons": [
+      [
+        "probe_guard_off",
+        "probe_guard_on"
+      ],
+      [
+        "retry_guard_off",
+        "retry_guard_on"
+      ],
+      [
+        "probe_guard_off",
+        "retry_guard_off"
+      ],
+      [
+        "probe_guard_on",
+        "retry_guard_on"
+      ]
+    ],
+    "design": "retry x phase_guard with probe and RESET exposure fixed on",
+    "fixed": {
+      "ARC3_FIRST_ACTION_GUARD": "0",
+      "ARC3_HP_EARLY_FORK": "0",
+      "ARC3_HYPOTHESIS_PROBE": "1",
+      "ARC3_IMMEDIATE_REPEAT_LATCH": "0",
+      "ARC3_PHASE_FAILURE_HINTS": "0",
+      "EXPOSE_RESET": "1"
+    },
+    "target_passes_per_arm": 4
+  },
+  "output_dir": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_phase_guard_arms",
+  "schema_version": 1
+}

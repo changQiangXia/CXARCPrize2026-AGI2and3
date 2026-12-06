@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-25T14:46:00Z",
+  "plan_id": "composite-merged-nonregression-8p",
+  "status": "local_ready_remote_not_started",
+  "question": "Is the merged deterministic candidate non-inferior to exact memory-v3 on the same panel?",
+  "panel": "stable_screen",
+  "minimum_passes": 8,
+  "margin_rhae": 0.5,
+  "arms": {
+    "control": {
+      "candidate": "ARC3 Nonregressive V3 Control",
+      "kernel": "intoxicatinglips/arc3-nonregressive-v3-control",
+      "known_version": null,
+      "run_dirs": []
+    },
+    "treatment": {
+      "candidate": "ARC3 Nonregressive Memory Composite Merged",
+      "kernel": "intoxicatinglips/arc3-nonregressive-memory-composite-merged",
+      "profile": "merged",
+      "run_dirs": []
+    }
+  },
+  "gate": "src/arc3_nonregression_gate.py",
+  "requirements": [
+    "same games and pass count",
+    "valid records with no crashed/error/failed/exception state",
+    "level-1 coverage does not regress",
+    "no game loses two levels",
+    "paired RHAE confidence lower bound is not below -0.5",
+    "circuit breakers remain untriggered",
+    "no status-file concurrency crash recurs"
+  ],
+  "claim_boundary": "Preregistration only. No remote run or competition submission is authorized."
+}

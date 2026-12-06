@@ -1,0 +1,101 @@
+{
+  "base_candidate": "candidate_duck_memory",
+  "base_public_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_stack",
+  "candidate_switch": "ARC3_HYPOTHESIS_PROBE=1",
+  "click_operator_audit": "research/ARC3_CLICK_OPERATOR_AUDIT.md",
+  "click_ranker_audit": "research/ARC3_CLICK_RANKER_AUDIT.md",
+  "control_switch": "ARC3_HYPOTHESIS_PROBE=0",
+  "created_at": "2026-10-25T13:22:53.483568+00:00",
+  "early_fork_audit": "research/ARC3_EARLY_FORK_OPERATOR_AUDIT.md",
+  "evidence_audit": "research/ARC3_STATE_EVIDENCE_AUDIT_20261024.md",
+  "files": {
+    "early_fork_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_EARLY_FORK_OPERATOR_AUDIT.json",
+      "sha256": "b939069012eb5e12cadaa56c36ec44378d76929235d90da6a695bdb578eaeecf"
+    },
+    "hypothesis_probe_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_level1_retry_probe.py",
+      "sha256": "f7c5910402e3babf83cbed00000f13c142838ff401e679c21d077fcd9ce35ee0"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_stack/kernel-metadata.json",
+      "sha256": "4df89e84000114a17bba816bea6785b9a7b9fb3b5c7e66b15e0e2592a96cf567"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_stack/candidate_duck_memory_fork_retry_stack.ipynb",
+      "sha256": "dfd5f90d6d54a260f3081f94085983518100b25a792f79da3e5ef54a4259dcff"
+    },
+    "reset_semantics_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_RESET_SEMANTICS_AUDIT.json",
+      "sha256": "8d90bb3725544e970d08638237ad507ff818dc82315d1c34024797732e86e74a"
+    },
+    "retry_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_LEVEL1_RETRY_AUDIT.json",
+      "sha256": "fed7c6358e014571b72124b8ecf73dfb8f59a3bf72254cdab578c299301f1a83"
+    },
+    "state_evidence_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_state_evidence.py",
+      "sha256": "33a45ac0c29fbd9ba972aedb23f5029ab6a8e19f43bdae90bb01319e34423084"
+    }
+  },
+  "matched_fork_control": "ARC3_HP_EARLY_FORK=0",
+  "matched_fork_treatment": "ARC3_HP_EARLY_FORK=1",
+  "matched_retry_control": "ARC3_HP_LEVEL1_RETRY=0",
+  "matched_retry_treatment": "ARC3_HP_LEVEL1_RETRY=1",
+  "mechanism": "one early level-1 goal fork after eight actions and one once-per-game level-1 RESET after 140 actions without completion, completion-first persistent-cycle and stagnation checkpoints, state-conditioned stable-control continuation, compiled action-effect operators, spatial-repeat click targeting, unique same-shape click successors, INTERACT-guarded mixed-modality targeting, deterministic grid evidence, probe-outcome feedback, compact carryover, and one-action probe",
+  "mixed_modality_audit": "research/ARC3_CLICK_OPERATOR_MIXED_AUDIT.md",
+  "per_game_metrics_dir": "/kaggle/working/hypothesis_probe_metrics",
+  "ranking_audit": "research/ARC3_OPTIMAL_ROUTE_RANKING_AUDIT.md",
+  "reset_exposure_switch": "EXPOSE_RESET=1",
+  "reset_semantics_audit": "research/ARC3_RESET_SEMANTICS_AUDIT.md",
+  "source_audit": "research/ARC3_LEVEL1_RETRY_AUDIT.md",
+  "status_artifact": "/kaggle/working/hypothesis_probe_install_status.json",
+  "trigger_policy": {
+    "action_effect_compiler": true,
+    "action_effect_window": 32,
+    "allow_compact_border_objects": true,
+    "carry_checkpoint": true,
+    "click_operator": "non-HUD components with spatial-repeat continuation",
+    "context_drain": true,
+    "control_first_modality": true,
+    "cycle_confirmations": 4,
+    "cycle_min_actions": 8,
+    "early_fork": true,
+    "early_fork_actions": 8,
+    "early_fork_retry_after_failure": true,
+    "early_fork_scope": "level_1_only",
+    "evidence": true,
+    "exclude_border_hud_components": true,
+    "inverse_control_inference": true,
+    "last_click_modality_priority": "repeat or unique same-shape successor only when INTERACT is unavailable and state is safe",
+    "level1_retry": true,
+    "level1_retry_actions": 140,
+    "level1_retry_followup": true,
+    "level1_retry_forced_action": "RESET",
+    "level1_retry_max_per_game": 1,
+    "level1_retry_scope": "level_1_only",
+    "level1_retry_visible_verification": true,
+    "max_action_effect_chars": 420,
+    "max_carry_chars": 250,
+    "max_click_probes": 1,
+    "max_click_repeat_distance": 16,
+    "max_control_probes": 2,
+    "max_evidence_chars": 1600,
+    "max_probes_per_level": 2,
+    "new_level": false,
+    "no_progress_actions": 50,
+    "persistent_cycle": true,
+    "probe_feedback": true,
+    "probe_priority": [
+      "continue stable control unless cycle/HUD/noop",
+      "mixed",
+      "changes",
+      "inferred",
+      "untried"
+    ],
+    "repeat_actions": 180,
+    "repeat_guard": true,
+    "unique_same_shape_successor": true
+  }
+}

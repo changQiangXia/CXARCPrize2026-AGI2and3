@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-length-stub-vs-scoring-prompt-dev-1p",
+  "created_at_utc": "2026-10-29T10:20:00Z",
+  "created_at_utc_plus_8": "2026-10-29T18:20:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-safe",
+      "notebook_sha256": "6f18fa265630cea0d500a52f4877ceb8e1399609f30409530bc40c220fb4b3a4",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, scheduler, memory, vision, and harness patch",
+    "only ARC3_SYSTEM_PROMPT_PREFIX differs",
+    "summary remains disabled",
+    "adaptive controller remains absent",
+    "length retry and dead-reasoning stub are active in both arms",
+    "no incumbent full win becomes a non-win",
+    "completed levels and paired score are compared",
+    "record action count, tokens, context trims, and wall-clock per game",
+    "no fatal startup, worker, timeout, OOM, or shared-scorecard regression"
+  ],
+  "kill_rule": "Reject if an incumbent full win or two or more completed levels are lost, the prompt reduces total completed levels without a score gain greater than the paired confidence interval, or the run has any systemic failure.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "Public discussion 743060 is source-claimed single-run evidence on another model.",
+    "No remote dev or score exists for this matched pair.",
+    "This plan does not authorize competition submission."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_composite",
+  "claim_boundary": "Public toolkit integration and local component verification only. No remote dev or hidden-score evidence exists for H81.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+    "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8"
+  },
+  "created_at": "2026-10-29T16:51:26.725999+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_composite/kernel-metadata.json",
+      "sha256": "7b9edf29bb686d775eaa34a84e0e415b5008a46b0b6e1ebcd333e4b99a8a1566"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_composite/arc3_adaptive_toolkit_composite.ipynb",
+      "sha256": "8f6dd5a5c8daf70b80cec5bb53851f9d306c341b3b018b2ebb16e0876b97c438"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_toolkit_composite/README.md",
+      "sha256": "fd9992b531f87e72cb00c00e093842b1528a9579ec8a83fe066314466be243a5"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-adaptive-toolkit-composite",
+  "kernel_title": "ARC3 Adaptive Toolkit Composite",
+  "preserved": {
+    "adaptive_context_disabled": true,
+    "dead_reasoning_stub": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "length_retry_patch": true,
+    "scored_memory_byte_exact": true,
+    "scoring_and_pacing_prompt": true,
+    "solved_memory_exact": true,
+    "startup_hardening": true,
+    "summary_disabled": true
+  },
+  "public_source": {
+    "kernel": "laimerbotrolenk/lb-score-31-21",
+    "notebook": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/public_arc3/laimerbotrolenk_lb-score-31-21-v2/v002__scriptVersionId-361078328/source.ipynb",
+    "notebook_sha256": "7b7f3f45271cc94bc0794ae555c226d87a6d8d064cefa5379d9eed9c46039090",
+    "runtime_source_sha256": "ef5d6d73e029cdbde45275cd9b7c49b05729ae3b67b4421e23c938551b36d767",
+    "scores": {
+      "v1": 30.58,
+      "v2": 31.21,
+      "v3": 28.09
+    },
+    "tools_source_sha256": "ae8ecffb0d1d984f4b9c58b1b0ecbfdcfbfabee652899406b1e902212429441f"
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "activation_cell": 24,
+    "fail_open": true,
+    "memory_limit_bytes": 16384,
+    "module_paths": [
+      "/kaggle/arc3_adaptive_tools.py",
+      "/kaggle/arc3_adaptive_runtime.py"
+    ],
+    "name": "adaptive_planning_toolkit",
+    "tools": [
+      "board",
+      "scene",
+      "route",
+      "bounded_search",
+      "solve_toggle",
+      "check_model",
+      "follow_plan",
+      "notes"
+    ],
+    "verified_executor_max_actions": 6
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 649699
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-10-23T18:22:37.439577+00:00",
+  "experiment": {
+    "candidate": "kaggle_kernels/candidate_duck_memory_predgate",
+    "candidate_sha256": "c8e3d077c589b3adf65c4f515055448b0ddaed20db99158290dc65534b4a1966",
+    "control": "ARC3_PREDICTION_GATE=0",
+    "treatment": "ARC3_PREDICTION_GATE=1",
+    "primary_metric": "mean RHAE over the paired stable_screen panel",
+    "mde": ">= +1.0 mean RHAE or >= +2 completed levels",
+    "coverage_gate": "prediction coverage >= 99%",
+    "observability": "persist per-step prediction grades, rejected-call counts, executed coverage, and overall coverage to /kaggle/working/prediction_gate_metrics.json",
+    "startup_canary": "run four real sandbox scenarios at notebook startup and fail closed if any check fails",
+    "token_gate": "tokens/action increase <= 15% unless completion improves",
+    "reliability_gate": "zero zero-first-action games and zero timeout/artifact regressions",
+    "kill_rule": "reject if prediction parsing/coverage is below 99%, completion fails to improve while tokens/action rise over 15%, or zero-first-action/timeout games increase",
+    "claim": "Mandatory code-graded predictions reduce commitment to a wrong early goal hypothesis and stop a bad batch at the first mismatch.",
+    "evidence": "Public controlled analysis locates failures at early goal judgement; local pure and sandbox tests prove malformed predictions cost zero actions and batch execution stops at the first mismatch. This is a hypothesis for hidden transfer, not a score result."
+  },
+  "panel": "stable_screen",
+  "plan_id": "prediction-gate-memory-ab-4p",
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "target_passes": 4,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  }
+}

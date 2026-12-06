@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-10-24T20:42:00Z",
+  "experiment": {
+    "candidate": "kaggle_kernels/candidate_duck_memory_level1_retry",
+    "candidate_sha256": "3949d6926bf61d377f7133120923a13c180627479c49c708d2a6b592ac0fa77d",
+    "control": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_LEVEL1_RETRY=0",
+    "treatment": "ARC3_HYPOTHESIS_PROBE=1 ARC3_HP_LEVEL1_RETRY=1",
+    "primary_metric": "paired mean RHAE over the fixed stable_screen panel",
+    "secondary_metrics": [
+      "net completed levels",
+      "level-1 coverage",
+      "retry trigger count",
+      "forced RESET acceptance",
+      "post-reset level-1 completion",
+      "retry checkpoint blocks",
+      "actions per game",
+      "tokens per action"
+    ],
+    "mde": ">= +1.0 mean RHAE and >= +2 net completed levels",
+    "confidence_gate": "game-cluster paired bootstrap 95% lower bound > 0",
+    "retry_gate": "at least 95% of triggered retries execute exactly one RESET, at most one retry per game, and no repeated retry",
+    "kill_rule": "reject on failed RESET contract, repeated retry blocks, level-1 coverage regression, successful-level resets followed by higher failure, one-game/pass dependence, timeout or artifact regression, or no completion gain after four passes",
+    "evidence": "Tufa 25x20 independent-pass proxy at budget 150: one-attempt expected level-1 coverage 12.40 games, two attempts 15.35, gain +2.96 (+23.8%), game-bootstrap lower +0.08. A first-level score proxy charging RESET and second-attempt actions moves 35.442 -> 35.792 with 20 wins, 0 losses, 5 ties. This is not a same-context reset estimate."
+  },
+  "panel": "stable_screen",
+  "plan_id": "level1-retry-memory-ab-4p",
+  "schema_version": 1,
+  "seeds": [0, 1, 2, 3],
+  "target_passes": 4
+}

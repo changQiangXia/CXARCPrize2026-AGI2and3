@@ -1,0 +1,35 @@
+{
+  "arm": "full",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/frontier_factorial/full",
+  "created_at": "2026-10-26T17:29:01.778544+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/frontier_factorial/full/kernel-metadata.json",
+      "sha256": "222aed6e1c866f25f0f37246c3cd013131b40893526e76eba5f48780ad713486"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/frontier_factorial/full/candidate_duck_frontier_arm_full.ipynb",
+      "sha256": "a6b63fbd06c3d89f9ba144a5a1c9278986490955053eb1b6438ea6eedac03b80"
+    }
+  },
+  "matched_factors": {
+    "model_and_serving": "frozen",
+    "probe_memory_fork_retry": true,
+    "transient_layers": {
+      "evidence": true,
+      "runtime_guards": true
+    }
+  },
+  "no_remote_dev_or_submission": true,
+  "source_full_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier",
+  "switches": {
+    "ARC3_EPISODIC_MEMORY": "1",
+    "ARC3_FIRST_ACTION_GUARD": "1",
+    "ARC3_IMMEDIATE_REPEAT_LATCH": "1",
+    "ARC3_NOOP_REPEAT_GUARD": "1",
+    "ARC3_PREDICTION_GATE": "1",
+    "ARC3_REPEAT_STATE_GUARD": "1",
+    "ARC3_RUNTIME_POSTPROCESS": "1"
+  },
+  "title": "Full"
+}

@@ -1,0 +1,70 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "public_lb_plus_completed_levels",
+    "baseline_cv": 30.23,
+    "created_at": "2026-10-29 00:19:09"
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "adaptive context/image controller is fail-open and preserves v3 completed levels",
+      "mde": 0.0,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-10-29 00:19:10",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H2",
+      "claim": "adaptive context budget improves tokens per completed level without reducing level wins",
+      "mde": 0.5,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 3.0,
+      "registered_at": "2026-10-29 00:19:11",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H3",
+      "claim": "evidence-gated public trick profile adds net completed levels over adaptive-base",
+      "mde": 0.5,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 4.0,
+      "registered_at": "2026-10-29 00:19:12",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H4",
+      "claim": "public trick portfolio has zero stable-game regressions and no two-level loss",
+      "mde": 0.0,
+      "min_fold_wins": 5,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-10-29 00:19:13",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H5",
+      "claim": "dynamic image scale lowers image-token share by at least 20 percent without level loss",
+      "mde": 0.2,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-10-29 00:19:15",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H6",
+      "claim": "no-op guard blocks repeated exact actions without increasing tokens or lowering completed levels",
+      "mde": 0.0,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 2.0,
+      "registered_at": "2026-10-29 00:19:16",
+      "frozen": true,
+      "experiments": []
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "local_qwen_noop_action_accuracy",
+    "baseline_cv": 0.0,
+    "created_at": "2026-10-30 19:54:07"
+  },
+  "hypotheses": [
+    {
+      "id": "H90_prompt_proxy",
+      "claim": "Injecting the candidate top-two tree prior into the otherwise identical no-op prompt improves local Qwen3-1.7B action accuracy by at least 5 percentage points, game-balanced, without increasing invalid outputs.",
+      "mde": 0.05,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-30 19:54:07",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 0.3507208387942333,
+          "fold_deltas": [
+            0.0,
+            0.0,
+            0.0,
+            -0.2,
+            0.40366972477064217,
+            -1.0
+          ],
+          "cost_hours": 0.05,
+          "notes": "KILL: sample accuracy +0.30597 but game-macro -0.13272; 1 win/3 ties/2 losses; no invalid change. Weak-model prompt proxy does not justify promotion.",
+          "recorded_at": "2026-10-30 19:55:34"
+        }
+      ]
+    },
+    {
+      "id": "H91_explicit_choice",
+      "claim": "A stronger explicit-choice prompt using the production non-SPACE-reordered top two improves Qwen3-1.7B game-macro action accuracy by at least 5 percentage points versus the no-hint base, wins at least four of six games, loses no more than one game, and preserves zero invalid outputs.",
+      "mde": 0.05,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-10-30T16:43:49Z",
+      "frozen": true,
+      "decision_rule": "Require game-macro delta >= 0.05, at least 4 game wins, at most 1 loss, invalid_delta <= 0, and treatment adherence above the incumbent soft prompt.",
+      "kill": "Reject on any invalid increase, fewer than 4 wins, game-macro delta below 0.05, or adherence lower than the incumbent prompt.",
+      "status": "reject",
+      "experiments": [
+        {
+          "cv": 0.39475753604193975,
+          "fold_deltas": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.46788990825688076,
+            -1.0
+          ],
+          "cost_hours": 0.008,
+          "notes": "Sample accuracy rose by 36.57pp, but game-macro fell 8.87pp with 1 win/4 ties/1 loss. Reject under the pre-registered criterion.",
+          "recorded_at": "2026-10-30T16:50:00Z",
+          "artifact": "research/ARC3_TREE_PROMPT_VARIANTS_QWEN_20261031.json"
+        }
+      ]
+    },
+    {
+      "id": "H92_json_enum",
+      "claim": "Restricting the response enum to the production top two actions improves Qwen3-1.7B game-macro action accuracy by at least 5 percentage points versus the no-hint base, with at least four game wins and no more than one loss.",
+      "mde": 0.05,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-10-30T16:43:49Z",
+      "frozen": true,
+      "decision_rule": "Require game-macro delta >= 0.05, at least 4 game wins, at most 1 loss, invalid_delta <= 0, and response-schema adherence above the incumbent soft prompt.",
+      "kill": "Reject on any invalid increase, fewer than 4 wins, game-macro delta below 0.05, or schema adherence lower than the incumbent prompt.",
+      "status": "reject",
+      "experiments": [
+        {
+          "cv": 0.6666666666666666,
+          "fold_deltas": [
+            -0.14285714285714285,
+            1.0,
+            0.6,
+            0.0,
+            0.6422018348623852,
+            -1.0
+          ],
+          "cost_hours": 0.008,
+          "notes": "Largest observed gain: +56.72pp sample and +18.32pp game-macro, with 100% schema adherence. It still failed promotion because only 3 games improved, 1 tied, and 2 regressed; ar25 and wa30 were both fully lost. Keep as a diagnostic arm only.",
+          "recorded_at": "2026-10-30T16:50:00Z",
+          "artifact": "research/ARC3_TREE_PROMPT_VARIANTS_QWEN_20261031.json"
+        }
+      ]
+    },
+    {
+      "id": "H93_system_prior",
+      "claim": "Moving the production top-two prior into the system message improves Qwen3-1.7B game-macro action accuracy by at least 5 percentage points versus the no-hint base, with at least four game wins and no more than one loss.",
+      "mde": 0.05,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 0.1,
+      "registered_at": "2026-10-30T16:43:49Z",
+      "frozen": true,
+      "decision_rule": "Require game-macro delta >= 0.05, at least 4 game wins, at most 1 loss, invalid_delta <= 0, and system-prior adherence above the incumbent soft prompt.",
+      "kill": "Reject on any invalid increase, fewer than 4 wins, game-macro delta below 0.05, or adherence lower than the incumbent prompt.",
+      "status": "reject",
+      "experiments": [
+        {
+          "cv": 0.5094364351245085,
+          "fold_deltas": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1559633027522936,
+            0.0
+          ],
+          "cost_hours": 0.008,
+          "notes": "Safest prompt arm: +2.60pp game-macro, 1 win/5 ties/0 losses, zero invalid outputs. It missed the pre-registered +5pp MDE, so it is rejected as a gain claim but retained as a conservative fallback lead.",
+          "recorded_at": "2026-10-30T16:50:00Z",
+          "artifact": "research/ARC3_TREE_PROMPT_VARIANTS_QWEN_20261031.json"
+        }
+      ]
+    },
+    {
+      "id": "H94_margin_override",
+      "claim": "A hard arbiter that keeps the Qwen base action unless the production tree margin is at least 0.04 and then selects the reordered tree top action improves game-macro no-op action accuracy by at least 5 percentage points with at least four game wins and no game losses.",
+      "mde": 0.05,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 0.05,
+      "registered_at": "2026-10-30T16:55:00Z",
+      "frozen": true,
+      "decision_rule": "Treat the fixed 0.04 threshold as primary. Require game-macro delta >= 0.05, at least 4 wins, zero losses, and no invalid-action increase. Threshold sweep and leave-one-game-out are diagnostic only.",
+      "kill": "Reject on any game loss, fewer than 4 wins, macro delta below 0.05, or any invalid action.",
+      "status": "reject",
+      "experiments": [
+        {
+          "cv": 0.6,
+          "fold_deltas": [
+            -0.14285714285714285,
+            1.0,
+            0.2,
+            0.0,
+            0.6422018348623852,
+            -1.0
+          ],
+          "cost_hours": 0.01,
+          "notes": "Fixed production margin 0.04 hard override improved sample accuracy by 55.22pp and game-macro by 11.66pp, but only 3 games won, 1 tied, and 2 lost. ar25 and wa30 both regressed completely. A retrospective threshold of 0.25 removed losses but won only ls20 and sk48, and was not supported by the pre-registered rule. Leave-one-game-out threshold selection still lost wa30. Reject the arbiter.",
+          "recorded_at": "2026-10-30T16:56:00Z",
+          "artifact": "research/ARC3_TREE_PROMPT_VARIANTS_QWEN_20261031.json"
+        }
+      ]
+    }
+  ]
+}

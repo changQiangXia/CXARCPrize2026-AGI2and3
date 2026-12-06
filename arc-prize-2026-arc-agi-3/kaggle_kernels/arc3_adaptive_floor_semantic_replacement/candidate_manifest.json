@@ -1,0 +1,70 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_semantic_replacement",
+  "claim_boundary": "Static and package validation only. Public replacement evidence uses another model and one run per configuration.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-semantic-compaction",
+    "notebook_sha256": "b2ddfa80b6064ef11285c4e941863649d8317b1bc7dad04a3c1691271e8637e1"
+  },
+  "created_at": "2026-10-28T20:06:11.374714+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_semantic_replacement/kernel-metadata.json",
+      "sha256": "134fdd348e1c8b5747df4ae36e33a3d3dfd98d98be0038a2d59e5b21aa444f3c"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_semantic_replacement/arc3_adaptive_floor_semantic_replacement.ipynb",
+      "sha256": "cd49f7231af26aece2735dcb0f089795fbc8bcc4ecd6d75b66d71542c008edcf"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_semantic_replacement/README.md",
+      "sha256": "cbe86b6767a582e0f504b69852ee5dbfd9daae1881a1af5f30899f0d0c0456c3"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-semantic-replacement",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Semantic Replacement",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "dead_reasoning_treatment_exact": true,
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "length_nudge_source_patch_exact": true,
+    "semantic_compaction_treatment_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "env": {
+      "ARC3_SUMMARY_REPLACES_HISTORY": "1"
+    },
+    "local_summary_trigger_proxy_at_8192": {
+      "adaptive_floor_10_games": 267,
+      "startup_control_10_games": 294
+    },
+    "name": "summary_replaces_history",
+    "public_reference": {
+      "commit": "a1d0e6195b64003b6554bffd68f3c88cb0ac9143",
+      "context_ratio": 0.16689300537109375,
+      "context_tokens": 1048576,
+      "counted_s1_s2_summary_caps": {
+        "65536": 5,
+        "8192": 3
+      },
+      "repository": "https://github.com/raimondasl/persistgym",
+      "s1_compactions": 120,
+      "s1_steps": 758,
+      "s1_steps_per_compaction": 6.316666666666666,
+      "s4_max_summary_output_tokens": 3073,
+      "trigger_tokens": 175000
+    }
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 668114
+  }
+}

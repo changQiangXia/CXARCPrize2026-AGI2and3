@@ -1,0 +1,65 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_early6",
+  "claim_boundary": "Telemetry exposure evidence only. No remote dev or score exists for the early6 candidate.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+    "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+    "version": 1
+  },
+  "created_at": "2026-10-28T19:13:01.996756+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_early6/kernel-metadata.json",
+      "sha256": "038da42efb51582daaf844399fcc6ff96ba03545b868ae68d53b5fa9e2c5fb37"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_early6/arc3_adaptive_floor_early6.ipynb",
+      "sha256": "fcb241507551506d5b3fafac92f9d795af504a52eb06fd7844a494b625fe62ca"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_early6/README.md",
+      "sha256": "21d24b3e17dab5508543f9d05f5d35a29477cde43c6e6374a529531d7d3ef17c"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-early6",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Early6",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "early_image_floor": 6,
+    "early_levels": [
+      1,
+      2,
+      3
+    ],
+    "impacted_games": {
+      "improvement": [
+        "re86-8af5384d"
+      ],
+      "observed_winners_impacted": 0,
+      "regressions": [
+        "r11l-495a7899",
+        "sc25-635fd71a"
+      ],
+      "total": 3
+    },
+    "late_image_floor_unchanged": 4,
+    "module_sha256": "ab81e747400435395b76b901ed16b49cfd39c4e57d6024071729fbfdee731c3e",
+    "name": "early_level_image_floor_6"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 667347
+  }
+}

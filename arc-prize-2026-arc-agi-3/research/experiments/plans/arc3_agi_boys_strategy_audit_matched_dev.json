@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T14:49:22Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "experiment_id": "H95_agi_boys_strategy_audit_matched_dev",
+  "status": "waiting_for_user_approval",
+  "purpose": "Measure one per-level strategy-audit prompt on the exact AGI Boys v83 control without changing tools, action selection, context policy, or scheduler settings.",
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-agi-boys-public-control",
+      "candidate": "kaggle_kernels/arc3_agi_boys_public_control",
+      "profile": "agi_control"
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-agi-boys-strategy-audit",
+      "candidate": "kaggle_kernels/arc3_agi_boys_strategy_audit",
+      "profile": "agi_control",
+      "single_difference": "append one public-winner strategy-audit prompt after the current level has used 25% of the initial game runtime allowance",
+      "reset_on_level_change": true,
+      "read_only": true,
+      "fail_open": true
+    }
+  },
+  "panel": {
+    "name": "dev_default_10",
+    "games": 10,
+    "passes_per_arm": 1,
+    "same_runtime_image": true,
+    "same_model_and_draft": true,
+    "same_timeout_and_scheduler": true
+  },
+  "primary_metrics": [
+    "completed levels",
+    "RHAE proxy under the existing local analyzer",
+    "full-game wins",
+    "first real action time",
+    "strategy-audit due and injected counts",
+    "generated tokens",
+    "wall-clock"
+  ],
+  "pre_registered_guards": {
+    "integration": [
+      "both arms reach COMPLETE",
+      "all ten games present in both arms",
+      "preflight and model server ready",
+      "strategy-audit installation reports installed=true",
+      "the v11 exposure replay predicts 13 injections across 10 games; a materially lower count indicates a telemetry or trigger failure"
+    ],
+    "safety": [
+      "no incumbent full-game win lost",
+      "no game loses two or more levels",
+      "no zero-action game",
+      "no new timeout or OOM error",
+      "valid actions, tool schema, and context policy remain unchanged"
+    ],
+    "causal_attribution": [
+      "if first-action time differs by more than 20%, report the score delta as confounded and do not promote on score alone",
+      "an installation with zero injections is inert and cannot support promotion"
+    ]
+  },
+  "decision": {
+    "promote_if": "All integration and safety guards pass, the startup-time confound guard passes, the audit activates, and the paired level/score result is non-inferior with at least one completed-level gain or a clear RHAE gain.",
+    "fallback": "Keep the exact AGI Boys control and do not submit the strategy-audit candidate.",
+    "never": "Do not use this run as a scoring submission, automatically retry a queued kernel, or combine the audit with the tree advisor before the isolated arm is evaluated."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "claim_boundary": "The AGI Boys v83 public score 35.35 is lineage evidence only. The source winner using a strategy audit scored 23.84 and its prompt was adapted to this host because the AGI Boys tool schema has no plan field."
+}

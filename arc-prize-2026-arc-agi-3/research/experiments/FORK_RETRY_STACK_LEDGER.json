@@ -1,0 +1,62 @@
+{
+  "experiment_id": "H19-fork-retry-stack",
+  "registered_at_utc": "2026-10-24T20:47:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_memory_fork_retry_stack",
+  "candidate_notebook_sha256": "0945f41ad74fa1a9a2e3c45ec22b22d030f12447b6eda7e16c69cab358bc2453",
+  "probe_module_sha256": "5d69f5178fa13789677409375c39db95eb48dbce24a2e7d7b5f78dd8d8c88999",
+  "arms": {
+    "base": "ARC3_HP_EARLY_FORK=0 ARC3_HP_LEVEL1_RETRY=0",
+    "fork": "ARC3_HP_EARLY_FORK=1 ARC3_HP_LEVEL1_RETRY=0",
+    "retry": "ARC3_HP_EARLY_FORK=0 ARC3_HP_LEVEL1_RETRY=1",
+    "stack": "ARC3_HP_EARLY_FORK=1 ARC3_HP_LEVEL1_RETRY=1"
+  },
+  "status": "local_ready_remote_not_started",
+  "local_evidence": {
+    "full_suite_passed": 198,
+    "tests_failed": 0,
+    "static_readiness": true,
+    "static_checks": 99,
+    "early_fork_offset_4": {
+      "current_rank1_state_rate": 0.25,
+      "fork_rank1_state_rate": 0.31976744186046513
+    },
+    "early_fork_offset_8": {
+      "current_rank1_state_rate": 0.20915032679738563,
+      "fork_rank1_state_rate": 0.3790849673202614
+    },
+    "retry_budget_140": {
+      "coverage_gain": 2.955,
+      "relative_coverage_gain": 0.238,
+      "level_score_proxy_gain": 0.39175506965092427,
+      "score_proxy_game_wins": 20,
+      "score_proxy_game_losses": 0,
+      "score_proxy_game_ties": 5
+    },
+    "reset_semantics": {
+      "exact_initial_frame": 25,
+      "same_level_after_reset": 25,
+      "errors": 0
+    },
+    "interaction_bug_fixed": "level1_retry bypasses the normal two-probe budget after early fork and no-progress checkpoints"
+  },
+  "promotion_gate": {
+    "passes_per_arm": 4,
+    "minimum_mean_rhae_delta": 1.0,
+    "minimum_completed_level_delta": 2,
+    "retry_acceptance_at_least": 0.95,
+    "level1_coverage_must_improve": true,
+    "confidence_gate": "game-cluster paired bootstrap lower bound > 0",
+    "zero_timeout_schema_first_action_artifact_regressions": true
+  },
+  "kill_rule": "Reject if retry is suppressed, repeats, occurs on level 2+, resets successful levels, regresses level-1 coverage, depends on one game/pass, or shows timeout/schema/first-action/artifact regression.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H19_FORK_RETRY_STACK.md",
+    "plan": "research/experiments/plans/fork_retry_factorial_4p.json",
+    "dev_request": "research/DEV_REQUEST_FORK_RETRY_STACK.md",
+    "readiness": "research/ARC3_FORK_RETRY_STACK_CANDIDATE_READINESS.json"
+  }
+}

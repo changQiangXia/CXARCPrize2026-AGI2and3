@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-adaptive-toolkit-dev-1p",
+  "created_at_utc": "2026-10-29T16:47:00Z",
+  "created_at_utc_plus_8": "2026-10-30T00:47:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-adaptive-toolkit-composite",
+      "notebook_sha256": "8f6dd5a5c8daf70b80cec5bb53851f9d306c341b3b018b2ebb16e0876b97c438",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "environment actions per completed level",
+    "generated tokens per completed level",
+    "verified-executor mismatch stops",
+    "toolkit activation status"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, serving stack, scheduler, memory, vision, and harness patch",
+    "adaptive toolkit installation status is installed=true",
+    "all eight reusable tools are exposed in the Python sandbox",
+    "persistent notes survive context trimming without exceeding 16 KiB",
+    "no incumbent full win becomes a non-win",
+    "no game loses two or more completed levels",
+    "no systemic startup, worker, timeout, OOM, or shared-scorecard failure"
+  ],
+  "kill_rule": "Reject if the toolkit is not installed, loses an incumbent full win or two completed levels, causes a systemic runtime failure, or fails to show a score or completion signal above the paired noise interval.",
+  "evidence": {
+    "public_source_scores": {
+      "v1": 30.58,
+      "v2": 31.21,
+      "v3": 28.09
+    },
+    "multi_action_action_share": 0.9483240223463687,
+    "median_multi_action_batch": 6,
+    "multi_action_turn_share": 0.4748743718592965,
+    "claim_boundary": "Historical public and local exposure evidence only."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "The public 31.21 score is not reproduced locally.",
+    "The toolkit helpers are not a hidden-score guarantee.",
+    "This plan does not authorize competition submission."
+  ]
+}

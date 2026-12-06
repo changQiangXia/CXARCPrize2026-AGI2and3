@@ -1,0 +1,53 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": true,
+    "kernel_push_authorized": true,
+    "remote_dev_authorized": true
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_qwen_action_advisor",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-click-guard",
+    "notebook_sha256": "4f0f63d39b6365de61ec36f253310e8645f76915cc454aaf98028f114c5ab8ee"
+  },
+  "created_at": "2026-10-30T07:18:44.450470+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 970,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_qwen_action_advisor/kernel-metadata.json",
+      "sha256": "a85ff9cf2b847921ee8c9fa49433260b22bd1edbccc7f18690963b00106bbe9e"
+    },
+    "notebook": {
+      "bytes": 688858,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_qwen_action_advisor/arc3_qwen_action_advisor.ipynb",
+      "sha256": "1f58c9600535338c66b1444636bf719b890d15a8ac2556bdbcad7dbd70193ae4"
+    },
+    "readme": {
+      "bytes": 784,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_qwen_action_advisor/README.md",
+      "sha256": "e10a9ac25d8ccc9bacb34980380b88b05cca0df1fe1d541b9bb637a4afa8747b"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-qwen-action-advisor",
+  "kernel_title": "ARC3 Qwen Action Advisor",
+  "schema_version": 1,
+  "single_treatment": {
+    "compute_dtype": "bfloat16",
+    "cpu_threads": 4,
+    "dependency_dataset": "intoxicatinglips/arc3-qwen-advisor-deps-v1",
+    "device": "cpu",
+    "evidence_vetoes": [
+      "noop",
+      "game_over"
+    ],
+    "fail_open": true,
+    "max_calls_per_game": 6,
+    "max_calls_per_level": 2,
+    "min_interval_seconds": 12.0,
+    "min_margin": 0.5,
+    "model_dataset": "intoxicatinglips/arc3-qwen3-1-7b-action-advisor-v1",
+    "module_sha256": "76f90b04f73b31607063c7cd80076bd9bcda827f86504f362496bd0a05361b15",
+    "name": "bounded_qwen3_1_7b_action_advisor",
+    "read_only": true,
+    "trigger": "observed_noop_or_visible_state_repeat"
+  }
+}

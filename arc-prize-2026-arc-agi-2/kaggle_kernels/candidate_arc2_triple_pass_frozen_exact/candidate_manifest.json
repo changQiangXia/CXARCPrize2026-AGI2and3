@@ -1,0 +1,62 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_triple_pass_frozen_exact",
+  "construction_checks": {
+    "attempt1_rule_guard": true,
+    "exact_rule_fail_open": true,
+    "exact_rule_unique": true,
+    "frozen_overlay_module_present": true,
+    "no_credentials": true,
+    "primary_frozen": true,
+    "public_p4_removed": true,
+    "rule_library_present": true,
+    "rule_overlay_present": true,
+    "source_hash_exact": true
+  },
+  "created_at": "2026-11-01T15:03:43.487210+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 771,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_triple_pass_frozen_exact/kernel-metadata.json",
+      "sha256": "628991b3e0467d8d1ef2b1eb79f449d3e1459d91e8e9ce78dca16f3e3a5c5b53"
+    },
+    "notebook": {
+      "bytes": 925192,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_triple_pass_frozen_exact/candidate_arc2_triple_pass_frozen_exact.ipynb",
+      "sha256": "db73fca51ce54e405b4d1606f61a4841abef35da63ebc81d8f1fba27d7cdcc88"
+    },
+    "readme": {
+      "bytes": 430,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_triple_pass_frozen_exact/README.md",
+      "sha256": "8e6238539a8380c8303425b52954154d9886cf841e5c32b70181fd89b57b02f6"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-triple-pass-frozen-primary-exact",
+  "kernel_title": "ARC2 Triple Pass Frozen Primary Exact",
+  "schema_version": 1,
+  "treatment": {
+    "attempt_2": "first distinct candidate from pooled A/B/C",
+    "exact_rules": {
+      "attempt_1_frozen": true,
+      "fail_open": true,
+      "license": "MIT-0",
+      "source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/public_refresh_20261101/trm_source_cd/merge_agreement.py",
+      "source_sha256": "647aaec3ff85863e174095074a9b068b9e99875394727a2f426586b0458d6c12",
+      "test_shaped_exact": "68/68",
+      "training_exact": "310/310",
+      "unique_required": true
+    },
+    "primary": "half-cost pass A top-1 fixed"
+  },
+  "upstream": {
+    "claim_boundary": "The upstream title score is not attributed to this modified candidate until a scored rerun exists.",
+    "kernel": "sushanthtiruvaipati/arc-agi-2-triple-pass-nvarc-sota-35-9-lb",
+    "source_notebook": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/public_refresh_20261101/sushanth_sota_35_9/source.ipynb",
+    "source_sha256": "a3cf139d6142c1e3661596ac4cded2c7a40ee64e0781188f24be37746a37ed2b",
+    "title_score_claim": "35.9 LB"
+  }
+}

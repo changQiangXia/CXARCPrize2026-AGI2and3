@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "plan_id": "H2G-top3-posterior-dominance",
+  "registered_at_utc": "2026-10-25T13:44:55Z",
+  "status": "completed_reject_local_only",
+  "question": "Can a posterior-dominance rule reduce behavior-changing UCB top3 injections without losing any observed hits?",
+  "control": "frequency-gated Jeffreys success-UCB top3",
+  "treatment": "use UCB top3 only if every added control has posterior success mean >= every removed control; otherwise emit the frequency top3",
+  "data": {
+    "datasets": [
+      "public_tufa",
+      "memory_off_v1",
+      "memory_on_v6"
+    ],
+    "evidence_windows": [
+      "all retained",
+      30,
+      15
+    ],
+    "gate": "unchanged frequency-ranked Dirichlet top3 mass >= 0.8"
+  },
+  "primary_objectives": [
+    "retain or improve top3 and effective hits in every dataset/window slice",
+    "retain the memory-on 30-action gained hit",
+    "reduce set-changed gated injections without creating a new regression"
+  ],
+  "keep_rule": [
+    "no dataset/window slice loses top3 hits or effective hits relative to the current UCB treatment",
+    "memory-on 30-action top3 hits remain at least 11",
+    "set-changed injections decrease in at least one slice",
+    "frequency fallback is deterministic and exception-safe"
+  ],
+  "kill_rule": [
+    "any top3 or effective-hit regression",
+    "loss of the verified memory-on gain",
+    "no reduction in behavior-changing injections",
+    "posterior comparison requires hidden or future data"
+  ],
+  "fallback": "retain the current frequency-gated success-UCB ranker unchanged",
+  "explicit_non_claims": [
+    "This is trace-level risk reduction, not hidden-score proof.",
+    "No remote dev, submission, polling, or training is authorized."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "paired RHAE and completed levels on game-disjoint public panels",
+    "baseline_cv": 54.721,
+    "created_at": "2026-10-26 04:11:10"
+  },
+  "hypotheses": [
+    {
+      "id": "H30-EARLY-GOAL",
+      "claim": "A game-disjoint early-failure classifier plus bounded goal-hypothesis adjudication improves paired RHAE over safe v3 without losing two levels in any dev game.",
+      "mde": 2.0,
+      "min_fold_wins": 6,
+      "cost_budget_hours": 24.0,
+      "registered_at": "2026-10-26 04:11:10",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H31-COMPACT-PLAYBOOK",
+      "claim": "Summary compaction plus evidence-linked note-taking preserves useful state better than truncation/plain rules and improves paired RHAE.",
+      "mde": 2.0,
+      "min_fold_wins": 6,
+      "cost_budget_hours": 18.0,
+      "registered_at": "2026-10-26 04:11:10",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H32-LOSSLESS-HISTORY",
+      "claim": "A bounded lossless frame/transition store with programmatic inspect/history tools improves goal recognition and paired RHAE.",
+      "mde": 2.0,
+      "min_fold_wins": 6,
+      "cost_budget_hours": 24.0,
+      "registered_at": "2026-10-26 04:11:10",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H33-EFFECT-LOOKUP",
+      "claim": "A confidence-aware exact effect table plus same-action embargo after no-op/HUD-only increases productive actions and paired RHAE.",
+      "mde": 1.5,
+      "min_fold_wins": 6,
+      "cost_budget_hours": 18.0,
+      "registered_at": "2026-10-26 04:11:10",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H34-HAZARD-SCHEDULER",
+      "claim": "A calibrated completion-hazard and expected-score scheduler improves paired RHAE over the current 10-active-stream scheduler while preserving fresh-game coverage.",
+      "mde": 2.0,
+      "min_fold_wins": 6,
+      "cost_budget_hours": 20.0,
+      "registered_at": "2026-10-26 04:11:10",
+      "frozen": true,
+      "experiments": []
+    },
+    {
+      "id": "H35-AUX-GOAL-MODEL",
+      "claim": "A small game-disjoint residual goal/effect model over deterministic candidates improves paired RHAE after the simpler action-effect baseline saturates.",
+      "mde": 2.0,
+      "min_fold_wins": 6,
+      "cost_budget_hours": 40.0,
+      "registered_at": "2026-10-26 04:11:10",
+      "frozen": true,
+      "experiments": []
+    }
+  ]
+}

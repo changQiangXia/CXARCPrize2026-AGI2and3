@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_PUBLIC_SYMBOLIC_LOO_EVAL",
+  "registered_at_utc": "2026-11-02T12:00:00Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "status": "preregistered",
+  "hypothesis": "The independently published LOO-verified symbolic and transduction pre-pass contributes at least one exact public-evaluation output that is absent from the current Evgen Consensus Sparse finalist, while preserving every output already solved by that finalist.",
+  "control": {
+    "candidate": "kaggle_kernels/candidate_arc2_evgen_consensus_sparse",
+    "kernel": "intoxicatinglips/arc2-evgen-consensus-sparse",
+    "kernel_version": 1,
+    "evidence": "research/ARC2_EVGEN_CONSENSUS_DEV_SUCCESS_20261102.json"
+  },
+  "treatment": {
+    "source": "sushanthtiruvaipati/arc-agi-2-triple-pass-nvarc-sota-35-9-lb",
+    "source_cache": "/root/.codex/skills/nvidia-kaggle-skill/data/notebooks/arc-prize-2026-arc-agi-2/sushanthtiruvaipati_arc-agi-2-triple-pass-nvarc-sota-35-9-lb",
+    "component": "symbolic_loo.py pre-pass only",
+    "selection": "Only predictions explicitly marked is_loo_verified may be considered for overlay",
+    "attempt1_policy": "frozen"
+  },
+  "data": {
+    "challenges": "input/arc-agi_evaluation_challenges.json",
+    "solutions": "input/arc-agi_evaluation_solutions.json",
+    "tasks": 120,
+    "labels_used_for_selection": false,
+    "labels_used_only_for_post_freeze_scoring": true
+  },
+  "primary_metric": "task-normalized exact-match score",
+  "minimum_detectable_effect": {
+    "net_new_exact_outputs": 1,
+    "points": 0.8333333333333334
+  },
+  "promotion_gate": {
+    "net_new_exact_outputs_min": 1,
+    "known_control_losses_max": 0,
+    "attempt1_changes_max": 0,
+    "invalid_grids_max": 0,
+    "loo_flag_required": true,
+    "runtime_minutes_max": 10
+  },
+  "kill_rule": "Kill the component if it yields no net-new exact output, loses any current-finalist output, changes attempt 1, emits an invalid grid, or exceeds the CPU runtime ceiling.",
+  "claim_boundary": "Public-evaluation labels are opened only after symbolic predictions are frozen. A positive result is local transfer evidence, not hidden-score evidence.",
+  "authorization": {
+    "kernel_push": false,
+    "dataset_upload": false,
+    "remote_dev": false,
+    "competition_scoring": false
+  }
+}

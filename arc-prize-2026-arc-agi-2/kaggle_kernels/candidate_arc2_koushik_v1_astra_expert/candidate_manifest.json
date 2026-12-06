@@ -1,0 +1,62 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert",
+  "control": {
+    "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_exact",
+    "kernel": "intoxicatinglips/arc2-koushik-v1-exact",
+    "notebook_sha256": "f49762fcfc2b3a4d14640d0dd4ed508e2a4b8d4b71724cee870f2e714cb30fd2",
+    "public_score": 33.89
+  },
+  "created_at": "2026-10-31T21:46:38.186381+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 752,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert/kernel-metadata.json",
+      "sha256": "343ffb1fe2dea9fcb784c3c56c684d73bdd107eeb0833b7e25187f32dd53c85d"
+    },
+    "notebook": {
+      "bytes": 61549,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert/candidate_arc2_koushik_v1_astra_expert.ipynb",
+      "sha256": "57561747776f4ab647b53a741a38fbaf7fbe18a9222012e05fdc925126272afd"
+    },
+    "readme": {
+      "bytes": 411,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_v1_astra_expert/README.md",
+      "sha256": "01f31aef41a5e3ef8b83bad8e5b9724cd7c663b91acd8326986d7b22ff470a6a"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-v1-astra-expert",
+  "kernel_title": "ARC2 Koushik V1 Astra Expert",
+  "local_reproduction": {
+    "audit": "research/ARC2_KOUSHI_V1_LOCAL_DEV4_AUDIT.json",
+    "lost_outputs": [],
+    "neural_before_solved_tasks": 3,
+    "neural_before_task_units": 3.0,
+    "promoted": [
+      "0934a4d8:0"
+    ],
+    "task": "dev_default_4",
+    "treatment_after_solved_tasks": 4,
+    "treatment_after_task_units": 4.0
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "attempt_1_frozen": true,
+    "fail_open": true,
+    "local_delta_points": 0.8333333333333321,
+    "local_lost_outputs": [],
+    "model_mount_resolver": true,
+    "modules": [
+      "arc2_d4_tools.py",
+      "candidate_solver.py",
+      "astra_bridge.py"
+    ],
+    "name": "astra_d4_context_completion_attempt2",
+    "only_attempt_2_changes": true,
+    "time_budget_seconds": 300
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "experiment_id": "H36-playbook-retention",
+  "registered_at_utc": "2026-10-26T09:20:00Z",
+  "completed_at_utc": "2026-10-26T09:34:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "6edf266eb2e8ada3c77697386590b9acffb5b40ce09cc0ff9bdc4294007f9cb6",
+  "control": "existing last-N active-fact insertion-order retention",
+  "treatment": "game-scope, support-count, level, then recency bounded retention",
+  "status": "locally_validated_remote_not_started",
+  "single_behavioral_change": "bounded playbook fact retention order",
+  "local_validation": {
+    "base_python_tests_passed": 497,
+    "isolated_python_tests_passed": 497,
+    "static_validation_passed": true,
+    "candidate_control_differing_cells": [
+      0,
+      30
+    ],
+    "notebook_bytes": 647614
+  },
+  "synthetic_contract_test": {
+    "verified_candidates": 7,
+    "selected_slots": 3,
+    "durable_game_scope_selected": 1,
+    "supported_fact_selected": 1,
+    "rescues_versus_last_n": 2,
+    "ok": true
+  },
+  "telemetry": [
+    "playbook_fact_ranking_candidates",
+    "playbook_durable_fact_selections",
+    "playbook_fact_ranking_rescues"
+  ],
+  "kill_criteria": [
+    "durable facts crowd out the current plan or newer contradicting facts",
+    "ranking rescues increase prompt fallbacks or malformed playbooks",
+    "a stable control game loses a level",
+    "no completed-level directional gain after matched passes"
+  ],
+  "claim_boundary": "Deterministic retention contract and local tests only. No remote adoption, RHAE gain, or hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H36_PLAYBOOK_RETENTION.md",
+    "analysis": "research/ARC3_PLAYBOOK_RETENTION_ENHANCEMENT_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

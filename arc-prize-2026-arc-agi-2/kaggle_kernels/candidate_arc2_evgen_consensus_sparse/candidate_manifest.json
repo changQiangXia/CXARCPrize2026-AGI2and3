@@ -1,0 +1,81 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "kaggle_kernels/candidate_arc2_evgen_v21_sparse_experts",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_consensus_sparse",
+  "construction_checks": {
+    "attempt1_guard": true,
+    "attempt2_only": true,
+    "base_source_hash_exact": true,
+    "both_experts_imported": true,
+    "code_pack_module_present_once": true,
+    "connector_module_present_once": true,
+    "consensus_attempt1_kgmon": true,
+    "consensus_attempt1_pinned": true,
+    "consensus_finalizer_import": true,
+    "consensus_pooled_selection": true,
+    "consensus_selector_present": true,
+    "no_competition_submit_call": true,
+    "opportunistic_rule_hedge_present": true,
+    "pass_a_rule_skip_present": true,
+    "per_expert_fail_open": true,
+    "rule_attempt1_guard": true,
+    "rule_fail_open": true,
+    "rule_overlay_present_once": true,
+    "rule_payload_present_once": true,
+    "rule_precompute_present_once": true,
+    "starter_rule_skip_present": true
+  },
+  "created_at": "2026-11-02T06:04:10.748643+00:00",
+  "evidence": {
+    "consensus_panel": {
+      "consensus": 10.333333333333334,
+      "control": 9.833333333333332,
+      "gained": [
+        "36a08778_1"
+      ],
+      "lost": []
+    },
+    "full_120_panel": {
+      "consensus": 32.83333333333333,
+      "control": 31.83333333333333,
+      "gained": [
+        "a6f40cea_0"
+      ],
+      "lost": []
+    }
+  },
+  "files": {
+    "metadata": {
+      "bytes": 791,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_consensus_sparse/kernel-metadata.json",
+      "sha256": "41623c0330d8edc0347dc4803b4f8241be6a2700f5822f1db09b8cea6a6a8f12"
+    },
+    "notebook": {
+      "bytes": 284136,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_consensus_sparse/source.ipynb",
+      "sha256": "95194e695c72024851a6ec3f684807ef67b93ea5aa99b06c0252ca7c8c02a6e2"
+    },
+    "readme": {
+      "bytes": 263,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_consensus_sparse/README.md",
+      "sha256": "61774ace5ac17f60f3b3501e295bab612061f2d67c2ef843406a4ef2923a85cd"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-evgen-consensus-sparse",
+  "kernel_title": "ARC2 Evgen Consensus Sparse",
+  "schema_version": 1,
+  "treatment": {
+    "all_overlays_fail_open": true,
+    "attempt_1": "KGMon top-1",
+    "attempt_2": "consensus gate; full-probmul on disagreement",
+    "base": "exact scored Evgen V21 dual-pass",
+    "code_pack_attempt2_only": true,
+    "connector_attempt2_only": true,
+    "exact_rule_overlay": true,
+    "exact_rule_prefilter": true
+  }
+}

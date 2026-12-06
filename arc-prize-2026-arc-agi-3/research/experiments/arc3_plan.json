@@ -1,0 +1,274 @@
+{
+  "policy": {
+    "status": "active",
+    "training_from_scratch": false,
+    "pretrained_checkpoint_required": true,
+    "fine_tuning_allowed": true,
+    "max_parallel_training_jobs": 1,
+    "kaggle_online_role": "dev_validation_only",
+    "competition_submission": "requires_explicit_user_approval",
+    "applies_to": [
+      "arc-prize-2026-arc-agi-2",
+      "arc-prize-2026-arc-agi-3"
+    ],
+    "current_candidate_mode": "fixed_weight_inference"
+  },
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "RHAE",
+    "baseline_cv": 3.215,
+    "created_at": "2026-10-22 00:20:36"
+  },
+  "hypotheses": [
+    {
+      "id": "H2B_STAGNATION_BATCH",
+      "claim": "After 120 actions or 80k generated tokens without level progress from level 2 onward, execute one action and force a fresh observation before the rest of a proposed batch.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.2,
+      "registered_at": "2026-10-22 00:20:36",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 2.2222222222222223,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.62,
+          "notes": "wa30: 245 actions, level 2 used 188 actions, every call had batch_size=1; guard could not alter trajectory. Patch applied cleanly. Disable by default.",
+          "recorded_at": "2026-10-22 00:58:55"
+        }
+      ]
+    },
+    {
+      "id": "H2C_STAGNATION_REGROUND",
+      "claim": "At 120 and 180 actions/tokens without progress, refuse one action once to force an explicit re-grounding turn; this should help single-step stagnation without changing the models proposed action.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-22 00:59:25",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 4.261904761904762,
+          "fold_deltas": [
+            2.04
+          ],
+          "cost_hours": 0.5,
+          "notes": "wa30 reached 2/9 levels vs 1/9 in v4; one stagnation_reground fired at hard threshold after 181 total actions and spent zero actions. Soft threshold was skipped because multiple action() calls inside one snippet were not counted; fix prepared for confirmation.",
+          "recorded_at": "2026-10-22 01:45:06"
+        }
+      ]
+    },
+    {
+      "id": "H2C_CONFIRM",
+      "claim": "With same-snippet action counting fixed, a second wa30 run should fire re-grounding at the 120-action soft threshold and preserve or improve the +1 level result from v5.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-22 01:45:06",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 2.2222222222222223,
+          "fold_deltas": [
+            0.0
+          ],
+          "cost_hours": 0.65,
+          "notes": "Soft re-grounding fired at 50 actions/80499 tokens, zero action spent. wa30 remained 1/9 levels and RHAE 2.22. ft09 won 6/6, but that is a different game and cannot confirm H2C.",
+          "recorded_at": "2026-10-22 02:27:20"
+        }
+      ]
+    },
+    {
+      "id": "H3_SCHEDULER_HANDOVER",
+      "claim": "With outer concurrency equal to all 15 dev games, internal active streams fixed at 10, and a 1200-second per-game slice, the corrected D-prime candidate should start every game, reach real context trims, execute priority handovers, and finish a complete clean artifact set without starvation or submission.",
+      "mde": 1.0,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 5.0,
+      "registered_at": "2026-10-22 03:59:28",
+      "frozen": true,
+      "status": "awaiting_user_dev_approval",
+      "local_simulation": {
+        "evidence_tier": "E3",
+        "report": "research/SCHEDULER_SIM_V7.md",
+        "at_600s_all_started": false,
+        "at_1200s_all_started": true,
+        "at_1200s_dprime_trims": 12,
+        "at_1200s_fcfs_trims": 13,
+        "score_claim": false,
+        "notes": "Corrected fresh-queue semantics: D-prime projected current-level proxy 12.64 vs FIFO 12.69 at 1200s, inside proxy uncertainty and not a score claim."
+      },
+      "experiments": []
+    },
+    {
+      "id": "H4_PREDICTION_GATE",
+      "claim": "Requiring a code-checkable prediction before every single action and every batch step will detect early goal-commitment errors sooner, reduce irreversible wrong plans, and improve completed levels without requiring a second LLM call.",
+      "mde": 1.0,
+      "min_fold_wins": 2,
+      "cost_budget_hours": 8.0,
+      "registered_at": "2026-10-22 17:06:20",
+      "frozen": true,
+      "status": "proposed",
+      "evidence": {
+        "tier": "external preprint plus public harness",
+        "sources": [
+          "https://arxiv.org/abs/2608.04066",
+          "research/vendor/arc-skill/skills/arc-skill/SKILL.md"
+        ],
+        "notes": "Public controlled experiments locate most failures at early goal judgement. The arc-skill prediction gate is a concrete implementation pattern but its 100 RHAE result used Claude Opus 5 and is not evidence for Qwen3.8-Flash-Next."
+      },
+      "kill_rule": "Reject if prediction coverage is below 99%, token cost per action rises more than 15% without a completion gain, or zero-first-action/timeout games increase.",
+      "experiments": []
+    },
+    {
+      "id": "H5_VISUAL_MEMORY",
+      "claim": "Keeping lossless frames and animation chains outside the context, with on-demand crop/pixel/animation inspection, will recover task-relevant information lost by settled-grid-only observations and improve hard-tail completion.",
+      "mde": 1.0,
+      "min_fold_wins": 2,
+      "cost_budget_hours": 10.0,
+      "registered_at": "2026-10-22 17:06:20",
+      "frozen": true,
+      "status": "proposed",
+      "evidence": {
+        "tier": "external preprint",
+        "sources": [
+          "https://arxiv.org/abs/2610.02200",
+          "https://arxiv.org/abs/2610.00834",
+          "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/734369"
+        ],
+        "notes": "VISTA's ablation shows a large gain from visual memory and active inspection. The Kaggle animation experiment found low tool-use quality and no significant public A/B gain, so this must be measured rather than assumed."
+      },
+      "kill_rule": "Reject if inspection is invoked at irrelevant moments, action throughput falls without a completion gain, or the hard-tail panel does not gain at least one level.",
+      "experiments": []
+    },
+    {
+      "id": "H6_STRUCTURED_MEMORY",
+      "claim": "Replacing append-only notes with four layers (verified game rules, current-level state, open hypotheses, plan) and evidence IDs will reduce stale-rule carryover and improve deep-level completion.",
+      "mde": 1.0,
+      "min_fold_wins": 2,
+      "cost_budget_hours": 6.0,
+      "registered_at": "2026-10-22 17:06:20",
+      "frozen": true,
+      "status": "proposed",
+      "evidence": {
+        "tier": "external preprint plus public notebook",
+        "sources": [
+          "https://arxiv.org/abs/2610.11450",
+          "https://arxiv.org/abs/2607.20064",
+          "research/public_arc3/lalalia9/v001__scriptVersionId-360154020/source.ipynb"
+        ],
+        "notes": "ARC3 thought tracing finds cross-level scripts rarely reused and stale hard-coded values costly. The lalalia9 memory-only public runs scored 31.46 and 26.70 on byte-identical executable code, so public score alone is not confirmation."
+      },
+      "kill_rule": "Reject if memory tokens rise without better prediction accuracy or completion, or if stale/refuted facts remain active across level boundaries.",
+      "experiments": []
+    },
+    {
+      "id": "H7_ACTIVE_GOAL_HYPOTHESES",
+      "claim": "Maintaining two or three explicit goal/dynamics hypotheses and choosing the next probe by expected discrimination will reduce early lock-in and improve hard-game level completion.",
+      "mde": 2.0,
+      "min_fold_wins": 3,
+      "cost_budget_hours": 12.0,
+      "registered_at": "2026-10-22 17:06:20",
+      "frozen": true,
+      "status": "proposed",
+      "evidence": {
+        "tier": "external preprints plus public controlled experiment",
+        "sources": [
+          "https://arxiv.org/abs/2608.14490",
+          "https://arxiv.org/abs/2607.01531",
+          "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/743723"
+        ],
+        "notes": "Twin reports that goal inference is harder than transition modeling; OPINE prioritizes ontology errors; controlled Kaggle experiments observe early commitment drift."
+      },
+      "kill_rule": "Reject if deliberation reduces first-action coverage, if hypotheses do not receive measurable support/refutation, or if fewer than two additional levels are completed on the locked panel.",
+      "experiments": []
+    },
+    {
+      "id": "H8_SERVING_OPERATOR_PROFILE",
+      "claim": "The end-to-end ARC3 evaluation is dominated by generated output and decode rather than initial prefill, and an operator-level profile of the pinned serving stack will identify a contiguous decode hotspot worth optimizing.",
+      "mde": 0.1,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.0,
+      "registered_at": "2026-10-22T17:42:37Z",
+      "frozen": true,
+      "status": "offline_profiler_complete_gpu_trace_pending",
+      "evidence": {
+        "tier": "E3 existing serving logs",
+        "report": "research/CUDA_ACCELERATION_PLAN.md",
+        "profile": "research/serving_profile_v8.json",
+        "notes": "v8 has 92.63% serving-log cache hit, 2.09% initial-prefill share, 100% decode CUDA-graph samples, 770.34 median decode token/s, and 99.50% model-call share of action wallclock. Request usage logs show 88.07% of completion tokens are reasoning and 14.20% of prompt tokens are images."
+      },
+      "kill_rule": "Reject the operator hypothesis if Nsight shows no contiguous decode kernel family above 10% of steady-state GPU time.",
+      "experiments": []
+    },
+    {
+      "id": "H9_EXISTING_FUSED_KERNELS",
+      "claim": "Enabling a supported existing fused QK-norm/RoPE, linear replay SSM, or scattered short-convolution path will reduce steady-state decode time without changing generated tokens or agent behavior.",
+      "mde": 0.03,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 4.0,
+      "registered_at": "2026-10-22T17:42:37Z",
+      "frozen": true,
+      "status": "blocked_by_arc2_gpu_experiment",
+      "evidence": {
+        "tier": "pinned public runtime source",
+        "architecture_report": "research/SERVING_MODEL_ARCHITECTURE_20261023.md",
+        "notes": "QSA fused prep and decode/verify overlap are already automatic when the static conditions match. ReplaySSM ordinary decode requires Triton plus no_buffer, while the candidate uses FlashInfer plus extra_buffer; speculative ReplaySSM is mutually exclusive with the candidate gdn-mtp-cache-mode=none and prefers fp32 state rather than the candidate bf16 state."
+      },
+      "decision_rule": "Promote only if exact fixed-request token parity holds and end-to-end model-call time falls by at least 3%; target 5%.",
+      "kill": "Revert on semantic drift, graph capture failure, peak-VRAM capacity loss, or no end-to-end gain.",
+      "experiments": []
+    },
+    {
+      "id": "H10_CUSTOM_DECODE_KERNEL",
+      "claim": "A custom Triton/CUDA kernel can profitably fuse a measured decode hotspot after existing kernels are exhausted, improving end-to-end ARC3 evaluation speed without changing score behavior.",
+      "mde": 0.03,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 12.0,
+      "registered_at": "2026-10-22T17:42:37Z",
+      "frozen": true,
+      "status": "conditional_not_started",
+      "precondition": "A decode operator family must consume at least 10% of steady-state GPU kernel time and have no supported maintained fused implementation.",
+      "decision_rule": "Require exact fixed-request token parity, no locked-panel RHAE/level regression, and at least 3% end-to-end model-call improvement.",
+      "experiments": []
+    },
+    {
+      "id": "H11_SOLVED_LEVEL_MEMORY",
+      "claim": "On the exact dfranzen v1 scheduler, cache-safe solved-level memory improves paired mean RHAE by at least 1.0 without reducing completed levels or successful-game coverage.",
+      "mde": 1.0,
+      "min_fold_wins": 2,
+      "cost_budget_hours": 4.0,
+      "registered_at": "2026-10-22T19:10:00Z",
+      "frozen": true,
+      "status": "candidate_built_static_validated",
+      "mechanism": "Persist a compact completed-level rule, last 30 actions, and winning reasoning tail; rewrite only during a context drain so the cached system-prefix cost is not paid per turn.",
+      "evidence": {
+        "tier": "E3 public trajectory plus public notebook",
+        "base": "dfranzen/arc-agi-3-milestone-2-solution v1: 34.30",
+          "memory_reference": "lalalia9/arc3-franzen-v19: v1 31.46; code-identical v2 current terminal score 26.70",
+        "public_trajectory_opportunities": 324,
+        "public_runs_with_at_least_two_levels": 75,
+        "real_trace": "The v9 g50t level-1 trace yielded 17 winning-attempt actions and a 519-character block under the default cap.",
+        "report": "research/ARC3_SOLVED_MEMORY_AUDIT.md",
+        "candidate": "kaggle_kernels/candidate_duck_memory",
+        "readiness": "research/ARC3_MEMORY_CANDIDATE_READINESS.json"
+      },
+      "control": "Same notebook with ARC3_SOLVED_LEVEL_MEMORY=0.",
+      "kill_rule": "Reject if paired mean RHAE falls by more than 0.5, successful-game coverage drops, the memory status artifact reports inactive, or memory tokens rise without a completion gain.",
+      "experiments": []
+    },
+    {
+      "id": "H12_LEVEL1_PRIORITY_FLOOR",
+      "claim": "On the exact base plus a retained memory mechanism, raising priority to at least 250 for level-1 games during their first 75 actions will improve fresh-game coverage without starving progressing games.",
+      "mde": 1.0,
+      "min_fold_wins": 2,
+      "cost_budget_hours": 3.0,
+      "registered_at": "2026-10-22T19:10:00Z",
+      "frozen": true,
+      "status": "pending_memory_result",
+      "decision_rule": "Do not combine with memory until memory has a paired result. Promote only if completed levels increase and tokens per completion do not worsen by more than 10%.",
+      "experiments": []
+    }
+  ]
+}

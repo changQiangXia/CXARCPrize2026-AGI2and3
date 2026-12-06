@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_LINE_STRUCTURE_SELECTOR",
+  "created_at_utc": "2026-11-01T05:15:00Z",
+  "status": "held_transformed_replication_pending",
+  "hypothesis": "When a candidate in the complete existing pool has at least twice the squared contiguous horizontal/vertical run score of attempt 1, it is a plausible complete-beam/grid reconstruction and may fill attempt 2 without changing attempt 1.",
+  "rule": {
+    "attempt_1": "unchanged",
+    "score": "sum of squared lengths for every nonzero horizontal or vertical run of length at least two",
+    "candidate_universe": "all distinct shape-compatible grids in the complete A+B pool",
+    "threshold": "candidate score >= 2 * attempt-1 score",
+    "action": "replace attempt 2 only when the best structural candidate is distinct from both attempts",
+    "protected": "Astra promotions"
+  },
+  "public_observation": {
+    "changed_outputs": 2,
+    "gains": [
+      "d59b0160_0"
+    ],
+    "losses": [],
+    "d59_structure_ratio": 2.7011560693641616
+  },
+  "independent_confirmation": [
+    "targeted seed X",
+    "targeted seed Y",
+    "transformed pixel stress seed 1",
+    "transformed pixel stress seed 2",
+    "transformed pixel stress seed 3",
+    "two preregistered transformed versions of d59b0160"
+  ],
+  "gate": "zero known output losses on every panel and at least one independent exact gain",
+  "kill": [
+    "any independent exact loss",
+    "no independent recoverable-oracle gain",
+    "attempt-1 change anywhere"
+  ],
+  "outcome": {
+    "decision": "inconclusive_existing_stress_no_trigger",
+    "public_delta_task_units": 1.0,
+    "public_gains": [
+      "d59b0160_0"
+    ],
+    "public_losses": [],
+    "seed0_replication": "d59b0160_0 gained with zero losses",
+    "independent_panels": 5,
+    "independent_triggers": 0,
+    "independent_gains": 0,
+    "independent_losses": 0
+  },
+  "external_action": "none"
+}

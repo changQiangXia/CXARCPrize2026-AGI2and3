@@ -1,0 +1,63 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_qwen_advisor_safe_gate",
+  "claim_boundary": "The v7 aggregate gain cannot be attributed to Qwen: in all five comparable exact-state decisions, v7's first action equals the H84 control action, and there are zero observed causal action divergences. No push or dev is authorized.",
+  "control": {
+    "candidate": "arc3_qwen_action_advisor",
+    "notebook_sha256": "1f58c9600535338c66b1444636bf719b890d15a8ac2556bdbcad7dbd70193ae4",
+    "observed_active_dev": {
+      "control_mean_rhae": 65.144,
+      "gate_failure": "no_game_loses_two_levels",
+      "kernel_version": 7,
+      "levels": "60 -> 61",
+      "mean_rhae": 77.183,
+      "paired_mean_delta": 12.038,
+      "wins_ties_losses": [
+        5,
+        4,
+        1
+      ]
+    }
+  },
+  "created_at": "2026-10-31T04:23:00.704584+00:00",
+  "kernel_id": "intoxicatinglips/arc3-qwen-advisor-safe-gate",
+  "kernel_title": "ARC3 Qwen Advisor Safe Gate",
+  "promotion_status": "rejected_attribution_no_behavioral_divergence",
+  "schema_version": 1,
+  "single_treatment": {
+    "advisor_source_sha256": "48967c816c558f7d7338821a684fb0ef0eb48ceab36ac6a8946b4e12c092d577",
+    "budgets": {
+      "max_calls_per_game": 3,
+      "max_calls_per_level": 2,
+      "min_interval_seconds": 12.0
+    },
+    "claim_boundary": "The v7 active-advisor run has a positive mean but a tu93 level loss. Retrospective gating blocks two tu93 actions already observed to cause game_over; the counterfactual score remains unmeasured.",
+    "confidence": {
+      "min_margin": 0.3,
+      "single_control_bypass": true,
+      "skip_single_control": true
+    },
+    "evidence_vetoes": [
+      "noop",
+      "game_over"
+    ],
+    "gate_curve": {
+      "followed_next_batch": 6,
+      "kept_sb26": 0,
+      "kept_sc25": 1,
+      "kept_tu93": 1,
+      "margin_0_3_kept_followed_next_batch": 1,
+      "margin_0_3_kept_matched_accepts": 2,
+      "single_control_skipped": 6,
+      "tu93_evidence_blocked": 2
+    },
+    "name": "per_game_qwen_advisor_safe_value_gate",
+    "retrospective_gate_evidence": "research/ARC3_H87_QWEN_ADVISOR_GATE_20261031.json",
+    "runtime_identity_fix": "Derive game IDs from runtime state filenames instead of sharing the parent artifacts directory, and include the game ID in the advisor cache key."
+  },
+  "validation": "validation.json"
+}

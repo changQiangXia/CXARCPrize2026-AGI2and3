@@ -1,0 +1,59 @@
+{
+  "experiment_id": "H38-noop-guard-promotion",
+  "registered_at_utc": "2026-10-26T08:38:00Z",
+  "promoted_at_utc": "2026-10-26T09:55:00Z",
+  "control": "revision-3 cache-safe playbook with ARC3_NOOP_REPEAT_GUARD=0",
+  "treatment": "same source with ARC3_NOOP_REPEAT_GUARD=1",
+  "candidate_notebook_sha256": "834c59fb9e6fd11070070a5b47356efda540b2087c25dc10f254f3e635dbb3b5",
+  "treatment_notebook_sha256": "6d8725cb278049207a8e292e9b0735db73cbd400af31657023628308d66228c9",
+  "status": "promoted_local_candidate_frozen_waiting_user_approval",
+  "single_behavioral_change": "ARC3_NOOP_REPEAT_GUARD 0 -> 1",
+  "guard_contract": {
+    "state_identity_border": 0,
+    "minimum_level": 2,
+    "first_repeat_blocks": true,
+    "immediate_same_action_override": true,
+    "successful_override_clears_record": true,
+    "level_change_clears_store": true,
+    "death_guard": false,
+    "repeat_state_guard": false
+  },
+  "offline_evidence": {
+    "game_files": 111,
+    "action_events": 15082,
+    "potential_blocks": 1,
+    "later_success_conflicts": 0,
+    "public_replication": "reported +16 levels over 25 public games"
+  },
+  "local_validation": {
+    "base_python_tests_passed": 499,
+    "isolated_python_tests_passed": 499,
+    "static_validator_passed": true,
+    "parent_differing_cells": [
+      0,
+      30
+    ]
+  },
+  "promotion_reason": "The public switch has replicated evidence and an overridable fail-safe; the low local exposure makes dev activation measurement necessary.",
+  "kill_criteria": [
+    "control emits known_noop while guard is disabled",
+    "treatment override count exceeds refusal count",
+    "successful override does not clear the record",
+    "any level-1 regression",
+    "any game loses two levels",
+    "guard remains inert for the full matched run"
+  ],
+  "claim_boundary": "No remote run or hidden-score evidence exists. Local replay exposure is small and not a complete-game counterfactual.",
+  "remote_status": {
+    "pushes_after_freeze": 0,
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H38_NOOP_GUARD_PROMOTION.md",
+    "candidate": "research/ARC3_CACHE_SAFE_NOOP_GUARD_CANDIDATE_20261026.md",
+    "freeze": "research/ARC3_NOOP_GUARD_ENHANCED_FREEZE_20261026.json",
+    "plan": "research/experiments/plans/cache_safe_noop_guard_stage0.json"
+  }
+}

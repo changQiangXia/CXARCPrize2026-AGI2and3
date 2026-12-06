@@ -1,0 +1,267 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "weak-model game-macro action-effect accuracy",
+    "created_at": "2026-10-31T02:31:22+08:00"
+  },
+  "hypotheses": [
+    {
+      "id": "H109_system_effect_tiered",
+      "claim": "A tiered immediate-effect instruction, short at tree margin >= 0.20 and softer below it, increases game-macro accuracy by at least 5 percentage points with zero game losses and a positive game-cluster bootstrap lower bound.",
+      "mde": 0.05,
+      "min_game_wins": 2,
+      "max_game_losses": 0,
+      "registered_at": "2026-10-31T02:31:22+08:00",
+      "frozen": true,
+      "status": "keep_candidate",
+      "experiments": [
+        {
+          "cv": 0.7540847531673219,
+          "fold_deltas": {
+            "ar25": 0.0,
+            "ls20": 1.0,
+            "m0r0": 0.0,
+            "sc25": 0.0,
+            "sk48": 0.6238532110091743,
+            "wa30": 0.0
+          },
+          "cost_hours": 0.06,
+          "notes": "Matched Qwen3-1.7B greedy proxy. The six-game panel retains 75.41% and 2/4/0. The expanded 191-state, 13-game semantic-noop panel reaches 81.11%, +32.72pp, 9/4/0, bootstrap [0.1801, 0.4892], adherence 85.34%, invalid zero.",
+          "recorded_at": "2026-10-31T02:31:22+08:00",
+          "artifact": "research/ARC3_TREE_PROMPT_TIERED_QWEN_20261031.json",
+          "crosscheck": {
+            "artifact": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_ADVISOR_QWEN_20261031.json",
+            "game_macro_delta": 0.13264422212074667,
+            "wins": 7,
+            "ties": 5,
+            "losses": 1
+          },
+          "expanded_noop": {
+            "artifact": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_NOOP_BATCH1_QWEN_20261031.json",
+            "states": 191,
+            "games": 13,
+            "batch_size": 1,
+            "base_game_macro": 0.4325864996669098,
+            "treatment_game_macro": 0.7836168388785766,
+            "game_macro_delta": 0.35103033921166676,
+            "wins": 10,
+            "ties": 3,
+            "losses": 0,
+            "bootstrap_95": [
+              0.20804661549399814,
+              0.5047574454387729
+            ]
+          },
+          "expanded_noop_batch4": {
+            "artifact": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_NOOP_QWEN_20261031.json",
+            "game_macro_delta": 0.3272476998326972,
+            "wins": 9,
+            "ties": 4,
+            "losses": 0,
+            "bootstrap_95": [
+              0.18005959382106168,
+              0.4892054464693427
+            ]
+          },
+          "expanded_crosscheck": {
+            "artifact": "research/ARC3_TREE_PROMPT_TIERED_EXPANDED_ADVISOR_QWEN_20261031.json",
+            "states": 191,
+            "games": 13,
+            "game_macro_delta": 0.13264422212074667,
+            "wins": 7,
+            "ties": 5,
+            "losses": 1,
+            "bootstrap_95": [
+              0.028033542280709037,
+              0.25128582202111616
+            ]
+          },
+          "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_prior"
+        }
+      ]
+    },
+    {
+      "id": "H111_repeat_noop_hard_fallback",
+      "claim": "On production-eligible confirmed no-op states, if the prompted model still repeats the last no-op action, replacing that single action with the safe tree top-1 candidate raises eligible game-macro action accuracy by at least 1pp with no game-level regressions.",
+      "mde": 0.01,
+      "min_game_wins": 1,
+      "max_game_losses": 0,
+      "registered_at": "2026-10-31T04:00:00+08:00",
+      "frozen": true,
+      "status": "keep_as_safety_backstop",
+      "experiments": [
+        {
+          "cv": 0.8121882674500053,
+          "production_eligible_states": 180,
+          "games": 13,
+          "baseline_game_macro": 0.7993677546294923,
+          "game_macro_delta": 0.012820512820512775,
+          "wins": 1,
+          "ties": 12,
+          "losses": 0,
+          "bootstrap_95": [
+            0.0,
+            0.038461538461538464
+          ],
+          "all_state_repeat_audit": {
+            "base_requests_repeating_last_noop": 86,
+            "tree_top1_board_changing": 86,
+            "repeated_last_action_board_changing": 0
+          },
+          "cost_hours": 0.4,
+          "notes": "Retrospective zero-generation audit of the saved matched Qwen report. Positive macro delta comes from g50t only; the bootstrap lower bound is zero. Retained only as a fail-open nonregression backstop after the prompt has failed to prevent a known no-op repeat.",
+          "recorded_at": "2026-10-31T04:10:00+08:00",
+          "artifact": "research/ARC3_TREE_EFFECT_REPEAT_FALLBACK_20261031.json",
+          "runtime_audit": "research/ARC3_AGI_BOYS_TREE_EFFECT_REPEAT_FALLBACK_RUNTIME.json",
+          "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_repeat_fallback",
+          "candidate_validation": "kaggle_kernels/arc3_agi_boys_tree_effect_repeat_fallback/validation.json"
+        }
+      ]
+    },
+    {
+      "id": "H112_margin025_top1_safe_arbiter",
+      "claim": "After the tiered prompt, replace a single primitive action with the safe tree top-1 only when tree margin is at least 0.25 or the requested action repeats the prior confirmed no-op; require at least +5pp eligible game-macro improvement with no game-level regressions.",
+      "mde": 0.05,
+      "min_game_wins": 4,
+      "max_game_losses": 0,
+      "registered_at": "2026-10-31T04:30:00+08:00",
+      "frozen": true,
+      "status": "promote_preferred_candidate",
+      "experiments": [
+        {
+          "cv": 0.9212454212454213,
+          "production_eligible_states": 180,
+          "games": 13,
+          "baseline_game_macro": 0.7993677546294923,
+          "sample_delta": 0.06666666666666665,
+          "game_macro_delta": 0.12187766661592891,
+          "wins": 6,
+          "ties": 7,
+          "losses": 0,
+          "bootstrap_95": [
+            0.0258139953228998,
+            0.23958128652543106
+          ],
+          "overrides": {
+            "total": 33,
+            "high_confidence": 32,
+            "repeat_noop": 1
+          },
+          "batch4": {
+            "game_macro_delta": 0.1071987675333601,
+            "wins": 6,
+            "ties": 7,
+            "losses": 0,
+            "bootstrap_95": [
+              0.026395173453996983,
+              0.20439231138232744
+            ]
+          },
+          "independent_checkpoint": {
+            "game_macro_delta": 0.5823866126078754,
+            "wins": 11,
+            "ties": 2,
+            "losses": 0,
+            "bootstrap_95": [
+              0.3910593124570459,
+              0.7683428581971484
+            ]
+          },
+          "threshold_robustness": {
+            "0.25": {
+              "game_macro_accuracy": 0.9212454212454213,
+              "wins": 6,
+              "ties": 7,
+              "losses": 0
+            },
+            "0.30": {
+              "game_macro_accuracy": 0.9126984126984127,
+              "wins": 6,
+              "ties": 7,
+              "losses": 0
+            },
+            "0.35": {
+              "game_macro_accuracy": 0.8973137973137973,
+              "wins": 6,
+              "ties": 7,
+              "losses": 0
+            }
+          },
+          "cost_hours": 0.6,
+          "notes": "Retrospective zero-generation audit over the same production-eligible states. The 0.25 threshold removes the single loss seen at 0.20 and retains six primary wins. Because the threshold was selected after inspecting this panel, remote dev is still the promotion gate.",
+          "recorded_at": "2026-10-31T04:45:00+08:00",
+          "artifact": "research/ARC3_TREE_EFFECT_SAFE_ARBITER_20261031.json",
+          "runtime_audit": "research/ARC3_AGI_BOYS_TREE_EFFECT_SAFE_ARBITER_RUNTIME.json",
+          "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+          "candidate_validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter/validation.json"
+        }
+      ]
+    },
+    {
+      "id": "H113_safe_arbiter_step_verification",
+      "claim": "Enabling the existing soft step-verification addendum on the safe-arbiter candidate improves paired remote-dev mean RHAE by at least 1.0 point with no full-win loss and no game losing two or more levels.",
+      "mde": 1.0,
+      "min_game_wins": 4,
+      "max_game_losses": 0,
+      "max_lost_full_wins": 0,
+      "registered_at": "2026-10-31T05:20:00+08:00",
+      "frozen": true,
+      "status": "shadow_challenger_pending_dev",
+      "experiments": [],
+      "plan": "research/experiments/plans/arc3_safe_arbiter_checked_plan_plan.json",
+      "control": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan",
+      "candidate_validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan/validation.json",
+      "evidence_grade": "public self-report plus exhaustively tested harness switch",
+      "notes": "Only ARC3_STEP_VERIFICATION_HINT changes. No promotion until a matched remote-dev pass isolates its contribution."
+    },
+    {
+      "id": "H114_checked_plan_sandbox_helper",
+      "claim": "Adding a persistent checked_plan sandbox helper to the checked-plan soft-hint candidate improves paired remote-dev mean RHAE by at least 1.0 point, loses no full win, and no game loses two or more completed levels.",
+      "mde": 1.0,
+      "min_game_wins": 4,
+      "max_game_losses": 0,
+      "max_lost_full_wins": 0,
+      "registered_at": "2026-10-31T06:05:00+08:00",
+      "frozen": true,
+      "status": "shadow_challenger_pending_dev",
+      "experiments": [],
+      "plan": "research/experiments/plans/arc3_checked_plan_helper_plan.json",
+      "control": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan",
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan_helper",
+      "candidate_validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_checked_plan_helper/validation.json",
+      "local_validation": {
+        "helper_tests": "5 passed",
+        "retained_restore": true,
+        "real_sandbox_execution": true,
+        "host_action_calls": 1
+      },
+      "evidence_grade": "public checked-plan source plus local executable contract",
+      "notes": "The helper is available and verified in the real sandbox. Model adoption and complete-game score remain unproven; promotion requires transcript evidence that checked_plan was called."
+    },
+    {
+      "id": "H115_dynamic_checked_plan_helper",
+      "claim": "Adding a persistent checked_plan helper and exposing its guidance only on tree trigger turns improves paired remote-dev mean RHAE by at least 1.0 point versus safe-arbiter, loses no full win, no game loses two or more levels, and transcripts show actual helper use.",
+      "mde": 1.0,
+      "min_game_wins": 4,
+      "max_game_losses": 0,
+      "max_lost_full_wins": 0,
+      "registered_at": "2026-10-31T10:55:00+08:00",
+      "frozen": true,
+      "status": "next_dev_challenger_pending_user_approval",
+      "experiments": [],
+      "plan": "research/experiments/plans/arc3_dynamic_checked_plan_plan.json",
+      "control": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+      "candidate": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_dynamic_checked_plan",
+      "candidate_validation": "kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_dynamic_checked_plan/validation.json",
+      "local_validation": {
+        "dynamic_helper_tests": "4 passed",
+        "real_toolagent_runtime": true,
+        "real_sandbox_execution": true,
+        "full_suite": "719 passed, 6 subtests passed"
+      },
+      "evidence_grade": "public checked-plan source plus executable local contract",
+      "notes": "Guidance is trigger-scoped and absent on ordinary/novel prompts. Promotion requires transcript evidence of actual checked_plan use and paired dev superiority."
+    }
+  ]
+}

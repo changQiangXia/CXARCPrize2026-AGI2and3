@@ -1,0 +1,48 @@
+{
+  "experiment_id": "H37-trim-effect-digest",
+  "registered_at_utc": "2026-10-26T09:38:00Z",
+  "completed_at_utc": "2026-10-26T09:44:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "834c59fb9e6fd11070070a5b47356efda540b2087c25dc10f254f3e635dbb3b5",
+  "control": "playbook without automatic recent-action digest",
+  "treatment": "current-level recent action/effect digest rebuilt only at playbook render",
+  "status": "locally_validated_remote_not_started",
+  "limits": {
+    "events": 8,
+    "digest_chars": 320,
+    "playbook_prompt_chars": 1220
+  },
+  "local_validation": {
+    "base_python_tests_passed": 499,
+    "isolated_python_tests_passed": 499,
+    "static_validation_passed": true,
+    "candidate_control_differing_cells": [
+      0,
+      30
+    ],
+    "notebook_bytes": 648842
+  },
+  "telemetry": [
+    "playbook_effect_digest_renders",
+    "playbook_effect_digest_events",
+    "playbook_effect_digest_chars"
+  ],
+  "kill_criteria": [
+    "digest crowds out the plan or verified facts",
+    "prompt fallback or malformed-playbook counters rise",
+    "digest renders but retrieval/action effect does not improve",
+    "a stable control game loses a level",
+    "no completed-level directional gain after matched passes"
+  ],
+  "claim_boundary": "Deterministic bounded-memory contract and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H37_TRIM_EFFECT_DIGEST.md",
+    "analysis": "research/ARC3_TRIM_EFFECT_DIGEST_ENHANCEMENT_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

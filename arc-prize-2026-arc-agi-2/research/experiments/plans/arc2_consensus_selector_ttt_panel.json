@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T15:08:00Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_CONSENSUS_TTT_PANEL",
+  "status": "completed_neutral_exact_local",
+  "purpose": "Re-run the exact Koushik v1 local model on the three public tasks where selector choice is informative, then compare KGMon, full-probmul and the agreement gate before Astra and after Astra.",
+  "tasks": [
+    "6e453dd6",
+    "53fb4810",
+    "b5ca7ac4"
+  ],
+  "task_selection_reason": {
+    "6e453dd6": "unconditional full-probmul loses the seed0 KGMon-correct output",
+    "53fb4810": "full-probmul gains the seed1 output because top-1 rankers disagree",
+    "b5ca7ac4": "unconditional full-probmul gains the seed0 output but KGMon and full-probmul agree on top-1"
+  },
+  "runtime": {
+    "gpu_workers": 1,
+    "parallel_training": false,
+    "timeout_minutes": 90,
+    "model": "models/qwen3_4b_grids15_sft139",
+    "source": "exact Koushik v1 local reproduction"
+  },
+  "measurements": [
+    "candidate group count per output",
+    "KGMon and full-probmul top-1 agreement",
+    "KGMon selected top-2 exact coverage",
+    "full-probmul selected top-2 exact coverage",
+    "agreement-gate selected top-2 exact coverage",
+    "Astra overlay after each selected ranking",
+    "wall-clock and completion status per task"
+  ],
+  "decision_rule": {
+    "keep": "Agreement gate has no output loss versus KGMon and at least one gain, or matches KGMon while preserving a clear mechanism-specific win on at least one task.",
+    "kill": "Any agreement-gate loss of a KGMon-correct output, timeout that leaves fewer than three outputs, or Astra-based recovery of a selector loss rather than genuine selector evidence.",
+    "claim_boundary": "Targeted public-evaluation panel with answers used only for post-run grading. It measures local model parity and selector behavior, not hidden-test score."
+  },
+  "result": {
+    "completed_at_utc": "2026-10-30T15:21:48Z",
+    "runtime_seconds": {
+      "6e453dd6": 251.7,
+      "53fb4810": 358.6,
+      "b5ca7ac4": 572.1
+    },
+    "top1_disagreements": [],
+    "kgmon_solved": [
+      "6e453dd6_0",
+      "53fb4810_0"
+    ],
+    "probmul_solved": [
+      "6e453dd6_0",
+      "53fb4810_0"
+    ],
+    "consensus_solved": [
+      "6e453dd6_0",
+      "53fb4810_0"
+    ],
+    "selector_gained": [],
+    "selector_lost": [],
+    "astra_promotions": [],
+    "decision": "shadow_only",
+    "reason": "The gate was exactly neutral on the exact-model targeted panel. The seed-archive gain did not reproduce under the serial local schedule, so the selector candidate is not the preferred ARC2 treatment."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

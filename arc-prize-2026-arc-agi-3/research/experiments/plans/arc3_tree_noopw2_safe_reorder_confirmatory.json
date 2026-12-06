@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-tree-noopw2-safe-reorder-confirmatory",
+  "created_at_utc": "2026-10-30T11:45:00Z",
+  "created_at_utc_plus_8": "2026-10-30T19:45:00+08:00",
+  "status": "rejected",
+  "provenance": {
+    "discovery": "post_hoc_after_noop_weight_sweep",
+    "discovery_seed": 20261030,
+    "discovery_threshold": 0.02,
+    "confirmation_seeds": [
+      20261030,
+      20261031,
+      20261032,
+      20261033,
+      20261034
+    ],
+    "frozen_before_confirmation_run": true
+  },
+  "arms": {
+    "control": {
+      "model": "arc3_counterfactual_direction_effect_trees_v4.json",
+      "extra_weight": 1.0,
+      "output": "original_top2_order"
+    },
+    "treatment": {
+      "base_model": "v4-equivalent",
+      "reorder_model": "same_tree_hyperparameters_with_noop_extra_weight_2",
+      "candidate_set": "v4_top2_unchanged",
+      "reorder_rule": "If the weight-2 model top-1 is inside the v4 top-2 and its top-1 minus top-2 margin is >= 0.02, place that action first; otherwise retain v4 order.",
+      "reorder_margin": 0.02
+    }
+  },
+  "primary_metric": "game-disjoint public no-op OOF top-1",
+  "secondary_metrics": [
+    "combined OOF top-1",
+    "combined OOF top-2 recall",
+    "no-op OOF top-2 recall",
+    "Skyfall OOD top-1",
+    "Skyfall OOD top-2 recall",
+    "per-game top-2 noninferiority"
+  ],
+  "mde": 0.005,
+  "minimum_fold_wins": 3,
+  "cost_budget_hours": 1.0,
+  "required_checks": [
+    "same game-disjoint folds for both models",
+    "fold-win threshold is over the four folds that contain no-op states",
+    "same ExtraTrees hyperparameters",
+    "treatment candidate set is byte-for-byte the v4 action set before reordering",
+    "no-op OOF top-2 recall remains 1.0",
+    "combined OOF top-2 recall does not decrease",
+    "Skyfall holdout top-2 recall remains 1.0",
+    "no individual game loses top-2 recall"
+  ],
+  "kill_rule": "Reject if mean no-op top-1 gain is below 0.005, fewer than three of the four no-op-bearing folds improve, any top-2 recall decreases, or Skyfall top-2 loses any state.",
+  "result": {
+    "completed_at_utc": "2026-10-30T11:43:00Z",
+    "mean_noop_top1_delta": 0.0014925373134328178,
+    "noop_fold_wins": 1,
+    "noop_fold_count": 4,
+    "top2_noninferior": true,
+    "promote": false,
+    "decision": "rejected_below_mde_and_fold_requirement",
+    "artifact": "research/ARC3_TREE_SAFE_REORDER_CONFIRMATION_20261030.json"
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

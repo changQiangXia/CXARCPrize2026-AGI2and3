@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T14:56:19Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_SIMPLE_PROGRAM_GRAVITY_PANEL",
+  "status": "reject_simple_program_hybrid",
+  "question": "Do strict gravity rules add outputs beyond the exact Qwen control on their provided-test coverage tasks?",
+  "tasks": [
+    "1e0a9b12",
+    "3906de3d"
+  ],
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "budget_minutes": 20,
+    "network": false
+  },
+  "result": {
+    "recorded_at": "2026-10-31T15:00:30Z",
+    "candidate_files": 45,
+    "control_task_units": 2.0,
+    "expert_task_units": 2.0,
+    "incremental_gain": 0.0,
+    "losses": [],
+    "expert_predictions_exact": true
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

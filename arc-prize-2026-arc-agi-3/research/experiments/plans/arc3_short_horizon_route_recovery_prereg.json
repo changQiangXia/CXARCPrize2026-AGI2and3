@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-short-horizon-route-recovery",
+  "created_at_utc": "2026-10-31T05:00:00Z",
+  "status": "rejected_first_pilot",
+  "hypothesis": "Observable features can rank legal control actions by whether taking the action can still recover to a later state on a verified public successful route within four additional primitive actions.",
+  "mechanism": "The target measures short-horizon route recoverability rather than immediate board change. It tests whether a game-disjoint model learns transferable progress or commutativity cues instead of action-name or coordinate shortcuts.",
+  "data_boundary": {
+    "training_source": "25 official public environments and their verified successful routes",
+    "evaluation_only": [
+      "parametric-25",
+      "Skyfall generated games"
+    ],
+    "forbidden_as_training": [
+      "parametric-25",
+      "Skyfall generated games",
+      "hidden competition data",
+      "public event logs used as independent score evidence"
+    ]
+  },
+  "split": {
+    "strategy": "game-disjoint five-fold",
+    "fold_unit": "public game",
+    "near_duplicate_policy": "all candidates from one checkpoint stay in one fold; public game never crosses folds"
+  },
+  "candidate_set": "all primitive controls available at the checkpoint; MOUSE and RESET excluded from the first pilot",
+  "feature_boundary": "Only information available before executing the candidate: current visible board, candidate action, and prior route actions. Post-candidate counterfactual state features are forbidden.",
+  "label": {
+    "positive": "the candidate action followed by at most four additional primitive controls reaches the exact durable state of a route state within the next eight route actions",
+    "negative": "no such state is reached within the bounded search",
+    "shortcut_rule": "the candidate action itself may recover immediately; this counts as zero additional actions"
+  },
+  "primary_metric": "game-disjoint OOF top-1 recovery-hit rate",
+  "secondary_metrics": [
+    "mean game-cluster delta versus random-hit",
+    "game win/tie/loss versus random-hit",
+    "repeat-last baseline",
+    "positive prevalence",
+    "fixed-seed stability"
+  ],
+  "mde_absolute_top1": 0.05,
+  "kill_rules": [
+    "OOF top-1 minus random-hit is below 0.05",
+    "game-cluster bootstrap lower bound is at or below zero",
+    "fewer than 7 represented games improve",
+    "fixed validation split moves in the opposite direction",
+    "the gain disappears when repeat-last and action one-hot leakage are audited"
+  ],
+  "cost_ceiling_minutes": 30,
+  "candidate_integration": "none until the full pilot passes all kill rules and an independent OOD evaluation is completed",
+  "authorization": {
+    "training": false,
+    "kaggle_push": false,
+    "remote_dev": false,
+    "scoring": false
+  },
+  "outcome": {
+    "leakage_free_top1": 0.47761194029850745,
+    "repeat_last_top1": 0.5074626865671642,
+    "no_action_onehot_top1": 0.5074626865671642,
+    "full_search_runtime_minutes": 30.5,
+    "reason": "Failed the repeat-last and cost gates."
+  }
+}

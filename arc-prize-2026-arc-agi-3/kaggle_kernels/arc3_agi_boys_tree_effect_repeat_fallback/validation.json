@@ -1,0 +1,43 @@
+{
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_repeat_fallback",
+  "changed_cells": [
+    0,
+    40,
+    41
+  ],
+  "checks": {
+    "activation_calls_fallback": true,
+    "activation_compiles": true,
+    "activation_fail_open": true,
+    "base_hash_exact": true,
+    "candidate_matches_builder": true,
+    "competition_attached": true,
+    "fallback_evidence_all_repeats_board_changing": true,
+    "fallback_evidence_positive_macro": true,
+    "fallback_evidence_zero_losses": true,
+    "fallback_source_exists": true,
+    "gpu_enabled": true,
+    "host_runtime_audit": true,
+    "internet_disabled": true,
+    "kernel_id_exact": true,
+    "kernel_title_exact": true,
+    "metadata_matches_builder": true,
+    "module_compiles": true,
+    "module_contains_fallback": true,
+    "module_has_one_future_import": true,
+    "module_matches_builder": true,
+    "no_submission_call": true,
+    "notebook_cell_count_preserved": true,
+    "notebook_under_1mb": true,
+    "only_three_cells_changed": true,
+    "private_kernel": true,
+    "tree_dataset_attached": true
+  },
+  "failed": [],
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-repeat-fallback",
+  "metadata_sha256": "560e02cd442ff0455abdfa389c0e25f029b87474e4eb28cc84c67a4d5d1f74bb",
+  "module_sha256": "e51c1446fd4580f25473127df4c97e0b3cfac0502746eaab0dc6006e84ee37ca",
+  "notebook_sha256": "b4580412366ae6017df6775dde818394dd5201f4cb64a1c4c647ac915db47040",
+  "ok": true,
+  "schema_version": 1
+}

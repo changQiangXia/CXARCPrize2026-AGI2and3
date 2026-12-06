@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T07:10:00Z",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_solved_memory_v3",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-solved-memory-v3",
+  "kernel_title": "ARC3 AGI Boys Solved Memory v3",
+  "role": "treatment",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-agi-boys-public-control",
+    "notebook_sha256": "2253c747fd68786077f400b1b889df9cc9917e16712686ced9e1494a22371140"
+  },
+  "public_lineage": {
+    "kernel": "romantamrazov/the-agi-boys-i-am-better",
+    "version": 83,
+    "historical_public_score": 35.35
+  },
+  "single_treatment": {
+    "name": "solved_level_memory_only",
+    "profile": "v3",
+    "solved_level_memory": true,
+    "solved_level_action_prior": false,
+    "changed_cell_indices": [
+      0,
+      30
+    ]
+  },
+  "preserved": {
+    "public_harness_patch_exact": true,
+    "public_runtime_profile_exact": true,
+    "scheduler_exact": true,
+    "model_exact": true,
+    "prompts_exact": true,
+    "vision_exact": true,
+    "guards_exact": true,
+    "concurrency_exact": true,
+    "memory_module_exact": true
+  },
+  "public_memory_family_evidence": {
+    "source": "leoprovorov/arc-agi-3-book-of-ideas",
+    "reported_scores": [
+      31.46,
+      35.79,
+      33.94
+    ],
+    "claim_boundary": "Reported public-family scores are noisy and do not establish this exact combined candidate."
+  },
+  "promotion_status": "held_public_memory_family_within_noise",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "files": {
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_solved_memory_v3/arc3_agi_boys_solved_memory_v3.ipynb",
+      "sha256": "4e21b26d58fd1fa34e13e34d50e22a8a601c3ad03153128b922459c92bd94a27"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_solved_memory_v3/kernel-metadata.json",
+      "sha256": "1f17464f220dbdd00ca9c515ced84ba38ddbbc078b973c61c9377fc063e2e3e3"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_solved_memory_v3/README.md",
+      "sha256": "1e5338591f466be42e679d378fe4f210b7fa6ed1da9ebe9d7675f30ecfdcedcb"
+    }
+  },
+  "claim_boundary": "Static single-treatment candidate on the AGI Boys v83 lineage. No remote dev, scoring, hidden-score gain, or production-model behavioral evidence exists."
+}

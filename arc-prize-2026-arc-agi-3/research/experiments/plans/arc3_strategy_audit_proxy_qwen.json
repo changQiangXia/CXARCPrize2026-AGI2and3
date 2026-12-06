@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T15:28:00Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "experiment_id": "ARC3_STRATEGY_AUDIT_PROXY_QWEN",
+  "status": "completed_inconclusive",
+  "hypothesis": "The public-winner strategy audit should improve action-selection accuracy on repeated no-op states without increasing invalid outputs.",
+  "design": {
+    "dataset": "datasets/arc3_public_noop_direction_v1",
+    "states": 134,
+    "games": 6,
+    "model": "external/models/qwen3_1_7b",
+    "arms": [
+      "base action-selector prompt",
+      "same prompt plus strategy audit"
+    ],
+    "decode": "greedy",
+    "seed": 20261030,
+    "batch_size": 4,
+    "max_new_tokens": 24
+  },
+  "primary_metrics": [
+    "game-macro action accuracy",
+    "sample action accuracy",
+    "per-game wins/ties/losses",
+    "invalid action delta"
+  ],
+  "decision_rule": {
+    "support": "game-macro delta >= +5pp and more game wins than losses",
+    "reject": "game-macro delta <= -5pp and losses >= wins",
+    "inconclusive": "anything else",
+    "claim_boundary": "Qwen3-1.7B is not the production model and the proxy does not measure full-game score."
+  },
+  "result": {
+    "completed_at_utc": "2026-10-30T15:34:00Z",
+    "base_sample_accuracy": 0.3656716417910448,
+    "treatment_sample_accuracy": 0.5970149253731343,
+    "base_game_macro_accuracy": 0.4834425513324596,
+    "treatment_game_macro_accuracy": 0.44903888160768896,
+    "game_wins": 1,
+    "game_ties": 4,
+    "game_losses": 1,
+    "bootstrap_95": [
+      -0.25,
+      0.14678899082568808
+    ],
+    "changed_actions": 43,
+    "invalid_delta": 0,
+    "decision": "inconclusive",
+    "interpretation": "The audit prompt materially changed actions and improved sample accuracy, but did not improve game-balanced accuracy and lost half the wa30 game states. Do not promote without production-model evidence."
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  }
+}

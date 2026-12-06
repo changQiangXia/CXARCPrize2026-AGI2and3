@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T13:03:15Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "experiment_id": "H90_dense_skyfall_ood",
+  "status": "completed",
+  "purpose": "Increase independent generated-game evidence for the existing tree advisor without training on generated data.",
+  "candidate": {
+    "name": "arc3_tree_direction_advisor",
+    "model": "models/arc3_counterfactual_direction_effect_trees_v4.json",
+    "model_sha256": "da2f8c8b2c74b84b9defdcc20541a531cf0999cb9d81fe0708b9e96570445762"
+  },
+  "dataset": {
+    "path": "datasets/arc3_skyfall_counterfactual_direction_dense_v2",
+    "source": "official Apache-2.0 Skyfall generated games",
+    "training_allowed": false,
+    "checkpoint_start": 1,
+    "checkpoint_stride": 1,
+    "build_log": "logs/arc3_skyfall_dense_holdout_20261030.log"
+  },
+  "metrics": {
+    "primary": "game-balanced top-two immediate-effect recall",
+    "secondary": [
+      "state-weighted top-two recall",
+      "state-weighted top-one accuracy",
+      "mean game top-one excess over random",
+      "per-game win/tie/loss versus random"
+    ]
+  },
+  "pre_registered_decision": {
+    "support": "Retain the local finalist without new mechanism claims if top-two recall is at least 0.95 and no more than one game has top-one below random.",
+    "concern": "Flag the finalist as higher risk and do not request dev if top-two recall is below 0.90 or at least three games have top-one below random.",
+    "otherwise": "Record the dense panel as mixed evidence and keep the candidate unchanged."
+  },
+  "result": {
+    "recorded_at": "2026-10-30T13:26:15Z",
+    "decision": "support",
+    "states": 216,
+    "top2_recall": 0.9768518518518519,
+    "mean_game_top2_recall": 0.9923312883435582,
+    "games_below_random_top1": 0,
+    "candidate_unchanged": true,
+    "audit": "research/ARC3_TREE_DENSE_SKYFALL_AUDIT_20261030.json"
+  },
+  "claim_boundary": "Generated-game immediate board-change ranking only. The panel is not used for training and does not estimate complete-game RHAE.",
+  "remote_action_authorized": false
+}

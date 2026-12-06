@@ -1,0 +1,65 @@
+{
+  "arm": "retry_only",
+  "base_candidate": "candidate_duck_memory_fork_retry_minimal",
+  "base_public_score": 30.23,
+  "claim_boundary": "Local matched arm only. No push, remote dev, submission, or score gain is implied.",
+  "created_at": "2026-10-25T16:17:28.537608+00:00",
+  "direct_assignments": [
+    "ARC3_HYPOTHESIS_PROBE",
+    "EXPOSE_RESET",
+    "ARC3_HP_EARLY_FORK",
+    "ARC3_HP_EARLY_FORK_ACTIONS",
+    "ARC3_HP_EARLY_FORK_RETRY",
+    "ARC3_HP_LEVEL1_RETRY",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS",
+    "ARC3_HP_MAX_PER_LEVEL",
+    "ARC3_HP_CARRY_CHECKPOINT",
+    "ARC3_HP_PROBE_FEEDBACK",
+    "ARC3_HP_MAX_PROMPT_CHARS",
+    "ARC3_HP_MAX_CARRY_CHARS",
+    "ARC3_HP_CONTEXT_DRAIN",
+    "ARC3_HP_NO_PROGRESS_ACTIONS",
+    "ARC3_HP_REPEAT_ACTIONS",
+    "ARC3_HP_NEW_LEVEL",
+    "ARC3_HP_EVIDENCE",
+    "ARC3_HP_REPEAT_GUARD",
+    "ARC3_HP_CYCLE_TRIGGER",
+    "ARC3_HP_ACTION_EFFECTS"
+  ],
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/retry_only/kernel-metadata.json",
+      "sha256": "a95e85df7fb12de60cc03309e4968e8c084b1304ee9a76949710e4a4e060c42f"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/retry_only/retry_only.ipynb",
+      "sha256": "15627c0c03ed75a0566b13f9fcd2ab76c5b24c30edda471d3c32259ad9179f92"
+    }
+  },
+  "role": "Probe and fixed RESET exposure are enabled; only the one-shot 140-action level-1 retry is active.",
+  "schema_version": 1,
+  "slug": "arc3-minimal-arm-retry-only",
+  "switches": {
+    "ARC3_HP_ACTION_EFFECTS": "0",
+    "ARC3_HP_CARRY_CHECKPOINT": "1",
+    "ARC3_HP_CONTEXT_DRAIN": "0",
+    "ARC3_HP_CYCLE_TRIGGER": "0",
+    "ARC3_HP_EARLY_FORK": "0",
+    "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+    "ARC3_HP_EARLY_FORK_RETRY": "1",
+    "ARC3_HP_EVIDENCE": "0",
+    "ARC3_HP_LEVEL1_RETRY": "1",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+    "ARC3_HP_MAX_CARRY_CHARS": "250",
+    "ARC3_HP_MAX_PER_LEVEL": "2",
+    "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+    "ARC3_HP_NEW_LEVEL": "0",
+    "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+    "ARC3_HP_PROBE_FEEDBACK": "1",
+    "ARC3_HP_REPEAT_ACTIONS": "0",
+    "ARC3_HP_REPEAT_GUARD": "0",
+    "ARC3_HYPOTHESIS_PROBE": "1",
+    "EXPOSE_RESET": "1"
+  },
+  "title": "ARC3 Minimal Arm: Level-1 Retry Only"
+}

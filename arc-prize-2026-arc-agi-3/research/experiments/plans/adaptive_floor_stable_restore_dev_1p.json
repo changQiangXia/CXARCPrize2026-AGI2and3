@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-adaptive-floor-stable-restore-dev-1p",
+  "created_at_utc": "2026-10-28T19:10:00Z",
+  "created_utc": "2026-10-28T19:10:00Z",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  },
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+      "version": 1,
+      "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-stable-restore",
+      "version": 1,
+      "notebook_sha256": "cd7bd2dbfe60b9940350617e949796892d9afa3aa4fd303e219b45a9bff295d6",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "total completed levels do not decrease",
+    "no existing full win becomes a non-win",
+    "no fatal startup, worker, timeout, or OOM regression",
+    "adaptive and stable-restore wrappers install",
+    "circuit breaker remains untriggered",
+    "image-scale restore churn falls in telemetry",
+    "improvement is not driven by only one game"
+  ],
+  "kill_rule": "Reject if any existing win is lost, completed levels fall, mean score falls, the wrapper is inactive, or the breaker falls back.",
+  "non_claims": [
+    "One pass is a direction check, not a hidden-score estimate.",
+    "The 22-restore telemetry observation is from adaptive-floor v1 only.",
+    "This plan does not authorize kernel push or remote dev."
+  ]
+}

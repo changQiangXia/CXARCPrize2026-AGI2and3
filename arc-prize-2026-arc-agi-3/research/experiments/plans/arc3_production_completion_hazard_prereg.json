@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-production-completion-hazard",
+  "created_at_utc": "2026-10-31T06:02:00Z",
+  "status": "rejected_below_baseline",
+  "hypothesis": "Rich pre-action progress and board-dynamics features predict whether an unfinished production run will complete at least one additional level, beyond a level/score/action-budget baseline.",
+  "label": {
+    "positive": "final archived run score is greater than score at the sampled action",
+    "negative": "no later level completion appears before the archived run ends"
+  },
+  "sampling": {
+    "stride_actions": 20,
+    "first_sample_action": 10,
+    "unit": "archived public production run"
+  },
+  "split": {
+    "strategy": "game-disjoint five-fold",
+    "group": "public four-character game id",
+    "seed": 20261031
+  },
+  "features": [
+    "current score and level",
+    "actions total and actions since progress",
+    "level attempts and resets",
+    "recent no-op, HUD, interior and terminal rates",
+    "unique board states and action diversity",
+    "same-action streak",
+    "control/click fractions",
+    "board components, color counts, symmetry and border occupancy"
+  ],
+  "baseline": "logistic model using current score, current level, total actions and actions since progress",
+  "primary_metric": "game-disjoint OOF future-level-gain ROC AUC",
+  "baseline_comparison": "same-fold ROC AUC delta and game-cluster bootstrap lower bound",
+  "mde_absolute_auc": 0.03,
+  "kill_rules": [
+    "AUC delta versus baseline is below 0.03",
+    "game-cluster bootstrap lower bound is at or below zero",
+    "fewer than 7 games have valid positive and negative samples or fail to improve",
+    "any post-checkpoint outcome enters the feature matrix"
+  ],
+  "decision_if_pass": "Build a scheduler simulation; do not create a kernel or request dev.",
+  "decision_if_fail": "Reject the game-level completion-hazard direction.",
+  "authorization": {
+    "candidate_integration": false,
+    "kaggle_push": false,
+    "remote_dev": false,
+    "scoring": false
+  },
+  "outcome": {
+    "samples": 1600,
+    "positive_rate": 0.856875,
+    "baseline_auc": 0.7023703732015962,
+    "rich_auc": 0.48144821457578857,
+    "auc_delta": -0.22092215862580766,
+    "game_win_tie_loss": {
+      "win": 3,
+      "tie": 1,
+      "loss": 11
+    },
+    "game_cluster_bootstrap_95": [
+      -0.23359528750274275,
+      -0.016644183553298456
+    ],
+    "reason": "Rich board and dynamics features regress strongly against the minimal progress baseline."
+  }
+}

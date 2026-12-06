@@ -1,0 +1,49 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current_balanced",
+  "claim_boundary": "Balanced summary interval branch only. No remote dev or score exists.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-pure-summary-current-bounded",
+    "notebook_sha256": "2af8ddac66135d6924cc9ea4031cad2a90927703eb95e67e8ef8747a4e4badc6"
+  },
+  "created_at": "2026-10-28T21:54:49.063297+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current_balanced/kernel-metadata.json",
+      "sha256": "1a57ef49c2ec559905bc6393002856202d3a3f7112d654de91bc4225f90986b6"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current_balanced/arc3_pure_summary_current_balanced.ipynb",
+      "sha256": "1d2b59c24331e02932bc800e91ba6221d949da94098f24cf29c7afc51ac3dbf1"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_pure_summary_current_balanced/README.md",
+      "sha256": "bfae36e6825e442ccf92bf5fac70e343ad29120269c741352f7ea365e93588de"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-pure-summary-current-balanced",
+  "kernel_title": "ARC3 Memory V3 Pure Summary Current Balanced",
+  "schema_version": 1,
+  "single_treatment": {
+    "env": {
+      "ARC3_SUMMARY_INTERVAL_TOKENS": "12288"
+    },
+    "exposure_proxy": {
+      "max_per_game_12288": 21,
+      "max_per_game_8192": 30,
+      "ratio": 0.717948717948718,
+      "startup_10_games_12288": 168,
+      "startup_10_games_8192": 234
+    },
+    "name": "balanced_summary_interval"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 628981
+  }
+}

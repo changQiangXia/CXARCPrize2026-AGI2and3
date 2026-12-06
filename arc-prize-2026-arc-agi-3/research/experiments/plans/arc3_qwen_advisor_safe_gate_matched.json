@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-qwen-advisor-safe-gate",
+  "created_at_utc": "2026-10-31T04:35:00Z",
+  "status": "rejected_attribution_no_behavioral_divergence",
+  "panel": "dev_default_10",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-qwen-action-advisor",
+    "version": 7,
+    "source_note": "active advisor, but old safety gate"
+  },
+  "treatment": {
+    "candidate": "kaggle_kernels/arc3_qwen_advisor_safe_gate",
+    "kernel": "intoxicatinglips/arc3-qwen-advisor-safe-gate",
+    "notebook_sha256": "e7346cdf50799fdcd15c803fe0a00acac1abff52c3427b714d4550fc33961608"
+  },
+  "behavior_changes": {
+    "game_identity": "runtime state filename",
+    "cache_scope": "game + level + board + action + evidence",
+    "min_margin": 0.3,
+    "single_control_skip": true,
+    "evidence_vetoes": [
+      "noop",
+      "game_over"
+    ],
+    "max_calls_per_game": 3,
+    "max_calls_per_level": 2
+  },
+  "prior_remote_evidence": {
+    "v7_mean_rhae": 77.183,
+    "control_mean_rhae": 65.144,
+    "paired_mean_delta": 12.038392655430641,
+    "bootstrap_ci95": [
+      -4.0171952115506455,
+      27.553008098477488
+    ],
+    "score_wins_ties_losses": [
+      5,
+      4,
+      1
+    ],
+    "tu93_level_delta": -3
+  },
+  "retrospective_gate_evidence": {
+    "artifact_decisions": 27,
+    "exact_state_matches": 21,
+    "exact_accepted_matches": 13,
+    "margin_0_3_kept": 8,
+    "kept_tu93": 1,
+    "kept_sc25": 1,
+    "kept_sb26": 6,
+    "tu93_game_over_recommendations_blocked": 2
+  },
+  "promotion_gates": {
+    "advisor_must_infer_and_inject_in_more_than_one_game": true,
+    "per_game_metrics_required": true,
+    "no_lost_full_win": true,
+    "no_game_loses_two_levels": true,
+    "minimum_matched_mean_rhae_delta": 2.0,
+    "advisor_errors": 0
+  },
+  "kill_conditions": [
+    "any lost full win",
+    "any game loses two or more levels",
+    "zero injections",
+    "shared metric file or cross-game cache reuse",
+    "advisor errors or material serving regression",
+    "positive mean driven by one game only"
+  ],
+  "authorization": {
+    "kernel_push": false,
+    "remote_dev": false,
+    "scoring_submission": false
+  },
+  "claim_boundary": "Retrospective mapping and static/runtime validation only. No counterfactual score or production behavior has been measured for the safe gate."
+}

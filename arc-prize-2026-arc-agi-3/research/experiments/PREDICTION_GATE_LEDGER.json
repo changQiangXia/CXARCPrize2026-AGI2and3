@@ -1,0 +1,46 @@
+{
+  "experiment_id": "H12-prediction-gate",
+  "registered_at_utc": "2026-10-23T18:22:55Z",
+  "candidate": "kaggle_kernels/candidate_duck_memory_predgate",
+  "candidate_notebook_sha256": "c8e3d077c589b3adf65c4f515055448b0ddaed20db99158290dc65534b4a1966",
+  "gate_module_sha256": "463591183e7066bb67f8855a5f7be30a38f2d830af2e8c301dceb8f43444907d",
+  "control": "ARC3_PREDICTION_GATE=0",
+  "treatment": "ARC3_PREDICTION_GATE=1",
+  "status": "local_ready_remote_not_started",
+  "local_evidence": {
+    "tests_passed": 103,
+    "tests_failed": 0,
+    "static_readiness": true,
+    "actual_dprime_base_sandbox_executed": true,
+    "startup_canaries": [
+      "missing prediction consumes zero actions",
+      "malformed prediction consumes zero actions",
+      "first mismatch stops remaining batch",
+      "matching batch executes all steps"
+    ],
+    "metrics_artifact": "/kaggle/working/prediction_gate_metrics.json",
+    "self_test_artifact": "/kaggle/working/prediction_gate_self_test.json"
+  },
+  "remote_status": {
+    "kernel": "not_pushed",
+    "dev_runs": 0,
+    "competition_submissions": 0
+  },
+  "promotion_gate": {
+    "panel": "stable_screen",
+    "passes_per_variant": 4,
+    "minimum_prediction_coverage": 0.99,
+    "minimum_mean_rhae_delta": 1.0,
+    "minimum_completed_level_delta": 2,
+    "maximum_tokens_per_action_increase_without_completion_gain": 0.15,
+    "zero_first_action_regressions": 0,
+    "timeout_regressions": 0
+  },
+  "kill_rule": "Reject on prediction coverage below 99%, no completion gain with tokens/action above 15%, any zero-action game, timeout regression, or malformed/missing gate artifacts.",
+  "artifacts": {
+    "plan": "research/experiments/plans/prediction_gate_memory_ab_4p.json",
+    "experiment_card": "research/experiments/H12_PREDICTION_GATE.md",
+    "readiness": "research/ARC3_PREDGATE_CANDIDATE_READINESS.json",
+    "dev_request": "research/DEV_REQUEST_PREDGATE.md"
+  }
+}

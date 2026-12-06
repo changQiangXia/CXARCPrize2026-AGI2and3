@@ -1,0 +1,58 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_nonregressive_v3_control",
+  "claim_boundary": "Local matched-control artifact only. Building it does not push, run, score, or authorize any Kaggle action.",
+  "created_at": "2026-10-25T18:52:49.501841+00:00",
+  "default_profile": "v3",
+  "difference_contract": {
+    "allowed_differences": [
+      "default ARC3_COMPOSITE_PROFILE literal: safe -> v3",
+      "control title and identity text"
+    ],
+    "differing_cell_indices": [
+      0,
+      29
+    ],
+    "runtime_cells_identical": true,
+    "source_cells_compared": 44
+  },
+  "disabled_by_v3": [
+    "top3 action prior",
+    "hypothesis probe and retry",
+    "prediction gate",
+    "episodic evidence",
+    "runtime postprocess",
+    "phase failure memory",
+    "epistemic tools",
+    "goal predicate verifier"
+  ],
+  "files": {
+    "control_notebook_source_sha256": "79702f9f895aaed8ba99c0bc2e18c414ea961a693aa79847130daf386bac2a91",
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_nonregressive_v3_control/kernel-metadata.json",
+      "sha256": "af737cb2845e2276b83520f5d8e25e1b7eb9bb6297b29dd224bfbf169c4e958c"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_nonregressive_v3_control/arc3_nonregressive_v3_control.ipynb",
+      "sha256": "911e857e2c854b082bb9096348aa58f646adf86c72922a215cc4fbff4334d3c2"
+    },
+    "treatment_notebook_source_sha256": "0bba3ae655f92cd0c9e0e2ff92e2215c0a4e89166fd114785a4d686434449561"
+  },
+  "kernel_id": "intoxicatinglips/arc3-nonregressive-v3-control",
+  "kernel_title": "ARC3 Nonregressive V3 Control",
+  "retained_by_v3": [
+    "solved-level memory"
+  ],
+  "role": "same-source matched v3 control",
+  "schema_version": 1,
+  "treatment_candidate": "kaggle_kernels/candidate_duck_memory_composite_nonregressive",
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 622360
+  }
+}

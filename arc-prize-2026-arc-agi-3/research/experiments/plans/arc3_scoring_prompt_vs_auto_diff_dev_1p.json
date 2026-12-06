@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-auto-diff-dev-1p",
+  "created_at_utc": "2026-10-29T02:20:00Z",
+  "created_at_utc_plus_8": "2026-10-29T10:20:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-auto-diff",
+      "notebook_sha256": "ee008c590d6c1a1039e46f73b13c96a46beaab37c1cba3fccc635fef6f703a10",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, scheduler, memory, vision, harness patch, and scoring prompt",
+    "only ARC3_AUTO_FRAME_DIFF differs",
+    "treatment request prompts contain one Auto frame diff section after the first turn",
+    "control request prompts contain no Auto frame diff section",
+    "generated tokens per completed level do not increase without score or level gain",
+    "frame_diff tool-call rate falls or remains justified by detailed follow-up",
+    "completed levels and full wins do not regress",
+    "actions, tokens, context trims, and wall clock are compared",
+    "no fatal startup, worker, timeout, OOM, or scorecard failure"
+  ],
+  "kill_rule": "Reject if an incumbent full win or two or more completed levels are lost, per-turn diff text creates token inflation without action-efficiency gain, or the model continues making the same frame_diff calls without using the automatic summary.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "The local Tufa frame-diff audit measures prompt cost, not score improvement.",
+    "The public arc-skill runtime uses a different model and harness.",
+    "No remote dev or score exists for this pair."
+  ]
+}

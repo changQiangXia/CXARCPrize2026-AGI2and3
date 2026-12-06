@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-29T19:21:32Z",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "stage": "dev_1p",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-adaptive-toolkit-click-guard",
+    "version": 1,
+    "notebook_sha256": "4f0f63d39b6365de61ec36f253310e8645f76915cc454aaf98028f114c5ab8ee"
+  },
+  "treatment": {
+    "kernel": "intoxicatinglips/arc3-qwen-action-advisor",
+    "model_dataset": "intoxicatinglips/arc3-qwen3-1-7b-action-advisor-v1",
+    "model_load": "bitsandbytes NF4 4-bit",
+    "trigger": "observed_noop_or_visible_state_repeat",
+    "advisory_only": true,
+    "limits": {
+      "max_calls_per_game": 40,
+      "max_calls_per_level": 10,
+      "min_interval_seconds": 12
+    }
+  },
+  "design": {
+    "passes": 1,
+    "games": "remote dev default 10",
+    "same_model_server": true,
+    "same_runtime_budget": true
+  },
+  "safety_gate": {
+    "both_kernels_complete": true,
+    "all_games_present": true,
+    "all_games_emit_model_actions": true,
+    "no_startup_failure": true,
+    "no_worker_exception": true,
+    "treatment_advisor_installed": true,
+    "treatment_advisor_triggered": true,
+    "treatment_advisor_inference_succeeded": true,
+    "treatment_no_catastrophic_game_regression": true
+  },
+  "capability_gate_one_pass": {
+    "treatment_levels_not_less_than_control_by_more_than_1": true,
+    "treatment_completed_levels_are_compared_per_game": true,
+    "single_pass_score_is_diagnostic_only": true
+  },
+  "decision": {
+    "scoring_authorized_by_user_after_pass": true,
+    "score_only_after_normal_dev": true
+  },
+  "claim_boundary": "One matched remote dev pass checks integration and regression. It is not a stable hidden-score estimate."
+}

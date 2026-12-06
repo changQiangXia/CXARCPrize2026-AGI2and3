@@ -1,0 +1,96 @@
+{
+  "base_candidate": "candidate_duck_memory_early_fork",
+  "base_public_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_early_fork_scheduler",
+  "candidate_switch": "ARC3_HYPOTHESIS_PROBE=1",
+  "click_operator_audit": "research/ARC3_CLICK_OPERATOR_AUDIT.md",
+  "click_ranker_audit": "research/ARC3_CLICK_RANKER_AUDIT.md",
+  "control_switch": "ARC3_HYPOTHESIS_PROBE=0",
+  "created_at": "2026-10-24T20:36:55.493268+00:00",
+  "evidence_audit": "research/ARC3_STATE_EVIDENCE_AUDIT_20261024.md",
+  "files": {
+    "early_fork_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_EARLY_FORK_OPERATOR_AUDIT.json",
+      "sha256": "fd463a62c06ac9ef1feda9c07b6cb202011314cd4230510ea027e68b77cded4a"
+    },
+    "hypothesis_probe_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_early_fork_probe.py",
+      "sha256": "e3b0b0bf94f4deb4ad192ec30a5c9f4cc30d5c1de45e86e001ee5b328c44c9b8"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_early_fork_scheduler/kernel-metadata.json",
+      "sha256": "f9c554963b0a0221df634c998a1704dfdfc3690d9a0171017f8a15fe4b401d64"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_early_fork_scheduler/candidate_duck_memory_early_fork_scheduler.ipynb",
+      "sha256": "1d2861977ef41d6bc3048b47fe592268007581e97dc0e15410ba819c4ea63fcd"
+    },
+    "priority_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_level1_priority.py",
+      "sha256": "cc91e6b49c78bc346c7d067945840a55fec807e7b293190073d5951aa5bb17c6"
+    },
+    "scheduler_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_COVERAGE_SCHEDULER_AUDIT.json",
+      "sha256": "44f3a2f0fbf914555deb3f4a538294faed38cd0a5f446b473e93d89d34d5127b"
+    },
+    "state_evidence_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_state_evidence.py",
+      "sha256": "33a45ac0c29fbd9ba972aedb23f5029ab6a8e19f43bdae90bb01319e34423084"
+    }
+  },
+  "matched_fork_control": "ARC3_HP_EARLY_FORK=0",
+  "matched_fork_treatment": "ARC3_HP_EARLY_FORK=1",
+  "matched_scheduler_control": "ARC3_LEVEL1_PRIORITY_FLOOR=0",
+  "matched_scheduler_treatment": "ARC3_LEVEL1_PRIORITY_FLOOR=1",
+  "mechanism": "one level-1 goal fork after four actions, one contradiction retry after no-op/HUD-only evidence, and a level-1 priority floor for the first 75 actions",
+  "mixed_modality_audit": "research/ARC3_CLICK_OPERATOR_MIXED_AUDIT.md",
+  "per_game_metrics_dir": "/kaggle/working/hypothesis_probe_metrics",
+  "ranking_audit": "research/ARC3_OPTIMAL_ROUTE_RANKING_AUDIT.md",
+  "scheduler_audit": "research/ARC3_COVERAGE_SCHEDULER_AUDIT.md",
+  "scheduler_status_artifact": "/kaggle/working/level1_priority_status.json",
+  "source_audit": "research/ARC3_EARLY_FORK_OPERATOR_AUDIT.md",
+  "status_artifact": "/kaggle/working/hypothesis_probe_install_status.json",
+  "trigger_policy": {
+    "action_effect_compiler": true,
+    "action_effect_window": 32,
+    "allow_compact_border_objects": true,
+    "carry_checkpoint": true,
+    "click_operator": "non-HUD components with spatial-repeat continuation",
+    "control_first_modality": true,
+    "cycle_confirmations": 4,
+    "cycle_min_actions": 8,
+    "early_fork": true,
+    "early_fork_actions": 4,
+    "early_fork_retry_after_failure": true,
+    "early_fork_scope": "level_1_only",
+    "evidence": true,
+    "exclude_border_hud_components": true,
+    "inverse_control_inference": true,
+    "last_click_modality_priority": "repeat or unique same-shape successor only when INTERACT is unavailable and state is safe",
+    "level1_priority_actions": 75,
+    "level1_priority_floor": true,
+    "level1_priority_value": 250,
+    "max_action_effect_chars": 420,
+    "max_carry_chars": 250,
+    "max_click_probes": 1,
+    "max_click_repeat_distance": 16,
+    "max_control_probes": 2,
+    "max_evidence_chars": 1600,
+    "max_probes_per_level": 2,
+    "mixed_control_click_exposure": false,
+    "new_level": false,
+    "no_progress_actions": 50,
+    "persistent_cycle": true,
+    "probe_feedback": true,
+    "probe_priority": [
+      "continue stable control unless cycle/HUD/noop",
+      "mixed",
+      "changes",
+      "inferred",
+      "untried"
+    ],
+    "repeat_actions": 180,
+    "repeat_guard": true,
+    "unique_same_shape_successor": true
+  }
+}

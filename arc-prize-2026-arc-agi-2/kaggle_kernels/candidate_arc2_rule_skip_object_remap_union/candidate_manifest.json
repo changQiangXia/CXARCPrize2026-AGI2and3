@@ -1,0 +1,98 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_object_remap_union",
+  "construction_checks": {
+    "attempt1_rule_guard": true,
+    "base_library_still_present": true,
+    "bridge_before_pass_a": true,
+    "checkpoint_preserves_rules": true,
+    "exact_rule_fail_open": true,
+    "exact_rule_unique": true,
+    "extended_pack_before_pass_a": true,
+    "extended_source_packed": true,
+    "extended_union_packed": true,
+    "finalizer_still_has_plus": true,
+    "finalizer_uses_extended_union": true,
+    "finalizer_uses_union": true,
+    "frozen_overlay_module_present": true,
+    "no_credentials": true,
+    "plus_import_active": true,
+    "plus_module_before_finalizer": true,
+    "plus_module_present": true,
+    "precompute_before_pass_a": true,
+    "precompute_uses_extended_union": true,
+    "precompute_uses_union": true,
+    "precompute_writes_fallback": true,
+    "primary_frozen": true,
+    "primitives_before_pass_a": true,
+    "public_notebook_hash_exact": true,
+    "public_p4_removed": true,
+    "rule_base_before_pass_a": true,
+    "rule_cells_not_duplicated": true,
+    "rule_data_defined_before_search": true,
+    "rule_library_present": true,
+    "rule_overlay_present": true,
+    "rule_plus_before_pass_a": true,
+    "search_cache_env_bound": true,
+    "search_fail_open": true,
+    "search_precompute_before_pass_a": true,
+    "search_prefilter_present": true,
+    "search_uses_prefiltered_queries": true,
+    "solver_before_pass_a": true,
+    "source_hash_exact": true,
+    "starter_filters_skip": true,
+    "union_before_pass_a": true,
+    "verified_modules_not_duplicated": true
+  },
+  "created_at": "2026-11-01T17:46:05.894568+00:00",
+  "extended_rules": {
+    "audit": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/ARC2_EXTENDED_RULES_AUDIT_20261102.json",
+    "audit_sha256": "cd7cd36d8333a87b6e5a4bb73b46648927fbe3e922a7ee0134fde048132c19ca",
+    "source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/exact_rule_library_extended.py",
+    "source_sha256": "efcb7e931bcdfb6d5fcf5a1b7a2a42a5f86d967807a0007851578cba082c2a71",
+    "test_shaped": {
+      "task_normalized_floor": 31.666666666666664,
+      "tasks_with_exact_output": 76,
+      "unique_exact_outputs": 82,
+      "wrong": 0
+    },
+    "training": {
+      "task_normalized_floor": 32.75,
+      "tasks_with_exact_output": 328,
+      "unique_exact_outputs": 346,
+      "wrong": 0
+    },
+    "union_source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/exact_rule_library_union_extended.py",
+    "union_source_sha256": "7c60494a8402c50d032c295c3c8ead73a744a3ecceec151ea90486f461d8690a"
+  },
+  "files": {
+    "metadata": {
+      "bytes": 767,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_object_remap_union/kernel-metadata.json",
+      "sha256": "109001c436d2b945d266fc2ed233a214db4661a13a4312e11abe7bd2044dc79d"
+    },
+    "notebook": {
+      "bytes": 996440,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_object_remap_union/candidate_arc2_rule_skip_object_remap_union.ipynb",
+      "sha256": "d1e63504b050ea9d65e94c7a133a8435ce1453fa059493c1a0f920bd7f63db59"
+    },
+    "readme": {
+      "bytes": 353,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_skip_object_remap_union/README.md",
+      "sha256": "6292c2fc8920530fcbf840e2d1edbd98099d53eb82984a03df0072945b08e06b"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-rule-skip-object-remap-union",
+  "kernel_title": "ARC2 Rule Skip Object Remap Union",
+  "parent_candidate": "kaggle_kernels/candidate_arc2_rule_skip_frozen_union",
+  "rule_skip": {
+    "expected_skipped_fraction": 0.31666666666666665,
+    "test_shaped_covered_outputs": 82,
+    "test_shaped_fully_covered_tasks": 76
+  },
+  "schema_version": 1
+}

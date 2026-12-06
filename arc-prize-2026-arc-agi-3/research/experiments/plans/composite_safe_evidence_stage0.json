@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-safe-evidence-loop-vs-v3-stage0",
+  "created_at_utc": "2026-10-26T04:20:00Z",
+  "updated_at_utc": "2026-10-26T04:00:00Z",
+  "status": "local_ready_waiting_online_score",
+  "panel": "dev_default_10",
+  "panel_games": [
+    "lp85",
+    "sb26",
+    "tr87",
+    "ft09",
+    "tu93",
+    "re86",
+    "ar25",
+    "r11l",
+    "sc25",
+    "vc33"
+  ],
+  "passes_per_arm": 1,
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-safe-evidence-loop-v3-control",
+      "pushed_version": null,
+      "profile": "v3",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-safe-evidence-loop",
+      "pushed_version": null,
+      "profile": "safe_evidence",
+      "run_dir": null
+    }
+  },
+  "single_mechanism": [
+    "retain the safe-v3 action policy",
+    "enable bounded lossless episodic evidence",
+    "enable evidence-linked playbook facts with level invalidation",
+    "enable on-demand history/frame/state retrieval helpers",
+    "record retrieval, evidence, and fact adoption telemetry"
+  ],
+  "explicitly_disabled": [
+    "generic no-progress thresholds",
+    "context-drain forced-action checkpoints",
+    "prediction grammar",
+    "early fork",
+    "epistemic controller",
+    "goal-predicate verifier",
+    "scheduler changes",
+    "concurrency changes",
+    "model training or fine-tuning"
+  ],
+  "gate": "src/arc3_nonregressive_stage0_gate.py",
+  "required_checks": [
+    "all 10 games in dev_default_10",
+    "no crashed/error/failed/exception game state",
+    "no level-1 coverage regression",
+    "no game loses two levels",
+    "control profile is v3",
+    "treatment profile is safe_evidence",
+    "all safe-v3 controls remain enabled except the evidence-loop additions",
+    "both circuit breakers installed and untriggered",
+    "one episodic evidence telemetry file per game",
+    "one evidence-loop adoption telemetry file per game",
+    "staged-retry telemetry is required only when level 1 reaches 120 actions"
+  ],
+  "promotion_requirements": [
+    "four matched passes for screening",
+    "eight matched passes for promotion",
+    "completed-level wins greater than completed-level losses",
+    "RHAE wins greater than RHAE losses",
+    "net completed levels greater than zero",
+    "paired mean RHAE does not decrease",
+    "no always-solved control game loses a level"
+  ],
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "The candidate is not remotely validated.",
+    "Evidence retrieval adoption does not prove a score gain.",
+    "No online scoring attempt is authorized by this plan.",
+    "Submission 57641741 completed at 27.83; this single-run result does not establish mechanism causality."
+  ],
+  "predecessor": "research/experiments/plans/composite_safe_noprog_stage0.json",
+  "operating_consensus": "research/ARC3_NEXT_CANDIDATE_CONSENSUS_20261026.md"
+}

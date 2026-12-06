@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-noop-guard-dev-1p",
+  "created_at_utc": "2026-10-29T03:17:00Z",
+  "created_at_utc_plus_8": "2026-10-29T11:17:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-noop-guard",
+      "notebook_sha256": "bc2a442060b6ff6a717bb8e767b0e5a14c14b8529702b59c6d76876eaba054b2",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "secondary_metrics": [
+    "completed levels",
+    "full-game wins",
+    "executed actions",
+    "blocked no-op attempts",
+    "override executions",
+    "completion tokens",
+    "context trims",
+    "wall clock"
+  ],
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, scheduler, vision, memory, harness patch, scoring prompt, length retry, and dead-reasoning stub",
+    "only ARC3_NOOP_REPEAT_GUARD differs",
+    "state identity uses the exact whole frame",
+    "guard refusal starts from level 2 via ARC3_GUARDS_FROM_LEVEL=2",
+    "the guard blocks only previously observed exact no-op state-action pairs",
+    "an immediate re-issue overrides a blocked no-op once",
+    "true gameplay change removes a stale no-op verdict",
+    "completed levels and full wins do not regress",
+    "blocked and override counts are recorded",
+    "no fatal startup, worker, timeout, OOM, or scorecard failure"
+  ],
+  "kill_rule": "Reject if an incumbent full win or two or more completed levels are lost, blocked actions consume model turns without reducing actions per completed level, a hidden-state gated action remains blocked despite override, or any systemic failure occurs.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "Observational cycle rates establish guard exposure, not causal score gain.",
+    "No remote dev or score exists for this pair.",
+    "This plan does not authorize competition submission."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "authorization": {
+    "competition_submission_after_dev_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_scored",
+  "created_at": "2026-10-30T11:50:48.739678+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 813,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_scored/kernel-metadata.json",
+      "sha256": "143e7febdc9ede85bf319d689a1ee8d7d9026527e07be7bd486ed0f260bb382e"
+    },
+    "notebook": {
+      "bytes": 91133,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_scored/candidate_arc2_evgen_v21_scored.ipynb",
+      "sha256": "47b4c4705bae7a9ea7614421dadac32627b08f426878df32703e1bb35b810ade"
+    },
+    "readme": {
+      "bytes": 381,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_scored/README.md",
+      "sha256": "73c7ec9b2af0149443cf646800be3fb42627166357cae4b477d904d89fc825ef"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-evgen-v21-scored",
+  "kernel_title": "ARC2 Evgen V21 Scored Finalist",
+  "local_expert_evidence": {
+    "astra_bridge_audit": "research/ARC2_ASTRA_LOCAL_AUDIT.json",
+    "astra_bridge_seed_audit": "research/ARC2_ASTRA_TWO_SEED_AUDIT.json",
+    "claim_boundary": "The embedded expert logic is locally audited; the exact public Qwen BF16 base and dual-pass runtime are not reproduced here."
+  },
+  "public_evidence": {
+    "claim_boundary": "Observed public versions are not a controlled repeated-seed estimate and are not a hidden-score guarantee.",
+    "source_title_says_v17_score": 32.22,
+    "v17_v20_mean": 32.12,
+    "v17_v20_public_range": [
+      31.81,
+      32.64
+    ],
+    "v17_v20_successful_runs": 4
+  },
+  "runtime_contract": {
+    "attempt_1_preserved": true,
+    "commit_budget_minutes": 75,
+    "commit_tasks": 4,
+    "competition_rerun_budget_hours": 12,
+    "expert_promotes_only_attempt_2": true,
+    "gpu": "NvidiaL4",
+    "internet": false,
+    "write_buffer_minutes": 15
+  },
+  "schema_version": 1,
+  "source": {
+    "all_cell_sources_exact": true,
+    "archive_public_score": 32.64,
+    "archive_status": "COMPLETE",
+    "archive_version": 21,
+    "code_cells": [
+      {
+        "bytes": 575,
+        "cell_index": 5,
+        "sha256": "2f99e3ed6b4f78d5c4c68dd5ac4a9418b2216e6b2617c7b57b01ae6df695f9e0"
+      },
+      {
+        "bytes": 3961,
+        "cell_index": 6,
+        "sha256": "55242e053517cc96b22fe418b3b3450e5aba161841f555ee9872ee2e318ceeea"
+      },
+      {
+        "bytes": 7042,
+        "cell_index": 7,
+        "sha256": "c968c7f1b80f026b95334287aaa9503f749f913418f11a40102cf62c5c5e1c14"
+      },
+      {
+        "bytes": 12661,
+        "cell_index": 8,
+        "sha256": "d59a2cf62a8989a63aea958dfd58557e4f75abe8461c90610cf1502f3e3a7259"
+      },
+      {
+        "bytes": 4163,
+        "cell_index": 9,
+        "sha256": "13edd7e585cfc3a7d1e4e3a1dc8d2cb85d70e23ff99fb1a1d18ded0ccad3527d"
+      },
+      {
+        "bytes": 18727,
+        "cell_index": 10,
+        "sha256": "7d1fe45144973cfa05101c22fbe76aabc8a14302390a400a0ec1c6951cc6c049"
+      },
+      {
+        "bytes": 3540,
+        "cell_index": 11,
+        "sha256": "2debeb434a698bcfa166bd06e58870d36c456c3c9e6725d3c3127c5deb5e0df3"
+      },
+      {
+        "bytes": 1774,
+        "cell_index": 12,
+        "sha256": "43eb5aa300ee88005bc1199b6abc8d38231122fcb4340cb59a87260615db3e7c"
+      },
+      {
+        "bytes": 5191,
+        "cell_index": 13,
+        "sha256": "7fb4e8b30450fb5c0fb5d1f2de21b256d1e9183b24216378766169899f6e4050"
+      },
+      {
+        "bytes": 5493,
+        "cell_index": 14,
+        "sha256": "5bf49f28e87f8817be5aa724a1ba35fa362e79239a9845471363b981f518b8e0"
+      },
+      {
+        "bytes": 3653,
+        "cell_index": 15,
+        "sha256": "f1dfc9e9de382295020efc22ab3cf67b1c1f8bd2a2417fde50a3f7f38b82868b"
+      },
+      {
+        "bytes": 5779,
+        "cell_index": 16,
+        "sha256": "adc7a404853a6bf44f15424c85970dae4b66b435f48f6c9d9995813c8c846c85"
+      },
+      {
+        "bytes": 0,
+        "cell_index": 18,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "cell_index": 19,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "embedded_files": {
+      "arc2_d4_tools.py": {
+        "bytes": 1745,
+        "sha256": "50217dbd412498fb822029b108a21f04f7567eb8bf18292df3d9f073257f7757"
+      },
+      "arc_decoder.py": {
+        "bytes": 4136,
+        "sha256": "28b274be53d88439a88bece4abb2aa6dac05fa7cafdaf27fce38dc9aa555ad8b"
+      },
+      "arc_loader.py": {
+        "bytes": 12635,
+        "sha256": "a4b76fb1f62e36e2dc985cd8fd4321c40da98728e18cc80836ee8cc5c5e4f253"
+      },
+      "arc_solver.py": {
+        "bytes": 18701,
+        "sha256": "c6ac7b6f4fcbf42ceb109e2711341600148913e8fe6c668e0e8cd5423731deb4"
+      },
+      "astra_bridge.py": {
+        "bytes": 5465,
+        "sha256": "280477f5c1fc41bc4ecd41dd93f3837b51668b0a328fd2658c208720d1de8871"
+      },
+      "candidate_solver.py": {
+        "bytes": 5159,
+        "sha256": "2f4ab8186a612049ae623d2a11ad16a5f15f2def8ce422a001cec1ba41c37d73"
+      },
+      "starter.py": {
+        "bytes": 3517,
+        "sha256": "64c3d552dd79168c37d1787632198ac36631c43c2b3db96ade3a1d37f1d66e51"
+      }
+    },
+    "kernel": "evgendvorkin/arc-2-2026-4-4-local-boyko-nvarc",
+    "notebook": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/kernels/evgendvorkin-v21/v021__scriptVersionId-363301250/source.ipynb",
+    "notebook_sha256": "c8e0c2d3a44a958e6fcce61b17ec29dfdc5f76896b981898e6175e383b6659e2",
+    "public_score": 32.64,
+    "version": 21
+  }
+}

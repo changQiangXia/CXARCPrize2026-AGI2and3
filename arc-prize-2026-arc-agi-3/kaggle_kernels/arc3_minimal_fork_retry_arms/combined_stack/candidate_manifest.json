@@ -1,0 +1,65 @@
+{
+  "arm": "combined_stack",
+  "base_candidate": "candidate_duck_memory_fork_retry_minimal",
+  "base_public_score": 30.23,
+  "claim_boundary": "Local matched arm only. No push, remote dev, submission, or score gain is implied.",
+  "created_at": "2026-10-25T16:17:28.537608+00:00",
+  "direct_assignments": [
+    "ARC3_HYPOTHESIS_PROBE",
+    "EXPOSE_RESET",
+    "ARC3_HP_EARLY_FORK",
+    "ARC3_HP_EARLY_FORK_ACTIONS",
+    "ARC3_HP_EARLY_FORK_RETRY",
+    "ARC3_HP_LEVEL1_RETRY",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS",
+    "ARC3_HP_MAX_PER_LEVEL",
+    "ARC3_HP_CARRY_CHECKPOINT",
+    "ARC3_HP_PROBE_FEEDBACK",
+    "ARC3_HP_MAX_PROMPT_CHARS",
+    "ARC3_HP_MAX_CARRY_CHARS",
+    "ARC3_HP_CONTEXT_DRAIN",
+    "ARC3_HP_NO_PROGRESS_ACTIONS",
+    "ARC3_HP_REPEAT_ACTIONS",
+    "ARC3_HP_NEW_LEVEL",
+    "ARC3_HP_EVIDENCE",
+    "ARC3_HP_REPEAT_GUARD",
+    "ARC3_HP_CYCLE_TRIGGER",
+    "ARC3_HP_ACTION_EFFECTS"
+  ],
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/combined_stack/kernel-metadata.json",
+      "sha256": "ab10d7d850f2c92244a5bd0471cba3e695814b807400035fbc685d0b1364a36b"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_minimal_fork_retry_arms/combined_stack/combined_stack.ipynb",
+      "sha256": "405d98d90ae1dcb56838d49c0a70be347527034fbff861321df7b648745710f6"
+    }
+  },
+  "role": "Current P0 treatment: probe and fixed RESET exposure plus the action-8 fork and one-shot 140-action retry.",
+  "schema_version": 1,
+  "slug": "arc3-minimal-arm-fork-retry-stack",
+  "switches": {
+    "ARC3_HP_ACTION_EFFECTS": "0",
+    "ARC3_HP_CARRY_CHECKPOINT": "1",
+    "ARC3_HP_CONTEXT_DRAIN": "0",
+    "ARC3_HP_CYCLE_TRIGGER": "0",
+    "ARC3_HP_EARLY_FORK": "1",
+    "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+    "ARC3_HP_EARLY_FORK_RETRY": "1",
+    "ARC3_HP_EVIDENCE": "0",
+    "ARC3_HP_LEVEL1_RETRY": "1",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+    "ARC3_HP_MAX_CARRY_CHARS": "250",
+    "ARC3_HP_MAX_PER_LEVEL": "2",
+    "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+    "ARC3_HP_NEW_LEVEL": "0",
+    "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+    "ARC3_HP_PROBE_FEEDBACK": "1",
+    "ARC3_HP_REPEAT_ACTIONS": "0",
+    "ARC3_HP_REPEAT_GUARD": "0",
+    "ARC3_HYPOTHESIS_PROBE": "1",
+    "EXPOSE_RESET": "1"
+  },
+  "title": "ARC3 Minimal Arm: Fork and Retry Stack"
+}

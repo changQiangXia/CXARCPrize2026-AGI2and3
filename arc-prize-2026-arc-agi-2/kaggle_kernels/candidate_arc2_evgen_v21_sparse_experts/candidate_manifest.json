@@ -1,0 +1,80 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_scored",
+  "base_notebook_sha256": "47b4c4705bae7a9ea7614421dadac32627b08f426878df32703e1bb35b810ade",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_sparse_experts",
+  "claim_boundary": "The base has public evidence near 32; the sparse expert gain is measured on the public evaluation replay and remains to be validated on hidden data.",
+  "construction_checks": {
+    "attempt1_guard": true,
+    "attempt2_only": true,
+    "base_source_hash_exact": true,
+    "both_experts_imported": true,
+    "code_pack_module_present_once": true,
+    "connector_module_present_once": true,
+    "no_competition_submit_call": true,
+    "opportunistic_rule_hedge_present": true,
+    "pass_a_rule_skip_present": true,
+    "per_expert_fail_open": true,
+    "rule_attempt1_guard": true,
+    "rule_fail_open": true,
+    "rule_overlay_present_once": true,
+    "rule_payload_present_once": true,
+    "rule_precompute_present_once": true,
+    "starter_rule_skip_present": true
+  },
+  "created_at": "2026-11-02T05:38:53.957046+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 828,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_sparse_experts/kernel-metadata.json",
+      "sha256": "b9d1bf5dfbde163d2d4619897a00520ed375963d1f900165c2112814c9a06ab0"
+    },
+    "notebook": {
+      "bytes": 276072,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_sparse_experts/candidate_arc2_evgen_v21_sparse_experts.ipynb",
+      "sha256": "1bc522e212556abc1fb394099a786bb7986bfb7a4aba40de9eefc5e3d5765f0c"
+    },
+    "readme": {
+      "bytes": 277,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_evgen_v21_sparse_experts/README.md",
+      "sha256": "cc54a82424ab49dd797d4388fcd97d5f99a54c89ad84efd989cd6f42c312b8e0"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-evgen-v21-sparse-experts",
+  "kernel_title": "ARC2 Evgen V21 Sparse Experts",
+  "public_base_evidence": {
+    "public_range": [
+      31.81,
+      32.64
+    ],
+    "public_score": 32.64,
+    "scored_version": 21,
+    "source_runs": 4
+  },
+  "rule_public_evidence": {
+    "evaluation_activations": 0,
+    "initial_exact_rule_skipped_tasks": 68,
+    "pre_starter_skipped_tasks": 76,
+    "rule_hedge_min_remaining_seconds": 600,
+    "test_shaped_covered_tasks": 76,
+    "test_shaped_exact_outputs": 82,
+    "test_shaped_floor_percent": 31.666666666666664,
+    "test_shaped_wrong_outputs": 0,
+    "verified_search_cache_entries": 9,
+    "verified_search_tasks": 172,
+    "verified_search_timeouts": 0,
+    "verified_search_wall_seconds": 73.17
+  },
+  "schema_version": 1,
+  "sparse_public_replay": {
+    "after_percent": 29.444444444444446,
+    "before_percent": 28.194444444444446,
+    "delta_points": 1.25,
+    "gained_outputs": 3,
+    "lost_outputs": 0
+  }
+}

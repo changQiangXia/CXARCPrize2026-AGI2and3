@@ -1,0 +1,16 @@
+{
+  "0934a4d8:0": {
+    "status": "promoted_to_attempt_2",
+    "mask_area": 27,
+    "best": 101,
+    "runner_up": 9,
+    "mask_color": 8,
+    "orientation": "R0",
+    "sec": 2.429,
+    "test_index": 0,
+    "replaced_attempt_2_shape": [
+      9,
+      3
+    ]
+  }
+}

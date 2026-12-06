@@ -1,0 +1,67 @@
+{
+  "base_candidate": "candidate_duck_memory",
+  "base_public_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_minimal",
+  "created_at": "2026-10-25T16:17:25.711737+00:00",
+  "default_switches": {
+    "ARC3_HP_ACTION_EFFECTS": "0",
+    "ARC3_HP_CARRY_CHECKPOINT": "1",
+    "ARC3_HP_CONTEXT_DRAIN": "0",
+    "ARC3_HP_CYCLE_TRIGGER": "0",
+    "ARC3_HP_EARLY_FORK": "1",
+    "ARC3_HP_EARLY_FORK_ACTIONS": "8",
+    "ARC3_HP_EARLY_FORK_RETRY": "1",
+    "ARC3_HP_EVIDENCE": "0",
+    "ARC3_HP_LEVEL1_RETRY": "1",
+    "ARC3_HP_LEVEL1_RETRY_ACTIONS": "140",
+    "ARC3_HP_MAX_CARRY_CHARS": "250",
+    "ARC3_HP_MAX_PER_LEVEL": "2",
+    "ARC3_HP_MAX_PROMPT_CHARS": "3500",
+    "ARC3_HP_NEW_LEVEL": "0",
+    "ARC3_HP_NO_PROGRESS_ACTIONS": "1000000000",
+    "ARC3_HP_PROBE_FEEDBACK": "1",
+    "ARC3_HP_REPEAT_ACTIONS": "0",
+    "ARC3_HP_REPEAT_GUARD": "0",
+    "ARC3_HYPOTHESIS_PROBE": "1",
+    "EXPOSE_RESET": "1"
+  },
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_minimal/kernel-metadata.json",
+      "sha256": "4fa022b68ce0a5179ce8a82b27b363a5e0f8c536716378dea6e49f531fdddbe2"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_minimal/candidate_duck_memory_fork_retry_minimal.ipynb",
+      "sha256": "481e574803f60ab9d8487ce50079279007da0b3c9a26eb064c211c31dab1960a"
+    },
+    "probe_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_level1_retry_probe.py",
+      "sha256": "eb7a4aa86832426d21314c99a4f518eae9428a8fa3611e17ccd283f8bc00885f"
+    },
+    "state_evidence_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_state_evidence.py",
+      "sha256": "33a45ac0c29fbd9ba972aedb23f5029ab6a8e19f43bdae90bb01319e34423084"
+    }
+  },
+  "matched_controls": {
+    "fork_off": "ARC3_HP_EARLY_FORK=0",
+    "probe_off": "ARC3_HYPOTHESIS_PROBE=0",
+    "retry_off": "ARC3_HP_LEVEL1_RETRY=0"
+  },
+  "mechanism": "one level-1 fork after eight actions, one level-1 RESET retry after 140 actions, and the minimal one-action/hypothesis contract",
+  "trigger_policy": {
+    "action_effects": false,
+    "context_drain": false,
+    "cycle_trigger": false,
+    "early_fork": true,
+    "early_fork_actions": 8,
+    "early_fork_retry_after_failure": true,
+    "grid_evidence": false,
+    "level1_retry": true,
+    "level1_retry_actions": 140,
+    "level1_retry_max_per_game": 1,
+    "max_probes_per_level": 2,
+    "no_progress_probe": false,
+    "repeat_guard": false
+  }
+}

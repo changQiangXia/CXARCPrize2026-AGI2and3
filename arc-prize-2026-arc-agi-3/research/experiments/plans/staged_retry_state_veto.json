@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "plan_id": "H2F-staged-retry-state-veto",
+  "registered_at_utc": "2026-10-25T13:30:37Z",
+  "status": "completed_reject_local_only",
+  "question": "Can an observable state-diversity veto remove both late-success exposures from the selected staged retry while retaining material gain over pure 170?",
+  "control": {
+    "policy": "staged retry: noop_hud20 >= 0.25 at first turn boundary >=120, otherwise 170",
+    "late_success_exposures": 2
+  },
+  "diagnostic_motivation": {
+    "late_success_unique_state20": [
+      0.8,
+      0.5
+    ],
+    "note": "The existing no-op-only gate does not distinguish these productive late completions from stagnant failures."
+  },
+  "treatment_family": [
+    {
+      "name": "unique_state20 <= 0.45",
+      "rule": "noop_hud20 >= 0.25 and unique_state20 <= 0.45"
+    },
+    {
+      "name": "unique_state20 <= 0.40",
+      "rule": "noop_hud20 >= 0.25 and unique_state20 <= 0.40"
+    },
+    {
+      "name": "effective_change20 <= 0.60 and unique_state20 <= 0.45",
+      "rule": "noop_hud20 >= 0.25 and effective_change20 <= 0.60 and unique_state20 <= 0.45"
+    }
+  ],
+  "data": {
+    "source": "external/tufa_duck_example_run/benchmark.json",
+    "checkpoint_semantics": "first observed model-turn boundary at or after action 120",
+    "late_boundary": 170,
+    "games": 25,
+    "runs": 500
+  },
+  "primary_objectives": [
+    "reduce late-success exposures from 2 to 0",
+    "retain zero all-data game losses",
+    "retain at least +0.05 proxy gain over pure 170",
+    "retain zero leave-one-game-out held-out losses"
+  ],
+  "selection_rule": {
+    "eligibility": "zero training-game losses and zero late-success exposures",
+    "objective": "maximize the minimum per-game delta, then mean delta",
+    "cross_validation": "leave one game out across the three-policy family"
+  },
+  "keep_rule": [
+    "selected policy has no late-success exposure",
+    "selected policy has no all-data game loss",
+    "gain over pure 170 is at least +0.05",
+    "leave-one-game-out has no held-out game loss"
+  ],
+  "kill_rule": [
+    "any residual late-success exposure",
+    "any game-level loss",
+    "gain over pure 170 below +0.05",
+    "selection is unstable across leave-one-game-out folds"
+  ],
+  "fallback": "If no treatment satisfies every rule, retain the no-op-only staged retry unchanged.",
+  "explicit_non_claims": [
+    "The veto family is motivated by two observed public trajectories and may overfit.",
+    "This is an offline independent-pass proxy.",
+    "No remote dev, submission, polling, or training is authorized."
+  ]
+}

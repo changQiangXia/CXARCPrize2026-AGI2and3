@@ -1,0 +1,82 @@
+# ==============================================================================
+# ARC Prize 2026 Monorepo Root .gitignore
+# Excludes heavyweight models, datasets, runtime outputs, third-party dumps,
+# local platform metadata, and credentials.
+# ==============================================================================
+
+# Platform & OS metadata
+.autodl/
+.DS_Store
+Thumbs.db
+
+# Local secrets & credentials
+.env
+.env.*
+.kaggle/
+**/*credential*
+**/*token*
+**/*.pem
+**/*.key
+
+# Python, pytest, Jupyter & Unsloth caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+unsloth_compiled_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Shared heavyweight assets at workspace root
+/models/
+/data/
+
+# Competition heavyweight data, weights, outputs, logs & third-party bundles
+arc-prize-2026-arc-agi-2/input/
+arc-prize-2026-arc-agi-2/models/
+arc-prize-2026-arc-agi-2/oof/
+arc-prize-2026-arc-agi-2/submissions/
+arc-prize-2026-arc-agi-2/logs/
+arc-prize-2026-arc-agi-2/remote_outputs/
+arc-prize-2026-arc-agi-2/kaggle_datasets/
+arc-prize-2026-arc-agi-2/external/
+arc-prize-2026-arc-agi-2/trainer_output/
+
+arc-prize-2026-arc-agi-3/input/
+arc-prize-2026-arc-agi-3/models/
+arc-prize-2026-arc-agi-3/oof/
+arc-prize-2026-arc-agi-3/submissions/
+arc-prize-2026-arc-agi-3/logs/
+arc-prize-2026-arc-agi-3/remote_outputs/
+arc-prize-2026-arc-agi-3/kaggle_datasets/
+arc-prize-2026-arc-agi-3/external/
+arc-prize-2026-arc-agi-3/artifacts/
+arc-prize-2026-arc-agi-3/datasets/
+arc-prize-2026-arc-agi-3/data/
+arc-prize-2026-arc-agi-3/public_notebooks/
+
+# Research directories: keep all Markdown reports and experiment plans,
+# exclude bulky JSON replay dumps, run caches, and third-party vendor/public copies
+arc-prize-2026-arc-agi-2/research/*
+!arc-prize-2026-arc-agi-2/research/*.md
+!arc-prize-2026-arc-agi-2/research/experiments/
+
+arc-prize-2026-arc-agi-3/research/*
+!arc-prize-2026-arc-agi-3/research/*.md
+!arc-prize-2026-arc-agi-3/research/experiments/
+
+# Large binary weights / archives anywhere
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+*.parquet
+*.tar.gz
+*.zip
+*.db
+*.sqlite

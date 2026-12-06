@@ -1,0 +1,42 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "eligible_game_macro_action_accuracy",
+    "baseline_cv": 0.7993677546294923,
+    "created_at": "2026-10-31 03:28:47"
+  },
+  "hypotheses": [
+    {
+      "id": "H111_repeat_noop_hard_fallback",
+      "claim": "On production-eligible confirmed no-op states, if the prompted model still repeats the last no-op action, replacing that single action with the safe tree top-1 candidate raises eligible game-macro action accuracy by at least 1pp with no game-level regressions.",
+      "mde": 0.01,
+      "min_fold_wins": 1,
+      "cost_budget_hours": 1.5,
+      "registered_at": "2026-10-31 03:28:49",
+      "frozen": true,
+      "experiments": [
+        {
+          "cv": 0.8121882674500053,
+          "fold_deltas": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16666666666666663,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cost_hours": 0.4,
+          "notes": "Post-observation zero-generation audit: 180 production-eligible states; +1.28pp game macro, 1W/12T/0L; bootstrap [0,0.03846]. 86/86 repeat requests had board-changing tree top1; 0/86 repeated actions were board-changing.",
+          "recorded_at": "2026-10-31 03:31:46"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+"""Tests for the early-level image-floor candidate package."""
+
+from __future__ import annotations
+
+import unittest
+
+from src.validate_arc3_adaptive_floor_early6_candidate import validate
+
+
+class AdaptiveFloorEarly6CandidateTests(unittest.TestCase):
+    def test_candidate_passes_fail_closed_validation(self) -> None:
+        report = validate()
+        self.assertEqual(report["failed"], [])
+        self.assertTrue(report["ok"])
+        self.assertTrue(report["ready_for_dev_request"])
+        self.assertEqual(
+            report["confirmed_delta_vs_adaptive_floor_v1"],
+            0.0,
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

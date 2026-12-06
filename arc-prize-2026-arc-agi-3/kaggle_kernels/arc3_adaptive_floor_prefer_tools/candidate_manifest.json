@@ -1,0 +1,51 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_prefer_tools",
+  "claim_boundary": "Prompt-level hypothesis only. No remote dev or score exists for the prefer-tools candidate.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+    "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+    "version": 1
+  },
+  "created_at": "2026-10-28T19:33:35.524672+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_prefer_tools/kernel-metadata.json",
+      "sha256": "17ef74b5a40e6824a96d0fcc9a0392c002e4611d35a3c95de64876d560abc0f6"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_prefer_tools/arc3_adaptive_floor_prefer_tools.ipynb",
+      "sha256": "c0081cc06335b67c65da9a17f5fe555339896deef481269d31f858a12986c1c7"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_prefer_tools/README.md",
+      "sha256": "096fda6f9ef54422216487766866c8f5bf6341601844da5538ebd3e98c61be37"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-prefer-tools",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Prefer Tools",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "adaptive_length_no_tool_calls": 5,
+    "control_length_no_tool_calls": 7,
+    "env": "ARC3_PREFER_TOOL_CALLS",
+    "max_reasoning_chars_observed": 35783,
+    "name": "prefer_tool_calls_prompt",
+    "value": "1"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 665226
+  }
+}

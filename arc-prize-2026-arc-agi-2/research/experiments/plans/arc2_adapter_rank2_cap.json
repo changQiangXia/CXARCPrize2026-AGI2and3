@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_ADAPTER_RANK2_CAP",
+  "registered_at_utc": "2026-11-01T06:16:29Z",
+  "status": "candidate_integrated_confirmation_pending",
+  "hypothesis": "Capping anchored adapter novelty at rank 2 preserves the two observed exact gains while reducing risky attempt-2 replacements relative to unrestricted lower-rank novelty.",
+  "change": "Require the novel adapter grid to be the second-ranked adapter candidate, after primary-top-1 anchoring and the 75% support gate.",
+  "primary_metric": "zero lost exact outputs and at least one exact gain on the fixed D4 24-task confirmation",
+  "mde_outputs": 1,
+  "comparison": "rank-2 capped anchored overlay versus unrestricted anchored overlay on the same frozen candidate pools",
+  "development_evidence": {
+    "pilot8_gain_preserved": true,
+    "eval16_gain_preserved": true,
+    "seed0_changes": [9, 5],
+    "seed1_changes": [12, 2],
+    "seed_proxy_losses": 0
+  },
+  "kill": [
+    "any incumbent exact output loss",
+    "no exact gain on the fixed confirmation panel",
+    "any attempt-1 change",
+    "missing task coverage or timeout",
+    "a non-rank-2 novel candidate is required for every observed gain"
+  ],
+  "external_action": "none"
+}

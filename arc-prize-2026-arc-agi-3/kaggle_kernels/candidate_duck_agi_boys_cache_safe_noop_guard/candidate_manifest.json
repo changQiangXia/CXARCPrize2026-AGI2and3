@@ -1,0 +1,113 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe_noop_guard",
+  "claim_boundary": "Local single-variable branch only. The public replication is motivation, not hidden-score evidence. No remote run exists.",
+  "control_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "control_kernel_id": "intoxicatinglips/arc3-agi-boys-cache-safe-playbook",
+  "created_at": "2026-10-31T21:27:01.818730+00:00",
+  "default_profile": "agi_cache",
+  "difference_contract": {
+    "allowed_differences": [
+      "title and candidate identity",
+      "known-noop guard activation"
+    ],
+    "differing_cell_indices": [
+      0,
+      30
+    ],
+    "parent": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+    "runtime_cells_identical": true
+  },
+  "files": {
+    "guard_source": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/work/the_agi_boys_patched/ARC3-Inference/inference/agent/noop_repeat_guard.py",
+      "sha256": "7f35f1d60ed3dfac65b09e66b2e45e60a71aa08fbb0716b974ed953fc98189c8"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe_noop_guard/kernel-metadata.json",
+      "sha256": "076be5ad3f500c4ceb6bf2857d1b90297b9488dd636693dd2e1498fde8562388"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe_noop_guard/candidate_duck_agi_boys_cache_safe_noop_guard.ipynb",
+      "sha256": "890b197c903345073e1ef3e26c067a8f8be5a9f7e36e42c1c351052a1e5a27a7"
+    },
+    "public_evidence": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_PUBLIC_SCAN_20261026.md",
+      "sha256": "c8de438e42c769e36d62b79863cd8a754e1592d18a5b90beee9476bcecbb012f"
+    },
+    "stage0_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/cache_safe_noop_guard_stage0.json",
+      "sha256": "bb4f04b16e6c9f4a97c1ada316b1bdfae2c391566b93c7059652d06e5151c0bc"
+    }
+  },
+  "guard_contract": {
+    "disabled": {
+      "ARC3_DEATH_LEDGER": "0",
+      "ARC3_DEATH_REPEAT_GUARD": "0",
+      "ARC3_REPEAT_STATE_GUARD": "0"
+    },
+    "enabled": {
+      "ARC3_NOOP_REPEAT_GUARD": "1"
+    },
+    "key": "(level, full-frame state hash with ARC3_STATE_IDENTITY_BORDER=0, action signature)",
+    "level_scope": "store clears when the level changes and survives death/reset",
+    "minimum_level": 2,
+    "override": "one immediate reissue of the same blocked action executes",
+    "recording": "only actions with border-insensitive gameplay_changed=false"
+  },
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-cache-safe-noop-guard",
+  "kernel_title": "ARC3 AGI Boys Cache-Safe Noop Guard",
+  "mechanism": "cache-safe evidence playbook plus an overridable exact-state known-no-op guard",
+  "profile_overrides": {
+    "ARC3_DEATH_LEDGER": "0",
+    "ARC3_DEATH_REPEAT_GUARD": "0",
+    "ARC3_EPISODIC_EFFECT_DIGEST": "1",
+    "ARC3_EPISODIC_EFFECT_DIGEST_CHARS": "320",
+    "ARC3_EPISODIC_EFFECT_DIGEST_EVENTS": "8",
+    "ARC3_EPISODIC_FACT_CHARS": "140",
+    "ARC3_EPISODIC_FRAME_DEDUP": "1",
+    "ARC3_EPISODIC_HISTORY_WINDOW": "32",
+    "ARC3_EPISODIC_MAX_ASSUMED": "2",
+    "ARC3_EPISODIC_MAX_PROMPT_CHARS": "1220",
+    "ARC3_EPISODIC_MAX_VERIFIED": "6",
+    "ARC3_EPISODIC_MEMORY": "1",
+    "ARC3_EPISODIC_STATE_EFFECT_HINT": "1",
+    "ARC3_EPISODIC_STATE_EFFECT_HINT_ACTIONS": "3",
+    "ARC3_EPISODIC_STATE_EFFECT_HINT_CHARS": "320",
+    "ARC3_EVIDENCE_LOOP": "1",
+    "ARC3_EVIDENCE_LOOP_ACTIVE_DELTA": "1",
+    "ARC3_EVIDENCE_LOOP_ACTIVE_DELTA_CHARS": "420",
+    "ARC3_EVIDENCE_LOOP_METRICS_ROOT": "/kaggle/working/evidence_loop_metrics",
+    "ARC3_EVIDENCE_LOOP_RECENT_TURNS": "20",
+    "ARC3_NOOP_REPEAT_GUARD": "1",
+    "ARC3_REPEAT_STATE_GUARD": "0"
+  },
+  "public_evidence": {
+    "claim": "ARC3_NOOP_REPEAT_GUARD=1 added 16 levels on 25 public games and replicated",
+    "report": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_PUBLIC_SCAN_20261026.md",
+    "source": "yongjiehshi/arc3-duck-lab-t06"
+  },
+  "role": "treatment",
+  "schema_version": 1,
+  "single_variable": "ARC3_NOOP_REPEAT_GUARD=0 -> 1",
+  "telemetry": {
+    "counters": [
+      "known_noop refusals",
+      "immediate override executions",
+      "contradicting successful reissues",
+      "actions per completed level"
+    ],
+    "stop_reasons": [
+      "known_noop"
+    ]
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 669873
+  }
+}

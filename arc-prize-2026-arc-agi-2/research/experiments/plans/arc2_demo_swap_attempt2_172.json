@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_DEMO_SWAP_ATTEMPT2_172",
+  "created_at_utc": "2026-11-01T04:54:00Z",
+  "status": "pre_registered_before_full_172_output_label_evaluation",
+  "source": {
+    "instrumentation_kernel": "candiceevawilliams/arc2-dc-instrumented-eval",
+    "output_archive": "/root/arc2_artifacts/public_candice_instrumented/instr.tgz",
+    "outputs": 172,
+    "tasks": 120,
+    "candidates_per_scored_output": 6,
+    "dc_views": 4
+  },
+  "question": "Does freezing the S0 attempt_1 and allowing demonstration-consistency to replace only attempt_2 recover extra exact candidates without the losses observed when Borda reranking changes both attempts?",
+  "baseline": "The public S0 score_kgmon two-attempt selector.",
+  "primary_arm": {
+    "name": "fixed_s0_attempt1_dc_ttt_attempt2",
+    "attempt_1": "highest-S0 candidate",
+    "attempt_2": "lowest mean DC_ttt candidate in the scored S0 top-6, excluding a grid identical to attempt_1",
+    "fallback": "S0 second candidate when DC is unavailable or no distinct candidate exists",
+    "mechanism": "Protect the baseline first attempt and use task-adapted leave-one-demonstration-out consistency only as the second-slot challenger."
+  },
+  "confirmatory_endpoints": {
+    "unit": "public-evaluation test output",
+    "score": "task-weighted exact-output accuracy over all 120 tasks",
+    "required": {
+      "task_weighted_delta_points_min": 1.0,
+      "net_new_exact_outputs_min": 1,
+      "exact_output_losses_max": 0,
+      "output_wins_strictly_exceed_losses": true,
+      "task_bootstrap_95pct_lower_min": 0.0
+    }
+  },
+  "companion_arms": {
+    "fixed_s0_attempt1_dc_base_attempt2": "same policy with DC_base",
+    "fixed_s0_attempt1_dc_fusion_attempt2": "same policy with the mean of TTT and base within-task DC ranks",
+    "borda_ttt_both_attempts": "the public pre-registered S1_ttt comparator",
+    "borda_base_both_attempts": "the public pre-registered S1_base comparator"
+  },
+  "kill": [
+    "any exact output in the S0 top-two is lost with no compensating unique gain",
+    "fewer than one net-new exact output",
+    "task-weighted delta below +1.0",
+    "bootstrap lower bound below zero",
+    "candidate changes more than half of all second attempts without replacement precision above 10%"
+  ],
+  "outcome": {
+    "decision": "kill_demo_consistency",
+    "primary_score": 34.333333333333336,
+    "control_score": 37.666666666666664,
+    "primary_delta_points": -3.3333333333333286,
+    "primary_wins": 2,
+    "primary_losses": 7,
+    "primary_replacement_precision": 0.023529411764705882,
+    "best_nonregressive_companion": "fixed_S0_attempt1_Borda_ttt_attempt2",
+    "best_nonregressive_companion_delta_points": 0.0,
+    "best_nonregressive_companion_wins": 2,
+    "best_nonregressive_companion_losses": 2,
+    "evidence": "research/ARC2_DEMO_SWAP_ATTEMPT2_172_20261101.json",
+    "reason": "The 20-task candidate-dump signal did not replicate over all 120 public-evaluation tasks. Every DC-only attempt-2 policy lost score; the least destructive Borda arm was exactly neutral."
+  },
+  "claim_boundary": "This is a public-evaluation selection replay. Labels are used only after the selector is frozen. It does not establish hidden-test score and does not authorize dev or scoring."
+}

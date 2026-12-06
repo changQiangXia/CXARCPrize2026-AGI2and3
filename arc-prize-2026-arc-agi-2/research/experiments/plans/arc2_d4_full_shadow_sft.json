@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_D4_FULL_SHADOW_SFT",
+  "registered_at_utc": "2026-11-01T06:25:00Z",
+  "status": "data_ready_not_trained_gate_after_confirmation",
+  "hypothesis": "After the task-disjoint D4 adapter clears confirmation, training the same completion-only D4 recipe on all 1,000 public training tasks (excluding the 120 evaluation tasks) improves candidate generation beyond the 760-task adapter.",
+  "dataset": {
+    "path": "/root/arc2_artifacts/datasets/arc2_nabidnur_full_d4/train.jsonl",
+    "sha256": "27231accfdcc30eed3aa16943b076fcb748933741f0d49f82cdd45269c1ef0d9",
+    "rows": 8000,
+    "tasks": 1000,
+    "evaluation_task_overlap": 0
+  },
+  "training": {
+    "start_checkpoint": "models/qwen3_4b_grids15_sft139",
+    "method": "completion-only LoRA",
+    "lora_rank": 256,
+    "lora_alpha": 32,
+    "learning_rate": 0.00003,
+    "max_steps": 2000,
+    "output": "/root/arc2_artifacts/models/arc2_nabidnur_full_d4_steps2000_rank256",
+    "one_gpu_process": true
+  },
+  "validation_panel": {
+    "panel": "research/arc2_adapter_tail_public16/panel_manifest.json",
+    "comparison": "frozen base A+B control and the 760-task D4 adapter; attempt 1 unchanged",
+    "promotion": "at least one exact output outside the 760-task adapter gains, zero known losses, all tasks terminal, no timeout",
+    "labels_used_only_for_post_prediction_scoring": true
+  },
+  "kill": [
+    "no exact gain outside the 760-task adapter gains",
+    "any known exact output loss",
+    "any attempt 1 change",
+    "any missing task or timeout",
+    "adapter artifact hash mismatch"
+  ],
+  "external_action": "none"
+}

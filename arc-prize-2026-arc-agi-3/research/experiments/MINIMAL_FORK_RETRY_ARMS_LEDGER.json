@@ -1,0 +1,118 @@
+{
+  "artifacts": {
+    "experiment_card": "research/experiments/MINIMAL_FORK_RETRY_ARMS.md",
+    "matrix": "kaggle_kernels/arc3_minimal_fork_retry_arms/matrix_manifest.json",
+    "matrix_readiness": "research/ARC3_MINIMAL_FORK_RETRY_ARMS_READINESS.json",
+    "plan": "research/experiments/plans/minimal_fork_retry_stage1_to_stage3.json",
+    "human_replay_audit": "research/ARC3_GT_REPLAY_AUDIT_20261025.md",
+    "gt_action_effect_audit": "research/ARC3_GT_ACTION_EFFECT_AUDIT_20261025.md",
+    "result_gate": "src/arc3_minimal_arm_gate.py"
+  },
+  "candidate": "kaggle_kernels/arc3_minimal_fork_retry_minimal",
+  "experiment_id": "minimal-fork-retry-stage1-to-stage3",
+  "local_evidence": {
+    "all_arm_checks_passed": true,
+    "all_matrix_checks_passed": true,
+    "base_kaggle_test_suite": "347/347",
+    "base_python_test_suite": "347/347",
+    "fork": {
+      "exact_checkpoint_mcnemar_p": 0.0625,
+      "exact_game_sign_test_p": 0.0625,
+      "game_cluster_delta": 0.333,
+      "level1_game_wins_ties_losses": "5/10/0",
+      "pass0_completion_hit": "2/6",
+      "pass0_completion_miss": "4/9",
+      "level1_rank1_after": 0.4,
+      "level1_rank1_before": 0.067
+    },
+    "state_alignment": {
+      "games_with_success_and_failure": 20,
+      "games_replayed": 25,
+      "matched_pairs": 1176,
+      "replay_errors": 0,
+      "within_8_actions_rate": 0.9829931972789115,
+      "failure_later_tries_winning_action_type_rate": 0.9974489795918368,
+      "exact_state_winner_action_unanimous_macro_rate": 0.10297619047619047,
+      "exact_state_failure_action_also_winning_macro_rate": 0.6380357142857143,
+      "context4_pair_winner_action_unanimous_macro_rate": 0.3887230959937036,
+      "context4_pair_failure_action_also_winning_macro_rate": 0.4301361573475544,
+      "context4_repeat_contexts": 906,
+      "strict_state_preference_pairs": 68,
+      "strict_context4_preference_pairs": 104,
+      "strict_context4_preference_games": 10,
+      "permission_to_start_preference_finetuning": false,
+      "source": "research/ARC3_STATE_ALIGNMENT_AUDIT_20261025.md"
+    },
+    "retry_140_reachability_corrected": {
+      "coverage_gain": 1.37,
+      "late_successes_at_risk": 4,
+      "reachable_runs": 131,
+      "score_proxy_delta": 0.157,
+      "score_proxy_game_wins_losses_ties": "14/1/10",
+      "score_proxy_lower": 0.073,
+      "total_runs": 500
+    },
+    "retry_exact_conditional_audit": {
+      "conditional_gate_enabled": false,
+      "late_success_exposures": 4,
+      "score_proxy_delta": 0.15696346160793173,
+      "score_proxy_lower": 0.07327451632003067,
+      "source": "research/ARC3_EXACT_CONDITIONAL_RETRY_AUDIT_20261025.md",
+      "triggerable_runs": 131
+    },
+    "human_replay_audit": {
+      "license": "CC BY 4.0",
+      "sessions": 25,
+      "attempts": 150,
+      "resets": 125,
+      "zero_level_resets": 32,
+      "zero_level_resets_before_140": 31,
+      "zero_level_reset_action_median": 20.0,
+      "zero_level_reset_action_p90": 67.1,
+      "supports_universal_140_threshold": false,
+      "use_for_policy_training": false,
+      "noop_hud_opportunities": 992,
+      "exact_repeat_rate": 0.1935483870967742,
+      "exact_repeat_next_effective_rate": 0.07291666666666667,
+      "changed_exact_next_effective_rate": 0.69,
+      "supports_immediate_repeat_behavioral_signal": true,
+      "validates_context3_phase_guard": false,
+      "context3_human_failure_groups": 4,
+      "context3_human_potential_redundant_actions": 6,
+      "context3_human_conflict_rate": 0.0,
+      "context3_human_potential_action_rate": 0.0004089700770226978
+    },
+    "gt_action_effect_audit": {
+      "average_precision": 0.013816610710182062,
+      "positive_rows": 132,
+      "prevalence_average_precision": 0.008996728462377318,
+      "roc_auc": 0.5039324642574298,
+      "top1_positive_hits": 1,
+      "use_as_progress_ranker": false
+    },
+    "retry_170_fallback": {
+      "late_successes_at_risk": 2,
+      "score_proxy_delta": 0.08,
+      "score_proxy_game_wins_losses_ties": "14/0/11"
+    },
+    "sample_size_calibration": {
+      "panel": "stable_screen",
+      "passes_per_arm": 4,
+      "same_code_gate_false_positive": 0.0242,
+      "power_at_true_plus_1": 0.481,
+      "power_at_true_plus_2": 0.8362,
+      "level_gate_false_positive": 0.0456,
+      "score_or_level_gate_false_positive": 0.0578,
+      "source": "research/ARC3_MATCHED_ARM_POWER_AUDIT_20261025.md"
+    }
+  },
+  "registered_at_utc": "2026-10-25T09:07:15Z",
+  "remote_status": {
+    "competition_submissions": 0,
+    "dev_runs": 0,
+    "polling": false,
+    "pushes": 0
+  },
+  "status": "local_ready_remote_not_started",
+  "validated_at_utc": "2026-10-25T10:07:30Z"
+}

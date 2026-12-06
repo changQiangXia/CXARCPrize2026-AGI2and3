@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-production-action-twin-gate",
+  "created_at_utc": "2026-10-31T05:50:00Z",
+  "status": "rejected_below_repeat_last",
+  "hypothesis": "A game-disjoint model using only pre-action public production observations can predict the production agent's next keyboard action better than repeat-last.",
+  "purpose": "Gate whether a neural behavioral twin is worth training for local counterfactual evaluation.",
+  "data": {
+    "source": "archived ARC3 event logs under remote_outputs",
+    "target": "UP, DOWN, LEFT, RIGHT, or SPACE",
+    "excluded_targets": [
+      "MOUSE",
+      "RESET",
+      "UNDO",
+      "batches with more than one action"
+    ],
+    "deduplication": "board hash, level, recent action tuple, and valid-action mask; exact duplicate states are collapsed with majority target"
+  },
+  "feature_boundary": "Current and prior boards, current score/level, prior actions and observed effects, and valid-action mask. No current/next action outcome, file name, run name, or game ID feature.",
+  "split": {
+    "strategy": "game-disjoint five-fold",
+    "seed": 20261031
+  },
+  "model": {
+    "family": "ExtraTreesClassifier",
+    "trees": 512,
+    "max_depth": 10,
+    "class_weight": "balanced"
+  },
+  "primary_metric": "game-disjoint top-1 next-keyboard-action accuracy",
+  "mandatory_baseline": "repeat-last where legal, otherwise UP",
+  "mde_absolute_vs_repeat_last": 0.05,
+  "kill_rules": [
+    "top-1 minus repeat-last is below 0.05",
+    "game-cluster bootstrap lower bound versus repeat-last is at or below zero",
+    "fewer than 7 games improve over repeat-last",
+    "any model feature uses the target action or its post-execution effect"
+  ],
+  "decision_if_pass": "A LoRA behavioral twin may be trained only after a second independent dataset gate, not automatically.",
+  "decision_if_fail": "Reject the behavioral-twin evaluation line for current production logs.",
+  "authorization": {
+    "lora_training": false,
+    "candidate_integration": false,
+    "kaggle_push": false,
+    "remote_dev": false,
+    "scoring": false
+  },
+  "outcome": {
+    "rows": 10452,
+    "games": 14,
+    "model_top1": 0.47206276310753925,
+    "repeat_last_top1": 0.6393034825870647,
+    "game_win_tie_loss": {
+      "win": 1,
+      "tie": 0,
+      "loss": 13
+    },
+    "game_cluster_bootstrap_95": [
+      -0.31874947615455534,
+      -0.03341155436361604
+    ],
+    "reason": "The tabular production-action surrogate systematically regressed against repeat-last."
+  }
+}

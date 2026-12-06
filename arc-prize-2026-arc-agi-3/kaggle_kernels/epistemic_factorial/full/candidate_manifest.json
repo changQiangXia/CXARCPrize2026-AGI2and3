@@ -1,0 +1,43 @@
+{
+  "arm": "full",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/epistemic_factorial/full",
+  "claim_boundary": "Local matched arms only. Signal audits and static readiness do not establish a hidden-score improvement.",
+  "created_at": "2026-10-25T06:33:36.841828+00:00",
+  "files": {
+    "click_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_click_effect_extratrees_v1.json",
+      "sha256": "bd39ca3b6ec8867dfec2f13bdcc395bab22f00e44a5f5b70d6d533b2eb7d9ea9"
+    },
+    "effect_model": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/models/arc3_counterfactual_effect_logistic_v1.json",
+      "sha256": "10d749cab9e82fafd27fc1720270d5c5ebb1e9da55c39f0532870acaab305040"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/epistemic_factorial/full/kernel-metadata.json",
+      "sha256": "24733a63240d906c32727ce463a8992caa566b7863216b5e143d4bb979c84cd2"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/epistemic_factorial/full/candidate_duck_epistemic_arm_full.ipynb",
+      "sha256": "b5b38831a427cf6c89f510e411372c8335418934885d02df630be2bf3567f86f"
+    }
+  },
+  "matched_factors": {
+    "epistemic_bundle": "all_observable_epistemic_tools",
+    "frontier_evidence_runtime_stack": true,
+    "model_and_serving": "frozen"
+  },
+  "no_remote_dev_or_submission": true,
+  "source_full_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier_epistemic",
+  "switches": {
+    "ARC3_EPISTEMIC_CANDIDATES": "1",
+    "ARC3_EPISTEMIC_CLICK_MODEL": "1",
+    "ARC3_EPISTEMIC_CONTROLLER": "1",
+    "ARC3_EPISTEMIC_EFFECT_MODEL": "1",
+    "ARC3_EPISTEMIC_GOALS": "1",
+    "ARC3_EPISTEMIC_ROLES": "1",
+    "ARC3_EPISTEMIC_ROUTING": "1",
+    "ARC3_EPISTEMIC_SUPERVISOR": "1",
+    "ARC3_EPISTEMIC_WORLD_MODEL": "1"
+  },
+  "title": "Full"
+}

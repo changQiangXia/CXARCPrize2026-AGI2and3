@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-31T15:05:00Z",
+  "competition": "arc-prize-2026-arc-agi-2",
+  "experiment_id": "ARC2_EXTRA_VIEWS_FAILURE_PANEL",
+  "status": "partial_gain_requires_seed_replication",
+  "hypothesis": "Forcing an independent second augmentation batch on outputs whose current A/B pool misses truth will recover at least one exact top-2 candidate while preserving all incumbent solved outputs.",
+  "tasks": [
+    "7ed72f31",
+    "2b83f449",
+    "8e5c0c38",
+    "3e6067c3",
+    "31f7f899",
+    "8b7bacbf"
+  ],
+  "single_treatment": "Set LEVEL1_RHO=0 and force extra views for every output after the base A pass; preserve the same model, TTT seeds, DFS, and B pass.",
+  "control": "The base subset from the same run, excluding .x extra-view candidate files.",
+  "treatment": "The full base plus .x candidate pool, with attempt 1 fixed to the base selection.",
+  "primary_metric": "net exact outputs on the fixed ten-output failure panel",
+  "mde": "at least one net new exact output",
+  "kill_rule": "Zero gains, any output loss, malformed output, timeout, or no observed extra-view files.",
+  "compute": {
+    "gpu": true,
+    "workers": 1,
+    "parallel_training": false,
+    "budget_minutes": 60,
+    "network": false
+  },
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "result": {
+    "recorded_at": "2026-10-31T16:02:21Z",
+    "candidate_files": 122,
+    "extra_view_files": 29,
+    "control_task_units": 1.0,
+    "treatment_task_units": 1.5,
+    "gained": [
+      "8e5c0c38_0"
+    ],
+    "lost": [],
+    "budget_timeouts": [
+      "2b83f449",
+      "3e6067c3",
+      "7ed72f31",
+      "8b7bacbf",
+      "8e5c0c38"
+    ],
+    "strict_gate": {
+      "threshold_base_c1_lte": 4,
+      "eligible_tasks": [
+        "2b83f449",
+        "3e6067c3",
+        "7ed72f31",
+        "8b7bacbf",
+        "8e5c0c38"
+      ],
+      "gained": [
+        "8e5c0c38_0"
+      ],
+      "lost": []
+    },
+    "decision": "partial_gain_requires_seed_replication"
+  }
+}

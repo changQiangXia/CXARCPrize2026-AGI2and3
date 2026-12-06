@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-22T17:06:20Z",
+  "updated_utc": "2026-10-25T16:19:25Z",
+  "panels": {
+    "dev_default_10": {
+      "games": [
+        "lp85",
+        "sb26",
+        "tr87",
+        "ft09",
+        "tu93",
+        "re86",
+        "ar25",
+        "r11l",
+        "sc25",
+        "vc33"
+      ],
+      "role": "exact runnable offline dev panel; the notebook excludes the other 15 public games",
+      "training_allowed": false
+    },
+    "public_full": {
+      "games": [
+        "lp85",
+        "sb26",
+        "tr87",
+        "ft09",
+        "ar25",
+        "tu93",
+        "r11l",
+        "cd82",
+        "vc33",
+        "re86",
+        "tn36",
+        "m0r0",
+        "dc22",
+        "su15",
+        "ls20",
+        "cn04",
+        "s5i5",
+        "sc25",
+        "ka59",
+        "sp80",
+        "g50t",
+        "wa30",
+        "lf52",
+        "bp35",
+        "sk48"
+      ],
+      "role": "full public regression panel",
+      "training_allowed": false
+    },
+    "stable_screen": {
+      "games": [
+        "lp85",
+        "sb26",
+        "tr87",
+        "ft09",
+        "tu93",
+        "cd82",
+        "re86",
+        "dc22",
+        "ls20"
+      ],
+      "role": "responsive public games for cheap screening",
+      "training_allowed": false
+    },
+    "hard_tail": {
+      "games": [
+        "wa30",
+        "lf52",
+        "bp35",
+        "sk48",
+        "g50t",
+        "sp80"
+      ],
+      "role": "locked regression guard; never tune against these results",
+      "training_allowed": false
+    },
+    "parametric_25": {
+      "games": [
+        "2d8d",
+        "7e3d",
+        "aaf2",
+        "b599",
+        "d147",
+        "e912",
+        "f0f2",
+        "11a7",
+        "a72e",
+        "0c2b",
+        "c563",
+        "37fe",
+        "4231",
+        "ca43",
+        "e526",
+        "58e3",
+        "77e4",
+        "ac5b",
+        "d77f",
+        "8d77",
+        "72a9",
+        "50a5",
+        "514b",
+        "7ce3",
+        "3d7c"
+      ],
+      "role": "transfer validation; not a hidden-LB estimator",
+      "training_allowed": false,
+      "license": "CC BY-NC 4.0 plus no-training notice until the repository's Phase 2 trigger",
+      "source": "https://github.com/definitelynotrussellkirk-bit/arc-agi-parametric-25",
+      "source_commit": "52771f57d7a11187805b2168292aeb0719831af1",
+      "recommended_seeds": [
+        10000,
+        10001,
+        10002
+      ]
+    },
+    "skyfall_generated": {
+      "games": [
+        "conduitwatch",
+        "convoyfog",
+        "coreward",
+        "echoquilt",
+        "keystrip",
+        "lanternpath",
+        "pumpflow",
+        "pumpphase",
+        "seamlock",
+        "tidegate",
+        "twinsignal"
+      ],
+      "role": "independent generated OOD regression panel; never tune on hidden-test score",
+      "training_allowed": false,
+      "license": "Apache-2.0",
+      "source": "https://github.com/Skyfall-Research/arc-agi-3-games",
+      "source_commit": "ac03407fdf00d5fc5df674bfd13547b24f4813d6",
+      "source_note": "Only one successful trajectory per game is published; use for evaluation and parser/tool stress, not exploration SFT."
+    }
+  }
+}

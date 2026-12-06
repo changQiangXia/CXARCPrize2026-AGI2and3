@@ -1,0 +1,74 @@
+{
+  "aggressive_exact_rules": {
+    "attempt_1_frozen": true,
+    "attempt_2_only": true,
+    "claim_boundary": "The 68 test-shaped rule outputs are exact against public training solutions. Candidate inference does not use task IDs or stored answers.",
+    "fail_open": true,
+    "overlay_module": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_exact_rule_attempt2_overlay.py",
+    "overlay_module_sha256": "c8f539ddc93a61bacc94fe0e5c87a408fd9849535ebb3a96c0e954c243e32bc0",
+    "rule_source": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/research/public_refresh_20261101/trm_source_cd/merge_agreement.py",
+    "rule_source_license": "MIT-0",
+    "rule_source_sha256": "647aaec3ff85863e174095074a9b068b9e99875394727a2f426586b0458d6c12",
+    "test_shaped_audit": {
+      "outputs": 259,
+      "tasks": 240,
+      "unique_exact": 68,
+      "unique_predictions": 68,
+      "wrong": 0
+    },
+    "training_audit": {
+      "outputs": 1076,
+      "tasks": 1000,
+      "unique_exact": 310,
+      "unique_predictions": 310,
+      "wrong": 0
+    },
+    "unique_rule_output_required": true
+  },
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_astra_aggressive_exact_rules",
+  "construction_checks": {
+    "aggressive_overlay_present": true,
+    "attempt1_frozen_after_rules": true,
+    "attempt1_guard_preserved": true,
+    "attempt2_only": true,
+    "attempt2_only_preserved": true,
+    "d4_priority_preserved": true,
+    "dev_cases_cover_new_experts": true,
+    "exact_rule_library_present": true,
+    "new_experts_cell_present": true,
+    "new_experts_precede_bridge": true,
+    "no_task_id_dispatch_in_expert": true,
+    "rule_overlay_fail_open": true,
+    "rule_source_mit0": true,
+    "structural_fail_open": true,
+    "structural_fallback_present": true,
+    "unique_rule_output_required": true
+  },
+  "created_at": "2026-11-01T14:58:52.726291+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 791,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_astra_aggressive_exact_rules/kernel-metadata.json",
+      "sha256": "d222281e634ec1b21adff90c3470338c7e54123eeb3b244f9dbdf1a0a527ea75"
+    },
+    "notebook": {
+      "bytes": 849390,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_astra_aggressive_exact_rules/candidate_arc2_koushik_astra_aggressive_exact_rules.ipynb",
+      "sha256": "984f9cae589f4aaac91b0ee855c266f5892f1a38d8330e943108be9a7f06463c"
+    },
+    "readme": {
+      "bytes": 405,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_koushik_astra_aggressive_exact_rules/README.md",
+      "sha256": "c3cd5926149ac5da2f554c9083b242517493206c1ed783547ee03852fd0b05db"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-koushik-astra-aggressive-exact-rules",
+  "kernel_title": "ARC2 Koushik Astra Aggressive Exact Rules",
+  "parent_candidate": "kaggle_kernels/candidate_arc2_koushik_v1_astra_structural_v23",
+  "schema_version": 1
+}

@@ -1,0 +1,51 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_h57_public25_eval",
+  "claim_boundary": "Evaluation-only panel expansion. No remote run or score exists. This kernel must never be submitted.",
+  "created_at": "2026-10-28T19:38:27.144893+00:00",
+  "evaluation_only": true,
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_h57_public25_eval/kernel-metadata.json",
+      "sha256": "a23e55be44410b1617bfe2a88064a0150f90bd37a3a621ce8254eba384915e22"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_h57_public25_eval/arc3_h57_public25_eval.ipynb",
+      "sha256": "cce8f2d9d7f1e452842cbba436b5bbd3fc2e6903af5cf95bde2aa0b4524796bf"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_h57_public25_eval/README.md",
+      "sha256": "e4130bf35cba59ca0197d2ed5db98316b751a27554268ac91f62282eca2e1547"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-h57-public25-eval",
+  "kernel_title": "ARC3 H57 Public25 Eval",
+  "panel": {
+    "games": 25,
+    "name": "public_full",
+    "outer_concurrency": 10,
+    "passes": 1,
+    "runtime_minutes_per_game": 45
+  },
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "competition_branch": true,
+    "embedded_harness_patch_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "source_candidate": {
+    "name": "H57",
+    "notebook_sha256": "c66660ef590e14c1c7169b649fda511b1fd2fd4f45e4b53e636de2b39965706a"
+  },
+  "status": "evaluation_only",
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 666037
+  }
+}

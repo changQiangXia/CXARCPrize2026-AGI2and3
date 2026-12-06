@@ -1,0 +1,44 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_only_object_union",
+  "construction_checks": {
+    "cache_env_bound": true,
+    "identity_fallback": true,
+    "no_model_sources": true,
+    "rule_modules_present": true,
+    "run_after_modules": true,
+    "submission_schema_guard": true
+  },
+  "created_at": "2026-11-01T18:27:53.730062+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 465,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_only_object_union/kernel-metadata.json",
+      "sha256": "bb6c48165488edaeaa292fea1eb5731491de6613081c3ddb8b9df6b230ee3097"
+    },
+    "notebook": {
+      "bytes": 843906,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_only_object_union/candidate_arc2_rule_only_object_union.ipynb",
+      "sha256": "623df6a7f86906e71c8cb4ff2958123023f5263a19e7a2347e3d1249356d904c"
+    },
+    "readme": {
+      "bytes": 371,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_rule_only_object_union/README.md",
+      "sha256": "4ded318f5adb1f857c8b623b4a0e099265d356e00ca150a266b75082808d1981"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-rule-only-object-union",
+  "kernel_title": "ARC2 Rule Only Object Union",
+  "rule_audit_sha256": "cd7cd36d8333a87b6e5a4bb73b46648927fbe3e922a7ee0134fde048132c19ca",
+  "rule_floor": {
+    "task_normalized_floor": 31.666666666666664,
+    "test_shaped_outputs": 82,
+    "test_shaped_tasks": 76,
+    "wrong": 0
+  },
+  "schema_version": 1
+}

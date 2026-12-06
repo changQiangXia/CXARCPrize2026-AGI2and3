@@ -1,0 +1,20 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "paired_game_rhae",
+    "baseline_cv": null,
+    "created_at": "2026-10-31 11:29:03"
+  },
+  "hypotheses": [
+    {
+      "id": "H116_goal_reset_probe_120",
+      "claim": "Adding a trigger-only goal-reset and one-action hypothesis probe after 120 no-progress actions to safe-arbiter improves paired remote-dev mean RHAE by at least 2 points, increases completed levels, loses no full win, and no game loses two or more levels.",
+      "mde": 2.0,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 3.0,
+      "registered_at": "2026-10-31 11:29:08",
+      "frozen": true,
+      "experiments": []
+    }
+  ]
+}

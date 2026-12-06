@@ -1,0 +1,56 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_winner_suffix",
+  "claim_boundary": "Rejected for scoring: offline engines support repeated game IDs, but competition mode rejects the second run.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+    "notebook_sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26",
+    "version": 1
+  },
+  "created_at": "2026-10-28T19:29:07.047586+00:00",
+  "eligible_to_integrate": false,
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_winner_suffix/kernel-metadata.json",
+      "sha256": "6c4806198abda80adb7414373d0534cd31150d70dfbeb3c684e6d1beb1eb7bd1"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_winner_suffix/arc3_adaptive_floor_winner_suffix.ipynb",
+      "sha256": "6fd4463379fab91180c8e84b5cbd53b21d4608feddfe6072ede61dd9fc46b405"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_winner_suffix/README.md",
+      "sha256": "3f4b7dd3a20d5da1603bb1c205ca3663a233612bbf766aa8685c4d23cf36a75c"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-winner-suffix",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Winner Suffix",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "solved_memory_exact": true
+  },
+  "rejection_reason": "Competition mode permits one scorecard run per game ID. A second make() returns an environment, but RESET returns HTTP 400 and the scorecard retains one run.",
+  "schema_version": 1,
+  "single_treatment": {
+    "fail_open": true,
+    "max_replay_actions": 5000,
+    "module_sha256": "38e1378e2dc718c55fa4d048cba5a68fbb1adba48401b44640b6f37f07594007",
+    "name": "winner_suffix_replay",
+    "requires_reset": true,
+    "scorecard_aggregation": "max(run.score)",
+    "skip_completed_games": true,
+    "status_path": "/kaggle/working/winner_suffix_replay.jsonl"
+  },
+  "status": "rejected_not_competition_eligible",
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 675612
+  }
+}

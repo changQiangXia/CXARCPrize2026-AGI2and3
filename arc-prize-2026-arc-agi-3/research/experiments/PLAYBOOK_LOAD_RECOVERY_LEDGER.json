@@ -1,0 +1,40 @@
+{
+  "experiment_id": "H44-playbook-load-recovery",
+  "registered_at_utc": "2026-10-26T10:54:00Z",
+  "completed_at_utc": "2026-10-26T11:00:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "7e87168844b80eec5609551c38937b4d4cbad1da6c499e6bb012f08fa9c7d82b",
+  "control": "optimistic playbook load; malformed entries can raise",
+  "treatment": "backup and fail-open sanitized playbook recovery",
+  "status": "locally_validated_remote_not_started",
+  "contract": {
+    "corrupt_json_backup": true,
+    "non_object_backup": true,
+    "safe_fact_subset": true,
+    "verified_without_evidence_downgraded": true,
+    "next_id_monotonic": true
+  },
+  "local_validation": {
+    "base_python_tests_passed": 502,
+    "isolated_python_tests_passed": 502,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "malformed JSON can still abort playbook construction",
+    "a malformed fact reaches the renderer",
+    "a verified fact without evidence remains verified",
+    "next_id collides with a recovered fact",
+    "recovery modifies the evidence store rather than only playbook state"
+  ],
+  "claim_boundary": "Deterministic fail-open recovery fix and local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H44_PLAYBOOK_LOAD_RECOVERY.md",
+    "analysis": "research/ARC3_PLAYBOOK_LOAD_RECOVERY_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

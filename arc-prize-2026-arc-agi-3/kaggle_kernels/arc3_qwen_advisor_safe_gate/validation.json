@@ -1,0 +1,36 @@
+{
+  "advisor_source_sha256": "48967c816c558f7d7338821a684fb0ef0eb48ceab36ac6a8946b4e12c092d577",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_qwen_advisor_safe_gate",
+  "changed_cells": [
+    0,
+    26,
+    27
+  ],
+  "checks": {
+    "advisor_source_exact": true,
+    "base_hash_exact": true,
+    "cache_scoped_by_game": true,
+    "candidate_matches_builder": true,
+    "cell_count_preserved": true,
+    "evidence_noop_veto_present": true,
+    "game_id_fix_present": true,
+    "gpu_enabled": true,
+    "internet_disabled": true,
+    "kernel_id_exact": true,
+    "kernel_title_exact": true,
+    "max_calls_three": true,
+    "metadata_matches_builder": true,
+    "min_margin_03": true,
+    "no_submission_call": true,
+    "only_title_module_activation_changed": true,
+    "private_kernel": true,
+    "single_control_bypass_present": true,
+    "single_control_skip": true
+  },
+  "failed": [],
+  "kernel_id": "intoxicatinglips/arc3-qwen-advisor-safe-gate",
+  "metadata_sha256": "ec4487b86597a936a0e2c5c0b6ae6f8845a27e84c81c6cb2843271b8b40eb410",
+  "notebook_sha256": "e7346cdf50799fdcd15c803fe0a00acac1abff52c3427b714d4550fc33961608",
+  "ok": true,
+  "schema_version": 1
+}

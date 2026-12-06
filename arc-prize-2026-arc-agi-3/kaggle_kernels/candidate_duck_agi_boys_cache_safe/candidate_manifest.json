@@ -1,0 +1,185 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "kaggle_kernels/candidate_duck_memory_composite_nonregressive",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "claim_boundary": "Local candidate artifact only. It preserves the public AGI Boys v83 harness and adds cache-safe episodic evidence; it has no remote or hidden-score evidence.",
+  "created_at": "2026-10-31T21:27:51.734848+00:00",
+  "default_profile": "agi_cache",
+  "difference_contract": {
+    "allowed_differences": [
+      "title and candidate identity",
+      "default/profile evidence-loop settings"
+    ],
+    "differing_cell_indices": [
+      0,
+      30
+    ],
+    "runtime_cells_identical": true
+  },
+  "disabled": [
+    "generic no-progress threshold",
+    "context-drain checkpoint",
+    "prediction grammar",
+    "early fork",
+    "epistemic controller",
+    "goal predicate verifier",
+    "scheduler changes",
+    "concurrency changes",
+    "model training"
+  ],
+  "files": {
+    "agi_boys_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_AGI_BOYS_NOTEBOOK_AUDIT.json",
+      "sha256": "76a5b288a6868f2aa9a72f32b621771bd30fbdbc5a6109ae08bdc896cb2089d6"
+    },
+    "agi_boys_audit_markdown": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_AGI_BOYS_NOTEBOOK_AUDIT_20261026.md",
+      "sha256": "ca3b308908b236884021f3ff0e4ed7b51b2fa22c841be333fa70fc91ab312072"
+    },
+    "candidate_record": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_AGI_BOYS_CACHE_SAFE_CANDIDATE_20261026.md",
+      "sha256": "5f5a3bef0b4155dba45009f794be9a5a7a7ee07e005e1e863d698c337b7b60d2"
+    },
+    "dev_request": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/DEV_REQUEST_ARC3_AGI_BOYS_CACHE_SAFE.md",
+      "sha256": "0ff659a7e72445ec459475cff3a2ed26d819d10c500184a6430634abceaf0a2d"
+    },
+    "episodic_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_episodic_controller.py",
+      "sha256": "703a9ac257c6df1c58e32418d864d51431e489e4f0fcbb603a33e8864e15a635"
+    },
+    "evidence_loop_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_evidence_loop.py",
+      "sha256": "666cb6147d51bd27ef415751bfa67aad299a229dc6c567f274ffaecc24955f67"
+    },
+    "improvement_record": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_EIGHT_DAY_IMPROVEMENT_EXECUTION_20261026.md",
+      "sha256": "8c0175cb4f2287e9f9b3c68d60669c01d14e530c4bb84a21f6c35e704c5020b5"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe/kernel-metadata.json",
+      "sha256": "28c07fa53a2b4a22f312f7bb9ebcd319ee36f6c82c307eefa044ea8a5920e294"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_agi_boys_cache_safe/candidate_duck_agi_boys_cache_safe.ipynb",
+      "sha256": "3ae94c18d8e68bd0db9eaa45678ba694b63dfa5ae33201b4f30bbd325250a67c"
+    },
+    "operating_consensus": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_NEXT_CANDIDATE_CONSENSUS_20261026.md",
+      "sha256": "7d8166b338cf7e6586ae7583be8c4fb8411cfa41fc0f387e7fb75d205850c157"
+    },
+    "public_agi_apply_patch": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/external_notebooks/the_agi_boys/v083__scriptVersionId-359573474/extracted/harness-changes.patch",
+      "sha256": "80aef535ee80970622127f3ee1917e1b127db22ebe07ece40fc8558a63b4484d"
+    },
+    "public_agi_patch": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/external_notebooks/the_agi_boys/v083__scriptVersionId-359573474/extracted/harness-changes.raw.patch",
+      "sha256": "07fd859e7ce7ad8ac8a2f8f726d862660c1be1abc97560a63b5985703ddf7f4f"
+    },
+    "public_agi_v83_notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/external_notebooks/the_agi_boys/v083__scriptVersionId-359573474/source.ipynb",
+      "sha256": "8221f1e64ad7d4c8b3ecbbcbd83f68c9469707246484b0bbcaa5254da809905e"
+    },
+    "public_agi_version_scores": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/external_notebooks/the_agi_boys/version_scores.csv",
+      "sha256": "d4ceec40a2a1d07bd449c1c29ec690666e7136be601d18fe1b7d3bcb2cf5df52"
+    },
+    "replay_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_EVIDENCE_LOOP_REPLAY_AUDIT.json",
+      "sha256": "4d0cdb13218bee42120a38fa5ada0533b27fc4477452b497f70dd12279df0fd0"
+    },
+    "stage0_gate": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_nonregressive_stage0_gate.py",
+      "sha256": "746d2c777bf70b75c81afe8fff5f7e5fca6d4833143b41af116edaacea9be399"
+    },
+    "stage0_plan": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/experiments/plans/composite_cache_safe_playbook_stage0.json",
+      "sha256": "f7aac7851f15b0f3aeb682daa07e1c70cf9e55da7b64ae3112f595b0343ca981"
+    },
+    "winner_path_replay_audit": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/ARC3_WINNER_REPLAY_AUDIT.json",
+      "sha256": "98d80901eb6d54d1cd09ca4ff85eec95fae6685c81243ac652dacba2debfe1ce"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-cache-safe-playbook",
+  "kernel_title": "ARC3 AGI Boys Cache-Safe Playbook",
+  "mechanism": "cache-safe evidence playbook over the exact public AGI Boys v83 harness and runtime baseline",
+  "profile_overrides": {
+    "ARC3_DEATH_LEDGER": "0",
+    "ARC3_DEATH_REPEAT_GUARD": "0",
+    "ARC3_EPISODIC_EFFECT_DIGEST": "1",
+    "ARC3_EPISODIC_EFFECT_DIGEST_CHARS": "320",
+    "ARC3_EPISODIC_EFFECT_DIGEST_EVENTS": "8",
+    "ARC3_EPISODIC_FACT_CHARS": "140",
+    "ARC3_EPISODIC_FRAME_DEDUP": "1",
+    "ARC3_EPISODIC_HISTORY_WINDOW": "32",
+    "ARC3_EPISODIC_MAX_ASSUMED": "2",
+    "ARC3_EPISODIC_MAX_PROMPT_CHARS": "1220",
+    "ARC3_EPISODIC_MAX_VERIFIED": "6",
+    "ARC3_EPISODIC_MEMORY": "1",
+    "ARC3_EPISODIC_STATE_EFFECT_HINT": "1",
+    "ARC3_EPISODIC_STATE_EFFECT_HINT_ACTIONS": "3",
+    "ARC3_EPISODIC_STATE_EFFECT_HINT_CHARS": "320",
+    "ARC3_EVIDENCE_LOOP": "1",
+    "ARC3_EVIDENCE_LOOP_ACTIVE_DELTA": "1",
+    "ARC3_EVIDENCE_LOOP_ACTIVE_DELTA_CHARS": "420",
+    "ARC3_EVIDENCE_LOOP_METRICS_ROOT": "/kaggle/working/evidence_loop_metrics",
+    "ARC3_EVIDENCE_LOOP_RECENT_TURNS": "20",
+    "ARC3_NOOP_REPEAT_GUARD": "0",
+    "ARC3_REPEAT_STATE_GUARD": "0"
+  },
+  "public_reference": {
+    "current_public_lb": 0.0,
+    "current_version": 86,
+    "kernel": "romantamrazov/the-agi-boys-i-am-better",
+    "migration_status": "already_directly_migrated",
+    "public_lb": 35.35,
+    "source_notebook": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/external_notebooks/the_agi_boys/v083__scriptVersionId-359573474/source.ipynb",
+    "source_patch": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/research/external_notebooks/the_agi_boys/v083__scriptVersionId-359573474/extracted/harness-changes.raw.patch",
+    "version": 83
+  },
+  "role": "treatment",
+  "schema_version": 1,
+  "telemetry": {
+    "episodic_metrics_dir": "/kaggle/working/episodic_metrics",
+    "evidence_loop_metrics_dir": "/kaggle/working/evidence_loop_metrics",
+    "tracks": [
+      "retrieval helper call sites",
+      "evidence IDs",
+      "playbook fact IDs",
+      "retrieval turns followed by actions",
+      "retrieval turns followed by gameplay change",
+      "context trims",
+      "playbook prompt refreshes and fallbacks",
+      "cache-safe prompt commits",
+      "playbook reinforcement and rejection",
+      "level-fact demotions",
+      "transition notices and context trims",
+      "scope/support-aware fact ranking candidates",
+      "durable game-scope fact selections",
+      "fact-retention rescues versus last-N selection",
+      "trim-time recent action-effect digest renders",
+      "digest evidence IDs, event count, and character footprint",
+      "fact prompt lines rendered and dropped under the shared budget",
+      "evidence references omitted from compact fact lines",
+      "level/RESET plan demotions and clear notices",
+      "playbook load recoveries, dropped facts, and evidence downgrades",
+      "blocked repairs and suppressed saves when pre-repair backup is unavailable",
+      "playbook persistence errors without action-path failure",
+      "event-log recoveries and discarded malformed lines",
+      "event-log append blocking after failed repair backup",
+      "per-fact citation and observed-effect utility",
+      "unknown fact references and utility-shadow eligibility",
+      "current-state action-effect hint renders and action classes"
+    ]
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 670095
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-10-24T15:11:27Z",
+  "revised_utc": "2026-10-24T19:20:22Z",
+  "revision_reason": "Add an INTERACT-guarded repeat/unique-successor click rule after a 1,298-window audit and native-engine regression check.",
+  "experiment": {
+    "candidate": "kaggle_kernels/candidate_duck_memory_hypothesis_probe",
+    "candidate_sha256": "8af63da75920b878da991fc69deb49e752f0812ff088343f81279212f7d918ab",
+    "control": "ARC3_HYPOTHESIS_PROBE=0",
+    "treatment": "ARC3_HYPOTHESIS_PROBE=1",
+    "primary_metric": "paired mean RHAE over the fixed stable_screen panel",
+    "secondary_metrics": [
+      "net completed levels",
+      "level-1 coverage",
+      "hard-tail completed levels",
+      "trigger count per game",
+      "blocked batch calls divided by triggers",
+      "evidence injection rate",
+      "mean evidence characters",
+      "action-effect injection rate",
+      "stable-continuation probe count and safety fallback count",
+      "click continuation exposure, selected action, effective action, and noop",
+      "INTERACT-guarded mixed-modality repeat-click count and outcome",
+      "unique same-color/shape successor exposure and outcome",
+      "mixed-control detection count",
+      "previous-probe outcome feedback rate",
+      "repeat-guard blocks and overrides",
+      "tokens per action",
+      "actions per game"
+    ],
+    "mde": ">= +1.0 mean RHAE and >= +2 net completed levels",
+    "confidence_gate": "game-cluster paired bootstrap 95% lower bound > 0",
+    "trigger_budget": "<= 6 triggers per game and <= 5% blocked-batch calls per trigger",
+    "token_gate": "tokens/action increase <= 15% when completion is unchanged",
+    "evidence_gate": "evidence must inject at every nonterminal checkpoint, fail on fewer than 90% of attempts, and stay <= 1600 characters; nonempty action-effect compilation must cover at least 90% of evidence injections",
+    "repeat_guard_gate": "guard activates only on border-only/cycle evidence, exact-repeat overrides remain possible, and guard overhead stays inside the blocked-batch budget",
+    "reliability_gate": "zero zero-first-action games and zero timeout/artifact regressions",
+    "hard_tail_gate": "no hard-tail game may lose two or more levels; at least one positive hard-tail replicate",
+    "kill_rule": "reject if completed levels fall, level-1 coverage falls, gains are driven by one game/pass, the hard-tail regresses, or trigger overhead exceeds the registered budget without completion gain",
+    "claim": "A completion-first trigger-only two-hypothesis review with compiled action-effect evidence, state-conditioned control continuation, spatial-repeat click targeting, a narrowly guarded mixed-modality rule, compact same-level carryover, and previous-probe outcome feedback, followed by one discriminating action, improves level completion after context loss, a confirmed interior cycle, or sustained no-progress without the compliance cost of mandatory predictions.",
+    "evidence": "The public Tufa 25x20 run has 515 registered 50-action triggers across 500 runs; 436 (84.7%) occur on levels that remain incomplete. The persistent-cycle rule triggers on 13/25 incomplete levels but only 5/17 completed levels, though the short current memory-dev slice exercises it only on completed levels. Across 13 real drains, 403 transitions produced 7 keyboard-control checkpoints, 9 click checkpoints, 4 mixed-control checkpoints, and 7 ranked control sets. Combined evidence averaged 1061.8 characters (max 1251). In an independent CC-BY-4.0 audit of 24 games and 623 verified successful-route checkpoints, unconditional alternate-probe ranking selected a canonical rank-1 future state at 24.6%; state-conditioned stable continuation reached 39.8%, with paired game-bootstrap lower bound +8.8 points, 13 game wins, 11 ties, and zero losses. A native-engine click audit covered 701 verified mouse windows: the legacy largest-object heuristic hit 0 canonical future states, HUD-filtered all-component selection hit 210, and spatial-repeat continuation hit 218, with 86 exact next-action matches, zero errors, paired game-bootstrap lower bound +6.1 points, and six game wins with no losses. A mixed-modality extension over 1,298 consecutive-click windows raised current control-first hits from 237 to 315 with 154 exact next-action matches, two game wins, ten ties, and no regressions. The final rule requires a safe state, an unavailable INTERACT action, and either a repeated nearby same-shape target or the unique same-color/shape successor. The unique-successor branch adds nine public hits over the repeat-only branch, all on dc22, with no game regressions. Unrestricted last-click priority regressed native Skyfall from 42/95 to 37/95; the guarded unique-successor rule instead raises Skyfall canonical matches to 48/95 and rank-1 to 45/65. A learned 19-feature listwise click ranker reached only 15.4% leave-one-game-out top-1 versus 32.0% for production fallback, so it was rejected. These checks establish bounded evidence and improved action selection. They do not establish a hidden-score gain because all route evidence is successful-only and no matched model A/B has been run."
+  },
+  "panel": "stable_screen",
+  "plan_id": "hypothesis-probe-memory-ab-4p",
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "target_passes": 4,
+  "variants": {
+    "control": {},
+    "treatment": {}
+  }
+}

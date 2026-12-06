@@ -1,0 +1,64 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_astra_rule",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_astra_rule",
+  "claim_boundary": "This is the non-regressive source-bound fallback after the staged confirmation regression. Overlay gains are independently audited; the combined candidate is not remotely tested.",
+  "construction_checks": {
+    "astra_attempt1_guard": true,
+    "astra_before_rule_union": true,
+    "astra_preserved": true,
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "control_notebook_present": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "overlay_payload_present": true,
+    "overlays_fail_open": true,
+    "rule_attempt1_guard": true,
+    "rule_preserved": true,
+    "scheduler_present": true,
+    "solver_enables_staged_defaults": true,
+    "stable_seed_present": true,
+    "stable_seed_preserved": true,
+    "staged_after_base_train": true,
+    "staged_condition_unconditional": true,
+    "staged_disabled": true,
+    "starter_enables_staged_defaults": true,
+    "tail_default_enabled": true
+  },
+  "created_at": "2026-11-02T01:57:31.775002+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 731,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_astra_rule/kernel-metadata.json",
+      "sha256": "513e96428c7beb5c9c61f312cfe369c30d0b4ad02d4bdc70479ef79076196031"
+    },
+    "notebook": {
+      "bytes": 257356,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_astra_rule/candidate_arc2_nvarc_astra_rule.ipynb",
+      "sha256": "c5127ce22e14d1dcd8b013452b12a83510a294c2e6f746956598dea3c953fa34"
+    },
+    "readme": {
+      "bytes": 289,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_astra_rule/README.md",
+      "sha256": "5aec87a7b608f7cf485bba34a8934208ad83676b6509754196df6b464d0a450a"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-nvarc-astra-rule",
+  "kernel_title": "ARC2 NVARC Astra Rule",
+  "mechanism": {
+    "astra_d4": true,
+    "attempt1_frozen": true,
+    "exact_rule_union": true,
+    "overlay_order": "astra_v23_then_exact_rules",
+    "overlays_fail_open": true,
+    "stable_scoring_seed": true,
+    "staged_loo": false,
+    "structural_v23": true
+  },
+  "schema_version": 1
+}

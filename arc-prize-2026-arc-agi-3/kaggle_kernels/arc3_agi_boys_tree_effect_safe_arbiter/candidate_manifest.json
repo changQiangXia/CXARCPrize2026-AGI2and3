@@ -1,0 +1,83 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base": {
+    "candidate": "arc3_agi_boys_tree_effect_prior",
+    "historical_public_score": 35.35,
+    "notebook_sha256": "7bc557d26d5f880b05a80c2f34cd972fc5c96ffdc057ad55c7074196d4b59c41",
+    "public_lineage": "romantamrazov/the-agi-boys-i-am-better v83"
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter",
+  "claim_boundary": "Retrospective Qwen3-1.7B next-action proxy and host contract checks only. Production Flash-Next and complete-game RHAE remain unmeasured.",
+  "created_at": "2026-10-31T03:23:07.446216+00:00",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-tree-effect-safe-arbiter",
+  "kernel_title": "ARC3 AGI Boys Tree Effect Safe Arbiter",
+  "promotion_status": "local_candidate_validated_pending_dev",
+  "schema_version": 1,
+  "single_treatment": {
+    "advisor_checkpoint_delta": 0.5823866126078754,
+    "advisor_checkpoint_game_losses": 0,
+    "advisor_checkpoint_game_ties": 2,
+    "advisor_checkpoint_game_wins": 11,
+    "arbiter_game_macro": 0.9212454212454213,
+    "arbiter_source_sha256": "77258b9f280d2913ded588fe226fb186b98253e2dc830a2e1e132cf82b189fc8",
+    "batch4_delta": 0.1071987675333601,
+    "batch4_game_losses": 0,
+    "batch4_game_ties": 7,
+    "batch4_game_wins": 6,
+    "bootstrap_95": [
+      0.0258139953228998,
+      0.23958128652543106
+    ],
+    "changed_cells": [
+      0,
+      40,
+      41
+    ],
+    "channel": "pre_execution_action_replacement",
+    "current_game_macro": 0.7993677546294923,
+    "evidence": "research/ARC3_TREE_EFFECT_SAFE_ARBITER_20261031.json",
+    "game_losses": 0,
+    "game_macro_delta": 0.12187766661592891,
+    "game_ties": 7,
+    "game_wins": 6,
+    "high_confidence_margin": 0.25,
+    "max_replacements_per_turn": 1,
+    "module_sha256": "d9b5b3752670c5e0beb99ddd127def5748e085f107a60bfeecb1a0fa6bae6e23",
+    "name": "margin025_top1_safe_arbiter_plus_repeat_noop_fallback",
+    "production_eligible_states": 180,
+    "public_event_exposure": {
+      "advisor_v7_high_confidence_actions": 1,
+      "advisor_v8_high_confidence_actions": 1,
+      "all_actual_actions_noop": true,
+      "all_single_action_requests": true,
+      "all_top1_differ_from_actual": true
+    },
+    "sample_delta": 0.06666666666666665,
+    "scope": "single primitive action only",
+    "tests": "719 passed, 6 subtests passed",
+    "threshold_robustness": {
+      "0.25": "6 wins / 7 ties / 0 losses",
+      "0.30": "6 wins / 7 ties / 0 losses",
+      "0.35": "6 wins / 7 ties / 0 losses"
+    },
+    "tree_top1_ood": {
+      "dense_generated_states": 197,
+      "dense_generated_top1": 0.9644670050761421,
+      "independent_holdout_states": 21,
+      "independent_holdout_top1": 0.9047619047619048
+    },
+    "tree_v5_consensus": {
+      "advisor_override_actions": 160,
+      "advisor_top1_agreements": 160,
+      "batch4_override_actions": 33,
+      "batch4_top1_agreements": 33,
+      "primary_override_actions": 33,
+      "primary_top1_agreements": 33
+    }
+  },
+  "validation": "validation.json"
+}

@@ -1,0 +1,60 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_astra_rule",
+  "claim_boundary": "Overlay gains are supported by independent CPU audits; the combined source-bound candidate is not remotely tested.",
+  "construction_checks": {
+    "astra_attempt1_guard": true,
+    "astra_before_rule_union": true,
+    "attempt1_guard_preserved": true,
+    "base_ttt_preserved": true,
+    "control_notebook_present": true,
+    "loo_import_present": true,
+    "loo_module_present": true,
+    "overlay_payload_present": true,
+    "overlays_fail_open": true,
+    "rule_attempt1_guard": true,
+    "scheduler_present": true,
+    "solver_enables_staged_defaults": true,
+    "stable_seed_present": true,
+    "staged_after_base_train": true,
+    "staged_condition_unconditional": true,
+    "starter_enables_staged_defaults": true,
+    "tail_default_enabled": true
+  },
+  "created_at": "2026-11-02T01:20:25.673781+00:00",
+  "files": {
+    "metadata": {
+      "bytes": 764,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_astra_rule/kernel-metadata.json",
+      "sha256": "43a5618a29b0c4acb6781f1b66ef951732eaca33fc012f8c25ccbb2d959e5b30"
+    },
+    "notebook": {
+      "bytes": 257355,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_astra_rule/candidate_arc2_nvarc_staged_loo_astra_rule.ipynb",
+      "sha256": "7627302a8a95172222a849f0d1a6fcb0503c3ee31b1732f9cad239e36df19f1c"
+    },
+    "readme": {
+      "bytes": 266,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_nvarc_staged_loo_astra_rule/README.md",
+      "sha256": "2e0784dd912b25faf2c375de90f0accfc19c15a67b3b6f624b14e309a3da474d"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-nvarc-staged-loo-astra-rule",
+  "kernel_title": "ARC2 NVARC Staged LOO Astra Rule",
+  "mechanism": {
+    "astra_d4": true,
+    "attempt1_frozen": true,
+    "exact_rule_union": true,
+    "overlay_order": "astra_v23_then_exact_rules",
+    "overlays_fail_open": true,
+    "source_bound_staged_loo": true,
+    "stable_scoring_seed": true,
+    "structural_v23": true
+  },
+  "schema_version": 1
+}

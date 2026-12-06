@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_FULL_D4_SHADOW_ADAPTER",
+  "registered_at_utc": "2026-11-01T04:41:00Z",
+  "status": "prepared_not_started",
+  "prerequisite": "ARC2_NABIDNUR_HOLDOUT_SFT must pass its fixed 24-task confirmation panel.",
+  "hypothesis": "After the task-disjoint D4 recipe passes, retraining the same adapter recipe on all 1,000 public training tasks adds exposure to more ARC-AGI-2 task families and improves a fixed public-evaluation panel without losing incumbent outputs.",
+  "training_data": {
+    "dataset": "/root/arc2_artifacts/datasets/arc2_nabidnur_full_d4/train.jsonl",
+    "dataset_sha256": "27231accfdcc30eed3aa16943b076fcb748933741f0d49f82cdd45269c1ef0d9",
+    "manifest": "/root/arc2_artifacts/datasets/arc2_nabidnur_full_d4/manifest.json",
+    "tasks": 1000,
+    "rows": 8000,
+    "geometries": 8,
+    "evaluation_task_overlap": 0
+  },
+  "training": {
+    "start_checkpoint": "models/qwen3_4b_grids15_sft139",
+    "method": "completion-only LoRA from the base checkpoint",
+    "lora_rank": 256,
+    "lora_alpha": 32,
+    "learning_rate": 0.00003,
+    "max_steps": 2000,
+    "batch_size": 1,
+    "max_sequence_length": 8192,
+    "one_gpu_process": true,
+    "output": "/root/arc2_artifacts/models/arc2_nabidnur_full_d4_steps2000_rank256"
+  },
+  "validation_panel": {
+    "panel": "research/arc2_nabidnur_sft_confirmation16_eval_seed_alt/panel_manifest.json",
+    "challenge_sha256": "08277e01110db21b4475059f7c14897059fd6e3a2f4550cd69c22c39dc42cf18",
+    "solution_sha256": "fe611d04151903bc9ede2e73567ca42b70417b9f0148dca2f30f558d4300940f",
+    "tasks": 16,
+    "outputs": 18,
+    "why": "The full-data adapter never trains on any public-evaluation task, so this panel remains task-disjoint. The alternate panel reduces dependence on the first 16-task confirmation set."
+  },
+  "comparison": {
+    "control": "frozen full-evaluation control candidate pool",
+    "holdout_d4": "the 760-task task-disjoint D4 adapter",
+    "full_d4": "the 1,000-task full-data D4 adapter",
+    "primary_merge": "control attempt 1 frozen; confident adapter novelty may fill attempt 2 only"
+  },
+  "promotion_gate": {
+    "minimum_gain_outputs": 1,
+    "maximum_loss_outputs": 0,
+    "all_16_tasks_terminal": true,
+    "no_timeout": true,
+    "attempt1_frozen": true,
+    "not_dominated_by_holdout_d4": true
+  },
+  "kill": "Do not promote the full-data adapter if the alternate panel gains no exact output, loses an incumbent output, times out, or is strictly dominated by the already-confirmed task-disjoint adapter.",
+  "external_action": "none; local training and local validation only"
+}

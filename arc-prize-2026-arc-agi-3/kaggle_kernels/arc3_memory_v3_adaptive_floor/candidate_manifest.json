@@ -1,0 +1,71 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base": {
+    "harness_patch_sha256": "07fd859e7ce7ad8ac8a2f8f726d862660c1be1abc97560a63b5985703ddf7f4f",
+    "memory_module_sha256": "836d93c5f14fdfbbf24590068a0c4e1c40ae83e3f9b00d7869d64d006ccf9ba7",
+    "memory_v3_public_score": 30.23,
+    "memory_v3_submission_ref": "57567132"
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_adaptive_floor",
+  "circuit_breaker": {
+    "captured_methods": "exact memory-v3 before adaptive install",
+    "fallback_target": "memory-v3 plus inherited startup hardening"
+  },
+  "claim_boundary": "Original memory-v3 plus startup hardening and adaptive context/image budget only. No remote score exists.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-startup-hardened",
+    "notebook_sha256": "fb16f76667f120f566e6419095739a24156989d22e465e7f68fd41721a73e5e1"
+  },
+  "created_at": "2026-10-28T17:09:18.952809+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_adaptive_floor/kernel-metadata.json",
+      "sha256": "7779181aa098514a434681e039fa16bd65b4c196cc7f3476ae50e0f83e5c2bbc"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_adaptive_floor/arc3_memory_v3_adaptive_floor.ipynb",
+      "sha256": "696f82dd71b34a79c4a77317e20ca06f39e13976e7b4e028008bcdc950910c26"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_memory_v3_adaptive_floor/README.md",
+      "sha256": "f4f698f893c1a7345c78471ba9c77187369f0e154b40ad2c4d4925fa2662c524"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor",
+  "preserved": {
+    "gameplay_policy_spans_exact": true,
+    "harness_patch_exact": true,
+    "solved_memory_exact": true,
+    "startup_hardening_inherited": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "budget_tokens": [
+      65536,
+      118272
+    ],
+    "drain_tokens": [
+      24576,
+      58368
+    ],
+    "hard_action_stop": false,
+    "hard_token_stop": false,
+    "image_scale": [
+      4,
+      10
+    ],
+    "initial_budget_tokens": 106496,
+    "module_sha256": "9f1650d3be90d6cab4feead078e2480267a89a139ee99ab73b757aa8b043bb23",
+    "name": "adaptive_context_image_drain"
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 664702
+  }
+}

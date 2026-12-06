@@ -1,0 +1,73 @@
+{
+  "base_candidate": "candidate_duck_memory_fork_retry_stack",
+  "base_score": 30.23,
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier",
+  "created_at": "2026-10-25T14:24:55.336834+00:00",
+  "files": {
+    "episodic_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_episodic_controller.py",
+      "sha256": "c25d8c5b047401e2d816ed4bf5920b75507bd1642b2e17601cedfeb9e2675dc8"
+    },
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier/kernel-metadata.json",
+      "sha256": "c883556b2bd821318a1285247216311f8fb93f14500b42833489d0324656e045"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/candidate_duck_memory_fork_retry_frontier/candidate_duck_memory_fork_retry_frontier.ipynb",
+      "sha256": "02f962f5892379175ef2df794bad4391d9c2567011dd188e75d5bb8262e477e7"
+    },
+    "prediction_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_prediction_gate.py",
+      "sha256": "1378e0c5368131af5ec6a5c4ac2219f30a61b4afea25d8f1d9f812502ae17640"
+    },
+    "runtime_module": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/src/arc3_runtime_postprocess.py",
+      "sha256": "ce7eb852c4c619dfd20fbe14bd45c33eba9fcb2b1d023219b9d59cfed3b5770a"
+    }
+  },
+  "gates": {
+    "first_action_fallback_uses_only_current_legal_actions": true,
+    "level_specific_playbook_facts_invalidated_on_level_change": true,
+    "matched_noop_remains_recoverable": true,
+    "multi_action_queue_requires_prediction_per_step": true,
+    "no_kaggle_polling": true,
+    "no_remote_dev_or_submission": true,
+    "queue_barrier_policy": "hud_only",
+    "queue_stops_on_mismatch_hud_transition_or_terminal": true,
+    "same_action_latch_is_reversible": true,
+    "single_exploratory_action_prediction_optional": true,
+    "verified_playbook_claim_requires_real_transition_id": true
+  },
+  "mechanism": [
+    "solved-level memory",
+    "eight-action level-1 goal fork",
+    "one-shot 140-action level-1 RESET retry",
+    "operator/action-effect evidence",
+    "lossless frame and transition ledger with stable evidence IDs",
+    "programmatic history search and exact pixel inspection",
+    "evidence-linked playbook with level invalidation",
+    "prediction-checked action queues",
+    "reversible no-op/HUD immediate-repeat latch",
+    "exact-state no-op guard and same-snippet repeat-state guard",
+    "first-action fallback deadline"
+  ],
+  "status_artifacts": {
+    "episodic": "/kaggle/working/episodic_install_status.json",
+    "episodic_metrics": "/kaggle/working/episodic_metrics",
+    "episodic_store": "/kaggle/working/episodic_store",
+    "install": "/kaggle/working/frontier_controller_install.json",
+    "prediction": "/kaggle/working/prediction_gate_status.json",
+    "prediction_metrics": "/kaggle/working/prediction_gate_metrics.json",
+    "runtime": "/kaggle/working/runtime_postprocess_status.json"
+  },
+  "switches": {
+    "episodic_memory": "ARC3_EPISODIC_MEMORY",
+    "first_action_guard": "ARC3_FIRST_ACTION_GUARD",
+    "hypothesis_probe": "ARC3_HYPOTHESIS_PROBE",
+    "immediate_repeat_latch": "ARC3_IMMEDIATE_REPEAT_LATCH",
+    "noop_repeat_guard": "ARC3_NOOP_REPEAT_GUARD",
+    "prediction_gate": "ARC3_PREDICTION_GATE",
+    "repeat_state_guard": "ARC3_REPEAT_STATE_GUARD",
+    "runtime_postprocess": "ARC3_RUNTIME_POSTPROCESS"
+  }
+}

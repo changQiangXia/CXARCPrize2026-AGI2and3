@@ -1,0 +1,44 @@
+{
+  "experiment_id": "H47-fact-utility-telemetry",
+  "registered_at_utc": "2026-10-26T11:24:00Z",
+  "completed_at_utc": "2026-10-26T11:30:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "853a11ade2c2d94d79a95b1f078298e044e7e55cf8f7b8e210fc2462535c542d",
+  "control": "aggregate retrieval telemetry only",
+  "treatment": "per-fact citation and observed-effect counters",
+  "status": "locally_validated_remote_not_started",
+  "schema": {
+    "citations": "integer",
+    "action_turns": "integer",
+    "transition_turns": "integer",
+    "gameplay_change_turns": "integer",
+    "level_completion_turns": "integer",
+    "noop_or_hud_turns": "integer",
+    "last_cited_at": "UTC ISO-8601 string or null"
+  },
+  "bounds": {
+    "maximum_fact_usage_entries": 64,
+    "behavior_change": false
+  },
+  "local_validation": {
+    "base_python_tests_passed": 503,
+    "isolated_python_tests_passed": 503,
+    "static_validation_passed": true
+  },
+  "future_gate": {
+    "minimum_citations_before_ranking": 3,
+    "smoothing_required": true,
+    "current_behavior_unchanged": true
+  },
+  "claim_boundary": "Observation-only telemetry. No fact ranking or action policy changes yet.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H47_FACT_UTILITY_TELEMETRY.md",
+    "analysis": "research/ARC3_FACT_UTILITY_TELEMETRY_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

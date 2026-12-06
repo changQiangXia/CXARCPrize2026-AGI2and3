@@ -1,0 +1,49 @@
+# 实验台账：arc-prize-2026-arc-agi-2（pass_at_2_task_accuracy，baseline 28.47）
+
+| 假设 | MDE | 折胜门槛 | 状态 | meanΔ | 实验数 | 成本(h) |
+| --- | --- | --- | --- | --- | --- | --- |
+| H_GATED_POOL_A6F  | 0.833 | ≥1 | KILL | -0.50000 | 1 | 0.2 |
+| H_GATED_UNION  | 0.833 | ≥1 | INCONCLUSIVE | +0.20835 | 1 | 0.2 |
+| H_SEED_C_B5CA  | 0.833 | ≥1 | PROMOTE | +1.00000 | 1 | 0.3 |
+| H_RANK_FUSION_Q04  | 0.833 | ≥1 | INCONCLUSIVE | +0.41667 | 1 | 0.1 |
+| H_GRID_FEATURE_RERANKER  | 1.0 | ≥2 | INCONCLUSIVE | +1.25222 | 1 | 0.2 |
+| H_SYMBOLIC_FALLBACK  | 0.833 | ≥1 | KILL | -28.47000 | 1 | 0.0 |
+| H_THIRD_PASS_C_TAIL  | 0.833 | ≥1 | PENDING | — | 0 | 0.0 |
+| H_CONDITIONAL_C_FULLPOOL  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.1 |
+| H_FALLBACK_GREEDY_ZEROSHOT  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.3 |
+| H_FALLBACK_GREEDY_TTT  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.4 |
+| H_UNCOVERED_TAIL  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.5 |
+| H_TRM_PUBLIC_CHECKPOINT  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.2 |
+| H_K2_STATIC_LEARNER  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.1 |
+| H_TASK_COLOR_CANONICAL_VIEW  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.4 |
+| H_EXACT_RULE_SAFE_OVERLAY  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.2 |
+| H_PUBLIC_MODEL_REFRESH_20261101  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.1 |
+| H_NABIDNUR_HOLDOUT_SFT  | 1.0 | ≥1 | PENDING | — | 0 | 0.0 |
+| H_RANK_INTERLEAVE_POSTHOC  | 1.0 | ≥1 | PROMOTE | +1.03680 | 1 | 0.1 |
+| H_KGMON_SHAPE_PRIOR  | 1.0 | ≥1 | KILL | +0.00000 | 1 | 0.1 |
+| H_LEGAL_GRID_DFS  | 1.0 | ≥1 | PENDING | — | 1 | 0.0 |
+| H_ADAPTER_CONFIDENT_NOVELTY_EVAL16  | 1.0 | ≥1 | PROMOTE | +6.25000 | 1 | 1.4 |
+| H_NABIDNUR_SFT_ROTATIONS_PILOT  | 1.0 | ≥1 | PROMOTE | +12.50000 | 1 | 1.0 |
+| H_ADAPTER_DIVERSITY_COMPOSITE  | 1.0 | ≥1 | PROMOTE | +6.25000 | 1 | 1.4 |
+| H_NABIDNUR_HOLDOUT_SFT  | 1.0 | ≥1 | PENDING | — | 0 | 0.0 |
+| H_D4_LOO_HOLDOUT_SFT  | 1.0 | ≥1 | PENDING | — | 0 | 0.0 |
+| H_DEMO_SWAP_ATTEMPT2_172  | 1.0 | ≥1 | KILL | -3.33333 | 1 | 0.1 |
+| H_STARVED_DEEP_FILL  | 1.0 | ≥1 | KILL | +0.00000 | 1 | 0.3 |
+| H_D4_PERM1_HOLDOUT_SFT  | 1.0 | ≥1 | PENDING | — | 0 | 0.0 |
+| H_ANCHORED_ADAPTER_NOVELTY  | 1.0 | ≥1 | PENDING | — | 0 | 0.0 |
+| H_LINE_STRUCTURE_SELECTOR  | 1.0 | ≥1 | PENDING | — | 1 | 0.2 |
+| H_TOP3_ATTEMPT2  | 1.0 | ≥1 | PENDING | — | 1 | 0.1 |
+| ARC2_D4_MIX8_HOLDOUT_SFT  | 0.833 | ≥1 | PENDING | — | 0 | 0.0 |
+| ARC2_ADAPTER_RANK2_CAP  | 0.833 | ≥1 | PENDING | — | 0 | 0.0 |
+| ARC2_D4_FULL_SHADOW_SFT  | 0.833 | ≥1 | PENDING | — | 0 | 0.0 |
+| ARC2_LEGC_4B_SMOKE  | 0.833 | ≥1 | PENDING | — | 0 | 0.0 |
+| ARC2_HALFCOST_TRIPLE_PASS  | 0.833 | ≥1 | PENDING | — | 0 | 0.0 |
+| H_STDLIB_OBJECT_REMAP_BANK  | 0.833 | ≥1 | INCONCLUSIVE | +0.41667 | 1 | 0.2 |
+| H_SYMBOLIC_V2_44  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.1 |
+| H_DC_DEMOSWAP_PUBLIC  | 0.833 | ≥1 | KILL | -2.50000 | 1 | 0.0 |
+| H_P4_CROSS_FAMILY_REAL  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.0 |
+| H_STDLIB_DEPTH3  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.1 |
+| H_OBJECT_D4  | 0.833 | ≥1 | KILL | +0.00000 | 3 | 0.1 |
+| H_DC_FREE_OPTION  | 0.833 | ≥1 | KILL | +0.00000 | 1 | 0.0 |
+
+总成本：8.8h｜假设数：43

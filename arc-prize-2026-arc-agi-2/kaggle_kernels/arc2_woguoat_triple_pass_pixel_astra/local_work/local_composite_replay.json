@@ -1,0 +1,55 @@
+{
+  "candidate_files": 130,
+  "candidate_notebook_sha256": "953fe52425bc9624c50cf6e73883d0029a38c3b007d7c6d7dfc25143eaf93ed2",
+  "checks": {
+    "all_grids_valid": true,
+    "all_task_rows_present": true,
+    "control_attempt1_unchanged": true,
+    "expert_fail_open_shape": true,
+    "output_counts_exact": true,
+    "pixel_attempt1_unchanged": true
+  },
+  "claim_boundary": "Four-task local integration replay only. It validates output and finalizer behavior, not hidden score.",
+  "diagnostics": {
+    "0934a4d8:0": {
+      "best": 101,
+      "mask_area": 27,
+      "mask_color": 8,
+      "orientation": "R0",
+      "replaced_attempt_2_shape": [
+        9,
+        3
+      ],
+      "runner_up": 9,
+      "sec": 2.501,
+      "status": "promoted_to_attempt_2",
+      "test_index": 0
+    }
+  },
+  "inference_manifest_sha256": "6a258be53ee808201d1f11157f0f3efc72d90653a809432e80878b9167fdc725",
+  "ok": true,
+  "promoted": [
+    "0934a4d8:0"
+  ],
+  "schema_version": 1,
+  "score": {
+    "composite": {
+      "percentage": 100.0,
+      "task_units": 4.0
+    },
+    "control": {
+      "percentage": 75.0,
+      "task_units": 3.0
+    },
+    "pixel": {
+      "percentage": 75.0,
+      "task_units": 3.0
+    }
+  },
+  "tasks": [
+    "0934a4d8",
+    "36a08778",
+    "981571dc",
+    "aa4ec2a5"
+  ]
+}

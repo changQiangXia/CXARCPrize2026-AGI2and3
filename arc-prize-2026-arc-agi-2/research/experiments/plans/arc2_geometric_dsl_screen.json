@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_GEOMETRIC_DSL_SCREEN",
+  "registered_at_utc": "2026-11-01T06:28:00Z",
+  "status": "completed_rejected",
+  "hypothesis": "Shallow geometry and colour DSL compositions can generate at least one exact output on the fixed 24-task confirmation panel.",
+  "scope": "1,276 deterministic programs per task; demonstrations-only verification; 24 tasks.",
+  "kill": "Any zero verified programs and zero exact outputs after a fixed run.",
+  "result": {
+    "tasks": 24,
+    "programs": 30624,
+    "verified_programs": 0,
+    "exact_outputs": 0,
+    "elapsed_seconds": 26.61
+  },
+  "decision": "reject_shallow_dsl_for_this_panel; retain model-generated compositional DSL as a separate experiment",
+  "external_action": "none"
+}

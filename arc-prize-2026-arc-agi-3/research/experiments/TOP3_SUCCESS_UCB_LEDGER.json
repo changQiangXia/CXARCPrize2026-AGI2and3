@@ -1,0 +1,66 @@
+{
+  "experiment_id": "H2D-top3-success-ucb",
+  "recorded_at_utc": "2026-10-25T13:14:14Z",
+  "candidate": "kaggle_kernels/candidate_duck_memory_composite_nonregressive",
+  "candidate_notebook_sha256": "be7a65a2ea370fa84f14c1705df24702f0f876d850783962155add93a637dffd",
+  "control": "safe-profile frequency-ranked top3 prior with unchanged frequency-mass gate",
+  "treatment": "safe-profile Jeffreys Beta(0.5,0.5) success UCB with unchanged frequency-mass gate",
+  "status": "trace_evidence_integrated_remote_not_started",
+  "policy": {
+    "ranking_score": "posterior_mean + 0.5 * posterior_sd",
+    "success_effects": [
+      "gameplay_change",
+      "level_completed"
+    ],
+    "evidence_actions_per_completed_level": 30,
+    "minimum_total_actions": 30,
+    "frequency_top3_mass_gate": 0.8,
+    "full_profile_ranker": "frequency",
+    "v3_profile_prior_enabled": false
+  },
+  "local_evidence": {
+    "full_suite_passed_base_python": 420,
+    "full_suite_passed_isolated_python": 420,
+    "tests_failed": 0,
+    "static_validation_passed": true,
+    "notebook_bytes": 620732,
+    "primary_tail_actions": 30,
+    "datasets": {
+      "public_tufa": {
+        "gated_injections": 3,
+        "frequency_hits": 2,
+        "ucb_hits": 2,
+        "effective_delta": 0
+      },
+      "memory_off_v1": {
+        "gated_injections": 12,
+        "frequency_hits": 8,
+        "ucb_hits": 8,
+        "effective_delta": 0
+      },
+      "memory_on_v6": {
+        "gated_injections": 13,
+        "frequency_hits": 10,
+        "ucb_hits": 11,
+        "effective_delta": 1,
+        "paired_game_wins": 1,
+        "paired_game_losses": 0,
+        "paired_game_ties": 9,
+        "paired_game_bootstrap_lower95": 0.0
+      }
+    },
+    "all_tail_slices_had_no_top3_or_effective_regression": true
+  },
+  "claim_boundary": "Observed public and memory-dev trajectory audit only. Candidate-ranking reconstruction is not model adoption, causal uplift, complete-game score, or hidden-score evidence. The formula sweep was exploratory and z=0.5 was not independently preregistered.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H2D_TOP3_SUCCESS_UCB.md",
+    "audit_json": "research/ARC3_TOP3_SUCCESS_UCB_AUDIT.json",
+    "audit_markdown": "research/ARC3_TOP3_SUCCESS_UCB_AUDIT.md",
+    "readiness": "research/ARC3_NONREGRESSIVE_CANDIDATE_READINESS.json"
+  }
+}

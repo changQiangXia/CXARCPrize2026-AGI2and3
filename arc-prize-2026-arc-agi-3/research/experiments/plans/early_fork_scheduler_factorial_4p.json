@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-10-24T20:37:00Z",
+  "experiment": {
+    "candidate": "kaggle_kernels/candidate_duck_memory_early_fork_scheduler",
+    "candidate_sha256": "1d2861977ef41d6bc3048b47fe592268007581e97dc0e15410ba819c4ea63fcd",
+    "primary_metric": "paired mean RHAE over the fixed stable_screen panel",
+    "secondary_metrics": [
+      "net completed levels",
+      "level-1 coverage",
+      "games started by two hours",
+      "early-fork triggers and accepted actions",
+      "scheduler floor activations",
+      "tokens per action",
+      "actions per game"
+    ],
+    "arms": {
+      "base": {
+        "ARC3_HP_EARLY_FORK": "0",
+        "ARC3_LEVEL1_PRIORITY_FLOOR": "0"
+      },
+      "fork": {
+        "ARC3_HP_EARLY_FORK": "1",
+        "ARC3_LEVEL1_PRIORITY_FLOOR": "0"
+      },
+      "scheduler": {
+        "ARC3_HP_EARLY_FORK": "0",
+        "ARC3_LEVEL1_PRIORITY_FLOOR": "1"
+      },
+      "stack": {
+        "ARC3_HP_EARLY_FORK": "1",
+        "ARC3_LEVEL1_PRIORITY_FLOOR": "1"
+      }
+    },
+    "mde": ">= +1.0 mean RHAE and >= +2 net completed levels",
+    "confidence_gate": "game-cluster paired bootstrap 95% lower bound > 0",
+    "scheduler_gate": "floor installs, activates only on level 1 with actions < 75, and improves early coverage without terminal hard-tail loss",
+    "kill_rule": "stop scheduler branch if it does not increase coverage by two hours; reject either mechanism on level-1 regression, one-game dependence, timeout, first-action, contract, or artifact regression, or no MDE after four passes"
+  },
+  "panel": "stable_screen",
+  "plan_id": "early-fork-scheduler-factorial-4p",
+  "schema_version": 1,
+  "seeds": [0, 1, 2, 3],
+  "target_passes": 4
+}

@@ -1,0 +1,20 @@
+{
+  "competition": {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "metric": "paired_game_rhae",
+    "baseline_cv": null,
+    "created_at": "2026-10-31 03:44:55"
+  },
+  "hypotheses": [
+    {
+      "id": "H113_safe_arbiter_step_verification",
+      "claim": "Enabling the existing soft step-verification addendum on the safe-arbiter candidate improves paired remote-dev mean RHAE by at least 1.0 point with no full-win loss and no game losing two or more levels.",
+      "mde": 1.0,
+      "min_fold_wins": 4,
+      "cost_budget_hours": 1.2,
+      "registered_at": "2026-10-31 03:44:57",
+      "frozen": true,
+      "experiments": []
+    }
+  ]
+}

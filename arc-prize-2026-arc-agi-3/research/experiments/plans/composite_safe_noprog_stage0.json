@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-safe-noprog-vs-v3-stage0",
+  "created_at_utc": "2026-10-25T18:52:28Z",
+  "updated_at_utc": "2026-10-25T20:08:11Z",
+  "status": "scoring_submitted_pending_user_observation",
+  "panel": "dev_default_10",
+  "panel_games": [
+    "lp85",
+    "sb26",
+    "tr87",
+    "ft09",
+    "tu93",
+    "re86",
+    "ar25",
+    "r11l",
+    "sc25",
+    "vc33"
+  ],
+  "passes_per_arm": 1,
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-nonregressive-v3-control",
+      "pushed_version": 4,
+      "profile": "v3",
+      "run_dir": "remote_outputs/v3_control_noprog_match_v4"
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-nonregressive-memory-composite",
+      "pushed_version": 3,
+      "profile": "safe",
+      "run_dir": "remote_outputs/safe_noprog_stage0_v3"
+    }
+  },
+  "change_from_safe_ruleonly_v2": [
+    "disable the generic no-progress probe with a practical sentinel threshold",
+    "disable the 180-action repeat no-progress probe",
+    "retain the staged level-1 retry at 120 actions with a 170-action fallback",
+    "retain rule-only solved-level memory and all other safe-profile controls"
+  ],
+  "gate": "src/arc3_nonregressive_stage0_gate.py",
+  "required_checks": [
+    "all 10 games in the runnable dev_default_10 panel",
+    "no crashed/error/failed/exception game states",
+    "no level-1 coverage regression",
+    "no game loses two levels",
+    "control profile is v3",
+    "treatment profile is safe with generic no-progress probes disabled",
+    "episodic injection and context-drain checkpoint are disabled in safe",
+    "both circuit breakers installed and untriggered",
+    "staged-retry telemetry is required only when level 1 reaches 120 actions",
+    "all enabled controls preserve one telemetry file per game"
+  ],
+  "non_claims": [
+    "One pass cannot establish score non-inferiority.",
+    "The observed RHAE delta is diagnostic only.",
+    "Passing Stage-0 does not prove hidden-test improvement.",
+    "Competition scoring has one daily slot and is never auto-submitted."
+  ],
+  "approval_phrase": "批准 ARC3 safe rule-only vs v3 matched dev，不提交",
+  "result": {
+    "stage0_passed": true,
+    "failed_checks": [],
+    "control_mean_rhae": 49.808,
+    "treatment_mean_rhae": 54.721,
+    "delta_rhae": 4.912727058965025,
+    "delta_ci95": [
+      -7.545234575028369,
+      19.58212173831826
+    ],
+    "control_levels": 47,
+    "treatment_levels": 51,
+    "max_game_levels_lost": 1,
+    "safe_ft09_levels": "6/6",
+    "safe_ft09_rhae": 100.0,
+    "report": "research/ARC3_NONREGRESSIVE_STAGE0_REPORT.json",
+    "submission_ref": "57641741",
+    "submission_status": "PENDING",
+    "submission_observed_by": "user"
+  },
+  "predecessor_plan": "research/experiments/plans/composite_safe_ruleonly_stage0.json",
+  "full_gate_plan": "research/experiments/plans/composite_nonregression_8p.json"
+}

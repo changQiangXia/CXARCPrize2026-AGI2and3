@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ARC2_ANCHORED_ADAPTER_NOVELTY",
+  "registered_at_utc": "2026-11-01T05:11:00Z",
+  "status": "selector_implemented_confirmation_pending",
+  "hypothesis": "A global adapter should earn the right to replace attempt 2 only when its own top-1 grid exactly anchors the primary model's top-1 grid; a lower-ranked adapter grid absent from the complete base pool may then fill attempt 2.",
+  "mechanism": {
+    "base_gate": "primary A top-1 view support >= 75%",
+    "adapter_anchor": "adapter top-1 hashes equal to primary A top-1",
+    "replacement": "first KGMon-ranked adapter grid absent from the complete A+B pool, shape-compatible with either base attempt, and distinct from both",
+    "attempt_1": "frozen"
+  },
+  "observed_development_cases": {
+    "31f7f899_0": {
+      "gain": true,
+      "adapter_top1_matches_base_top1": true,
+      "truth_adapter_rank": 1
+    },
+    "8f3a5a89_0": {
+      "gain": true,
+      "adapter_top1_matches_base_top1": true,
+      "truth_adapter_rank": 1
+    }
+  },
+  "confirmation": {
+    "panel": "research/arc2_adapter_tail_public16/panel_manifest.json",
+    "runner": "src/run_arc2_holdout_sft_panel.py",
+    "auditor": "src/audit_arc2_adapter_tail_public16.py",
+    "requirement": "at least one independent exact gain outside the two development cases, zero known losses, and unchanged attempt 1"
+  },
+  "kill": [
+    "the anchor gate blocks the known 31f7f899 and 8f3a5a89 reproductions",
+    "the independent panel has no net-new exact output",
+    "any known exact output is lost",
+    "any task is missing or times out"
+  ],
+  "external_action": "none; local validation only"
+}

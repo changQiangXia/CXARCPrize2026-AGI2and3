@@ -1,0 +1,39 @@
+{
+  "experiment_id": "H42-playbook-update-hygiene",
+  "registered_at_utc": "2026-10-26T10:34:00Z",
+  "completed_at_utc": "2026-10-26T10:40:00Z",
+  "candidate": "kaggle_kernels/candidate_duck_agi_boys_cache_safe",
+  "candidate_notebook_sha256": "595b950bb1f7507f58531965f1c1a2089c59dbca8143ca97ed9a7495d6ba164c",
+  "control": "case-sensitive claim matching and non-idempotent retraction accounting",
+  "treatment": "case-insensitive claim dedup, normalized evidence, idempotent retraction",
+  "status": "locally_validated_remote_not_started",
+  "contract": {
+    "claim_whitespace_collapse": true,
+    "scope_aware_case_insensitive_dedup": true,
+    "evidence_dedup": true,
+    "repeated_retract_redundant": true
+  },
+  "local_validation": {
+    "base_python_tests_passed": 500,
+    "isolated_python_tests_passed": 500,
+    "static_validation_passed": true
+  },
+  "kill_criteria": [
+    "two active facts differ only by claim case and scope",
+    "duplicated evidence IDs persist for a new fact",
+    "a repeated retraction is counted as a new accepted transition",
+    "rejected/redundant telemetry disagrees with returned update counts",
+    "stable facts regress under normalization"
+  ],
+  "claim_boundary": "Deterministic update-normalization and telemetry fix with local tests only. No hidden-score evidence exists.",
+  "remote_status": {
+    "dev_runs": 0,
+    "competition_submissions": 0,
+    "kaggle_polling": false
+  },
+  "artifacts": {
+    "experiment_card": "research/experiments/H42_PLAYBOOK_UPDATE_HYGIENE.md",
+    "analysis": "research/ARC3_PLAYBOOK_UPDATE_HYGIENE_20261026.md",
+    "readiness": "research/ARC3_AGI_BOYS_CACHE_SAFE_READINESS.json"
+  }
+}

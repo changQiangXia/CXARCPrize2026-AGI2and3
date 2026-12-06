@@ -1,0 +1,82 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "base_candidate": "kaggle_kernels/candidate_arc2_lux_structural",
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_expert_composite",
+  "construction_checks": {
+    "astra_modules_once": true,
+    "attempt1_pinned_to_pass_a": true,
+    "attempt2_distinctness_repair": true,
+    "b_pass_supported": true,
+    "consensus3_present": true,
+    "expert_finalizer_uses_b_pass": true,
+    "no_competition_submit_call": true,
+    "pass_a_selection_replaced": true,
+    "pooled_selection_replaced": true,
+    "rule_overlay_after_finalizer": true,
+    "rule_payload_once": true,
+    "rule_precompute_before_pass_a": true,
+    "rule_skip_both_passes": true,
+    "selector_import_once": true,
+    "selector_written_once": true,
+    "source_cell_count_10": true,
+    "sparse_overlay_after_rule": true,
+    "sparse_staged_commit": true,
+    "structural_max_present": true,
+    "under_one_megabyte": true
+  },
+  "created_at": "2026-11-02T12:36:36.704379+00:00",
+  "evidence": {
+    "expert_smoke": {
+      "astra": [
+        "0934a4d8_0"
+      ],
+      "known_losses": [],
+      "sparse": [
+        "cbebaa4b_0",
+        "cbebaa4b_1",
+        "f560132c_1"
+      ]
+    },
+    "hidden_parity": "unverified",
+    "lux_ab_smoke": "research/ARC2_LUX_STRUCTURAL_SMOKE_AB_20261102.json",
+    "rule_test_shaped": {
+      "exact_outputs": 82,
+      "tasks": 76,
+      "wrong": 0
+    }
+  },
+  "files": {
+    "metadata": {
+      "bytes": 736,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_expert_composite/kernel-metadata.json",
+      "sha256": "07ac1b258510ced75de362c008926683b283c86709d48610568c585eb8030851"
+    },
+    "notebook": {
+      "bytes": 272947,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_expert_composite/source.ipynb",
+      "sha256": "a84ddfa4bd00938889fd1f05b9bd30f02ab4660f7d3467282025e4f3b3d8b1f9"
+    },
+    "readme": {
+      "bytes": 388,
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-2/kaggle_kernels/candidate_arc2_lux_expert_composite/README.md",
+      "sha256": "b7a54ea13e289ca930476505aa741815733115ac981d5ce38dd9227b87834e96"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc2-lux-expert-composite",
+  "kernel_title": "ARC2 Lux Expert Composite",
+  "schema_version": 1,
+  "treatment": {
+    "astra": "attempt-2-only, fail-open",
+    "attempt_1": "pass-A KGMon top-1, frozen",
+    "base": "half-cost dual-pass NVARC: 64 TTT sequences, 8 views",
+    "code_pack": "attempt-2-only, staged fail-open",
+    "connector": "attempt-2-only, staged fail-open",
+    "rule_overlay": "attempt-2-only exact-rule union",
+    "rule_prefilter": true,
+    "selector": "structural runner-up plus strict cross-pass consensus"
+  }
+}

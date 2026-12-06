@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-nonregressive-merged-stage0",
+  "created_at_utc": "2026-10-25T14:46:00Z",
+  "status": "ready_waiting_for_authorization",
+  "panel": "stable_screen",
+  "passes_per_arm": 1,
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-nonregressive-v3-control",
+      "profile": "v3",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-nonregressive-memory-composite-merged",
+      "profile": "merged",
+      "run_dir": null
+    }
+  },
+  "gate": "src/arc3_nonregressive_stage0_gate.py",
+  "required_checks": [
+    "same stable_screen panel",
+    "valid records on both arms",
+    "no crashed/error/failed/exception game states",
+    "no level-1 game coverage regression",
+    "no game loses two levels",
+    "control profile is v3",
+    "treatment profile is merged",
+    "both circuit breakers installed and untriggered",
+    "merged staged-retry telemetry schema and execution observed when eligible",
+    "no concurrency/status-file crash recurrences"
+  ],
+  "non_claims": [
+    "One pass cannot establish score non-inferiority.",
+    "Worker COMPLETE is not accepted without clean game states.",
+    "This plan does not authorize kernel push or remote dev."
+  ],
+  "full_gate_plan": "research/experiments/plans/composite_merged_nonregression_8p.json"
+}

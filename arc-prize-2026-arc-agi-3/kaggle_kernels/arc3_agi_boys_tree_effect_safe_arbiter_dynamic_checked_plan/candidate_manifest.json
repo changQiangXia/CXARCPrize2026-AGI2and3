@@ -1,0 +1,45 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_agi_boys_tree_effect_safe_arbiter_dynamic_checked_plan",
+  "claim_boundary": "The helper and trigger-scoped prompt routing are locally verified. Model adoption and complete-game score are unmeasured.",
+  "control": {
+    "candidate": "arc3_agi_boys_tree_effect_safe_arbiter",
+    "notebook_sha256": "6ede3ffd7af3b8fdedd8c3787d03e94861ff56154794f2f607feee9e9ae9a1cc"
+  },
+  "created_at": "2026-10-31T03:23:58.876567+00:00",
+  "kernel_id": "intoxicatinglips/arc3-agi-boys-safe-arbiter-dynamic-checked-plan",
+  "kernel_title": "ARC3 AGI Boys Safe Arbiter Dynamic Checked Plan",
+  "promotion_status": "next_dev_challenger_pending_approval",
+  "schema_version": 1,
+  "single_treatment": {
+    "changed_cells": [
+      0,
+      40,
+      41
+    ],
+    "channel": "persistent_python_sandbox",
+    "cost_audit": "research/ARC3_DYNAMIC_CHECKED_PLAN_COST_AUDIT_20261031.json",
+    "evidence_grade": "public checked-plan source plus executable local contract",
+    "global_step_verification_hint": false,
+    "guidance_mode": "tree_trigger_only",
+    "module_sha256": "7a37b07b0f68f4dcaaa00b045a02a74f5e2e5d77a7d295db34a4f0d6832f284a",
+    "name": "trigger_scoped_checked_plan_helper",
+    "observed_trigger_tokens_at_margin_0_04": {
+      "advisor_v7": 994.0,
+      "advisor_v8": 1562.0,
+      "worst_case_ten_games": 4260.0
+    },
+    "plan": "research/experiments/plans/arc3_dynamic_checked_plan_plan.json",
+    "promotion_gate": {
+      "maximum_game_level_loss": 1,
+      "maximum_lost_full_wins": 0,
+      "minimum_paired_mean_rhae_delta": 1.0,
+      "requires_observed_helper_use": true
+    }
+  },
+  "validation": "validation.json"
+}

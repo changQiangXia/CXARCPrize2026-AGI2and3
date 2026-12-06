@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "plan_id": "arc3-scoring-prompt-vs-step-verify-dev-1p",
+  "created_at_utc": "2026-10-29T01:50:00Z",
+  "created_at_utc_plus_8": "2026-10-29T09:50:00+08:00",
+  "status": "ready_waiting_for_authorization",
+  "panel": "dev_default_10",
+  "target_passes": 1,
+  "seeds": [
+    0
+  ],
+  "arms": {
+    "control": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-prompt",
+      "notebook_sha256": "97c9e8d6cac67e4969eb32fce562bae3783684c6c3c88c0676e94904d8a85fe8",
+      "run_dir": null
+    },
+    "treatment": {
+      "kernel": "intoxicatinglips/arc3-memory-v3-length-stub-scoring-step-verify",
+      "notebook_sha256": "658d0c1f34d292398a3f0dc39c952a661801dc92f6ba56a643d2934a6101d1e7",
+      "run_dir": null
+    }
+  },
+  "primary_metric": "paired mean official per-game score",
+  "mde": 1.0,
+  "required_checks": [
+    "same ten-game panel for both arms",
+    "same model, scheduler, memory, vision, harness patch, and scoring prompt",
+    "only ARC3_STEP_VERIFICATION_HINT differs",
+    "render prompt contains the step-verification addendum exactly once in treatment",
+    "multi-action plans compare actual effects with predictions where possible",
+    "batches stop on a prediction mismatch that invalidates remaining steps",
+    "completed levels and full wins do not regress",
+    "actions, tokens, context trims, and wall clock are compared",
+    "no fatal startup, worker, timeout, OOM, or scorecard failure"
+  ],
+  "kill_rule": "Reject if an incumbent full win or two or more completed levels are lost, plan verification causes exploration-avoidance or token inflation without an action-efficiency gain, or the treatment fails to demonstrate any verification behavior in traces.",
+  "authorization": {
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false,
+    "competition_submission_authorized": false
+  },
+  "non_claims": [
+    "arc-skill evidence uses Claude Opus 5 and a different harness.",
+    "The existing local prompt switch is only semantically equivalent, not byte-identical to arc-skill.",
+    "No remote dev or score exists for this pair."
+  ]
+}

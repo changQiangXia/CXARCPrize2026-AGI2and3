@@ -1,0 +1,60 @@
+{
+  "authorization": {
+    "competition_submission_authorized": false,
+    "kernel_push_authorized": false,
+    "remote_dev_authorized": false
+  },
+  "candidate": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_compact_summary",
+  "claim_boundary": "Local summary-prompt surrogate evidence only. No remote dev or score exists for the compact-summary candidate.",
+  "control": {
+    "kernel": "intoxicatinglips/arc3-memory-v3-adaptive-floor-semantic-replacement",
+    "notebook_sha256": "cd49f7231af26aece2735dcb0f089795fbc8bcc4ecd6d75b66d71542c008edcf"
+  },
+  "created_at": "2026-10-28T20:24:56.718455+00:00",
+  "files": {
+    "metadata": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_compact_summary/kernel-metadata.json",
+      "sha256": "08da404679efd5ed14087ebf19bfdd1cf9aad3e0a39542a5a3eac51ba1d3d5d6"
+    },
+    "notebook": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_compact_summary/arc3_adaptive_floor_compact_summary.ipynb",
+      "sha256": "fe3edd8afaab98d79f9e578d801441c0929c395b2de2b5f5ca8f5e1f96a54f3d"
+    },
+    "readme": {
+      "path": "/root/autodl-tmp/arc-prize-2026-arc-agi-3/kaggle_kernels/arc3_adaptive_floor_compact_summary/README.md",
+      "sha256": "1c2b85e3c151a186825e0de599e226d8422c10621fe3b57316ed2cbadfa6cb6e"
+    }
+  },
+  "kernel_id": "intoxicatinglips/arc3-memory-v3-adaptive-floor-compact-summary",
+  "kernel_title": "ARC3 Memory V3 Adaptive Floor Compact Summary",
+  "preserved": {
+    "adaptive_floor_module_exact": true,
+    "dead_reasoning_treatment_exact": true,
+    "embedded_harness_patch_exact": true,
+    "gameplay_policy_spans_exact": true,
+    "length_nudge_source_patch_exact": true,
+    "semantic_replacement_treatment_exact": true,
+    "solved_memory_exact": true
+  },
+  "schema_version": 1,
+  "single_treatment": {
+    "char_target": 900,
+    "env": {
+      "ARC3_SUMMARY_PROMPT_PREFIX": "Summary continuation contract:\n- Return 7-10 concise bullets and no narrative wrapper.\n- State current level/action; verified mechanics with evidence; refuted alternatives; unresolved hypotheses; active plan and next probes; counters/cooldowns/budget/irreversible state; and observation versus assumption.\n- Do not repeat a fact in multiple bullets.\n- Omit raw board dumps, long reasoning, and anything recomputable from the current frame.\n- BREVITY OVERRIDE: ignore the generic instruction that length does not matter. Keep the entire summary under 900 characters; cover every field before elaborating.\n- Do not emit tool calls or code blocks; this is context state, not an action request."
+    },
+    "local_surrogate": {
+      "cases": 4,
+      "fact_recall_delta": 0.10555555555555562,
+      "field_coverage_delta": 0.0714285714285714,
+      "model": "Qwen/Qwen3-1.7B",
+      "summary_length_ratio_vs_generic": 0.8844896476571014
+    },
+    "name": "compact_structured_summary_prompt",
+    "required_fields": 7
+  },
+  "upload": {
+    "below_limit": true,
+    "limit_bytes": 1000000,
+    "notebook_bytes": 670981
+  }
+}
