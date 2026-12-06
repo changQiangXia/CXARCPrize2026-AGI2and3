@@ -32,7 +32,7 @@ Evgen V21 双 Pass TTT 候选池 (Pass A + Pass B)
 ## 二、核心 Tricks 逐项源码解读
 
 ### Trick 1：双指标分歧对冲 + 结构差异最大化（Structural Diversity Selector）
-- **源码**：[arc2_structural_diversity_selector.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_structural_diversity_selector.py)
+- **源码**：[arc2_structural_diversity_selector.py](src/arc2_structural_diversity_selector.py)
 - **痛点**：单纯按 `KGMon` 取 top-1 和 top-2 时，top-2 往往只是 top-1 改了几个像素的近似变体，在 pass@2 中浪费了第二次猜测机会。
 - **实现细节**：
   1. 同时用两个互补打分函数对候选池排序：
@@ -42,7 +42,7 @@ Evgen V21 双 Pass TTT 候选池 (Pass A + Pass B)
   3. **一致分支（Structural Max-Diff）**：当两者 top-1 **一致**时，分别计算 `kg_second` 和 `pm_second` 与 `attempt_1` 的像素差异率 `_difference_ratio(cand, attempt1)`（形状不同直接记 `1.0`），优先选择**结构差异更大**的 runner-up 作为 `attempt_2`。若仍无合适候选，在 `base_kg[1:8]` 中兜底寻找差异率 `> 0.25` 的网格。
 
 ### Trick 2：严格 `3/4` 跨 Pass 共识三候选（`consensus3_stacked`）
-- **源码**：[arc2_structural_diversity_selector.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_structural_diversity_selector.py#L84-L142)（`_consensus3_choice`）
+- **源码**：[arc2_structural_diversity_selector.py](src/arc2_structural_diversity_selector.py#L84-L142)（`_consensus3_choice`）
 - **实现细节**：
   - 将双 pass（`primary` / `secondary`）与双指标（`_kgmon` / `_augmentation_quality`）组合成 **4 份独立排名列表**（2 passes × 2 metrics）。
   - 只有同时满足以下 5 个严苛条件的候选，才允许替换当前的 `attempt_2`：
@@ -54,22 +54,22 @@ Evgen V21 双 Pass TTT 候选池 (Pass A + Pass B)
   - **效果**：在冻结 120 题池上把分数从 `31.8333` 推升至 `34.8333`（新增 `c7f57c3e_0`、`800d221b_0` 等精确解，且 7~8 个独立 panel 零损失）。
 
 ### Trick 3：高置信度视图支持门控的 Adapter 多样性（Anchored Adapter Novelty）
-- **源码**：[arc2_structural_diversity_selector.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_structural_diversity_selector.py#L301-L324)、[arc2_consensus_diversity_selector.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_consensus_diversity_selector.py#L151-L160)
+- **源码**：[arc2_structural_diversity_selector.py](src/arc2_structural_diversity_selector.py#L301-L324)、[arc2_consensus_diversity_selector.py](src/arc2_consensus_diversity_selector.py#L151-L160)
 - **思路**：当使用额外的 LoRA adapter（`.p3` pass）时，绝不让它覆盖主干，仅在 `KGMon`/`probmul` 一致且 `attempt_1` 的视图支持率 `support / views >= 0.75` 时，才允许用 adapter 生成的、**基础池中完全未出现过（novel）**且形状合法的候选替换 `attempt_2`。
 - 在 `anchored` 变体中进一步收紧：要求 adapter 的 top-1 必须精确锚定 primary top-1，证明 adapter 理解了该题基本语义，才采纳其新颖候选。
 
 ### Trick 4：演示完备 + 唯一解约束的“任务无关”符号专家群
 这一系列专家共享一条黄金准则：**ID-blind（不硬编码题号）、Demonstration-Complete（必须在所有训练 demo 上 100% 精确重建，否则直接 `Abstain` 弃权）、Uniqueness（必须存在唯一解，歧义即弃权）**。
 
-1. **Horizontal Framed-Object 语义专家**（[arc2_horizontal_motion_expert.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_horizontal_motion_expert.py)）
+1. **Horizontal Framed-Object 语义专家**（[arc2_horizontal_motion_expert.py](src/arc2_horizontal_motion_expert.py)）
    - 识别带纯色边框与单一内部填充色的矩形框架对象，从 demo 中反推“按边框颜色决定向左/向右压缩靠拢”的规则，并在全部 demo 上做精确回放验证。
    - 实机 Evgen A/B 迁移验证中，在普通池化选择器丢失 `b5ca7ac4_0` 后将其精准捞回，8 个 panel 零损失。
-2. **Connector Assembly 刚体拼接专家**（[arc2_connector_assembly_expert.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_connector_assembly_expert.py)）
+2. **Connector Assembly 刚体拼接专家**（[arc2_connector_assembly_expert.py](src/arc2_connector_assembly_expert.py)）
    - 针对“多个离散色块通过共享连接点颜色拼合成单一刚体”的几何题：以最大实心非连接矩形所在块为锚点固定，对剩余块做有界约束搜索（每个连接点恰与另一块的连接点重合，非连接点绝不重叠）。
    - 仅当每个 demo 都有且仅有一个精确装配解时才触发。
-3. **2x2 Code-Pack 多联骨牌密铺专家**（[arc2_code_pack_expert.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_code_pack_expert.py)）
+3. **2x2 Code-Pack 多联骨牌密铺专家**（[arc2_code_pack_expert.py](src/arc2_code_pack_expert.py)）
    - 自动检查总面积是否为完全平方数且边长 ≤ 30，枚举全局镜像 + 4 方向旋转（`_orientations`），带节点上限（`max_nodes=200_000`）回溯搜索唯一密铺方案（发现 `len(results) >= 2` 立即剪枝并因不唯一而弃权）。
-4. **Exact-Rule Union 唯一覆盖层**（[arc2_exact_rule_attempt2_overlay.py](file:///root/autodl-tmp/arc-prize-2026-arc-agi-2/src/arc2_exact_rule_attempt2_overlay.py)）
+4. **Exact-Rule Union 唯一覆盖层**（[arc2_exact_rule_attempt2_overlay.py](src/arc2_exact_rule_attempt2_overlay.py)）
    - 汇总多种精确规则库的输出，通过 `_prediction_groups` 按网格 JSON 去重：仅当所有命中的规则**达成唯一一致（`len(groups) == 1`）**且不同于 `attempt_1` 时，才写入 `attempt_2`；并内置 `time_budget_seconds=180.0` 防超时。
 
 ### Trick 5：CRC32 确定性稳定种子（消除 `PYTHONHASHSEED` 漂移）

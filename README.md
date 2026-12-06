@@ -101,8 +101,8 @@
 
 ```bash
 # ARC-AGI-2
-cd /root/autodl-tmp/arc-prize-2026-arc-agi-2 && pytest
+cd arc-prize-2026-arc-agi-2 && python3 -m pytest
 
 # ARC-AGI-3
-cd /root/autodl-tmp/arc-prize-2026-arc-agi-3 && pytest
+cd arc-prize-2026-arc-agi-3 && python3 -m pytest
 ```
